@@ -4,9 +4,9 @@
 @section('description', 'Search results for ' . $searchTerm . ' - Find brand new and used laptops, laptop accessories, and repair services at Laptop Expert in Sri Lanka.')
 
 @section('content')
-<div class="min-h-screen bg-[#0f0f0f]">
+<div class="min-h-screen bg-white">
     <!-- Compact Search Header -->
-    <section class="relative bg-gradient-to-r from-[#0f0f0f] to-[#1a1a1c] border-b border-gray-800/30 py-8">
+    <section class="relative bg-gradient-to-r from-white to-gray-50 border-b border-gray-200/30 py-8">
         <div class="absolute inset-0 bg-gradient-to-r from-primary-500/5 to-transparent"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="flex items-center justify-between">
@@ -17,10 +17,10 @@
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-2xl md:text-3xl font-bold text-white">
+                        <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
                 Search Results
             </h1>
-                        <p class="text-sm text-gray-400 mt-1">
+                        <p class="text-sm text-gray-600 mt-1">
                 Results for "<span class="text-primary-400">{{ $searchTerm }}</span>"
             </p>
                     </div>
@@ -41,9 +41,9 @@
                     
                 <!-- Left Sidebar - Search Filters -->
                 <div class="lg:w-64 flex-shrink-0">
-                    <div class="bg-[#1a1a1c] rounded-xl border border-gray-800/30 p-6 sticky top-6">
+                    <div class="bg-white rounded-xl border border-gray-200/30 p-6 sticky top-6">
                     <!-- New Search -->
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                             <svg class="w-5 h-5 mr-2 text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                             </svg>
@@ -57,7 +57,7 @@
                                            name="q" 
                                            value="{{ $searchTerm }}" 
                                        placeholder="Search products..." 
-                                           class="flex-1 bg-[#0f0f0f] border border-gray-700 text-white px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
+                                           class="flex-1 bg-white border border-gray-300 text-gray-900 px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm">
                                     <button type="submit" 
                                             class="bg-primary-500 hover:bg-primary-600 text-black px-3 py-2 rounded-lg transition-all">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,22 +70,22 @@
 
                     <!-- Categories Filter -->
                     <div class="mb-6">
-                            <h4 class="text-md font-medium text-gray-300 mb-3">Categories</h4>
+                            <h4 class="text-md font-medium text-gray-700 mb-3">Categories</h4>
                         <div class="space-y-2">
                             <a href="{{ route('products.search', ['q' => $searchTerm]) }}" 
-                                   class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ !request('category') ? 'bg-primary-500 text-black' : 'text-gray-300 hover:bg-primary-500/10 hover:text-primary-400' }}">
+                                   class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ !request('category') ? 'bg-primary-500 text-black' : 'text-gray-700 hover:bg-primary-500/10 hover:text-primary-400' }}">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                                     </svg>
                                 All Results
                                     @if(!request('category'))
-                                        <span class="ml-auto text-xs bg-black/20 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
+                                        <span class="ml-auto text-xs bg-white/50 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
                                     @endif
                             </a>
                                 
                             @foreach($categories as $category)
                                     <a href="{{ route('products.search', ['q' => $searchTerm, 'category' => $category->slug ?: $category->id]) }}" 
-                                       class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ request('category') == ($category->slug ?: $category->id) ? 'bg-primary-500 text-black' : 'text-gray-300 hover:bg-primary-500/10 hover:text-primary-400' }}">
+                                       class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ request('category') == ($category->slug ?: $category->id) ? 'bg-primary-500 text-black' : 'text-gray-700 hover:bg-primary-500/10 hover:text-primary-400' }}">
                                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                                         </svg>
@@ -97,14 +97,14 @@
 
                     <!-- Sort Options -->
                     <div>
-                            <h4 class="text-md font-medium text-gray-300 mb-3">Sort By</h4>
+                            <h4 class="text-md font-medium text-gray-700 mb-3">Sort By</h4>
                         <form method="GET" action="{{ route('products.search') }}" id="sortForm">
                             <input type="hidden" name="q" value="{{ $searchTerm }}">
                             @if(request('category'))
                                 <input type="hidden" name="category" value="{{ request('category') }}">
                             @endif
                                 <select name="sort" 
-                                        class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" 
+                                        class="w-full bg-white border border-gray-300 text-gray-900 px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent text-sm" 
                                         onchange="document.getElementById('sortForm').submit()">
                                 <option value="relevance" {{ request('sort') == 'relevance' ? 'selected' : '' }}>Relevance</option>
                                 <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
@@ -116,7 +116,7 @@
                     </div>
 
                         <!-- Mobile Product Count -->
-                        <div class="block md:hidden mt-4 pt-4 border-t border-gray-700">
+                        <div class="block md:hidden mt-4 pt-4 border-t border-gray-300">
                             <span class="inline-flex items-center px-3 py-1.5 bg-primary-500/10 border border-primary-500/20 rounded-lg text-primary-400 text-xs font-medium">
                                 {{ $products->total() }} Products Found
                             </span>
@@ -130,7 +130,7 @@
                 <!-- Results Info -->
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
                     <div>
-                                <p class="text-gray-300 text-sm">
+                                <p class="text-gray-700 text-sm">
                             Showing {{ $products->firstItem() ?? 0 }} - {{ $products->lastItem() ?? 0 }} of {{ $products->total() }} results
                             @if(request('category'))
                                         in <span class="text-primary-400">{{ $categories->where('slug', request('category'))->first()->name ?? 'Category' }}</span>
@@ -143,10 +143,10 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
                         @foreach($products as $product)
                                 <a href="{{ route('products.show', ['category' => $product->category ? ($product->category->slug ?: $product->category->id) : $product->category_id, 'product' => $product->slug ?: $product->id]) }}" 
-                                   class="group bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-primary-500/30 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/10">
+                                   class="group bg-white rounded-xl border border-gray-200/30 overflow-hidden hover:border-primary-500/30 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-primary-500/10">
                                     
                                     <!-- Product Image -->
-                                    <div class="relative overflow-hidden bg-[#1a1a1c] aspect-square">
+                                    <div class="relative overflow-hidden bg-white aspect-square">
                                         <img 
                                             src="{{ $product->main_image }}" 
                                             alt="{{ $product->name }}" 
@@ -181,7 +181,7 @@
                                 
                                     <!-- Product Info -->
                                     <div class="p-4">
-                                        <h3 class="text-sm font-semibold text-white mb-3 line-clamp-2 group-hover:text-primary-400 transition-colors">
+                                        <h3 class="text-sm font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-primary-400 transition-colors">
                                             {!! preg_replace('/(' . preg_quote($searchTerm, '/') . ')/i', '<span class="bg-primary-500 text-black px-1 rounded">$1</span>', $product->name) !!}
                                     </h3>
 
@@ -200,7 +200,7 @@
                                                     Save LKR {{ number_format($product->price - $product->promo_price, 2) }}
                                                 </div>
                                             @else
-                                                <div class="text-lg font-bold text-white">
+                                                <div class="text-lg font-bold text-gray-900">
                                                 @if($product->price > 0)
                                                         LKR {{ number_format($product->price, 2) }}
                                                 @else
@@ -217,8 +217,7 @@
                                             </div>
                                         @endif
                                         
-                                        {{-- Payment Method Badges - HIDDEN: KOKO Pay & Installments --}}
-                                        {{-- @include('components.payment-badges') --}}
+                                        <x-payment-badges />
 
                                         <!-- Add to Cart Button -->
                                         <div class="mt-auto">
@@ -228,7 +227,7 @@
                                                 Add to Cart
                                                     </button>
                                                 @else
-                                                    <button class="w-full bg-gray-600/50 text-gray-400 px-4 py-2.5 rounded-lg text-sm font-semibold cursor-not-allowed" 
+                                                    <button class="w-full bg-gray-600/50 text-gray-600 px-4 py-2.5 rounded-lg text-sm font-semibold cursor-not-allowed" 
                                                             disabled title="{{ $product->cart_restriction_reason }}">
                                                         {{ $product->cart_restriction_reason ?: 'Unavailable' }}
                                             </button>
@@ -246,14 +245,14 @@
                 @else
                         <!-- No Results -->
                     <div class="text-center py-16">
-                            <div class="w-24 h-24 bg-[#2c2c2e] rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <svg class="w-12 h-12 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                                           d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                             </div>
-                        <h3 class="text-xl font-semibold text-white mb-2">No Results Found</h3>
-                            <p class="text-gray-400 mb-6">Sorry, we couldn't find any products matching "<span class="text-primary-400">{{ $searchTerm }}</span>" that are currently in stock.</p>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Results Found</h3>
+                            <p class="text-gray-600 mb-6">Sorry, we couldn't find any products matching "<span class="text-primary-400">{{ $searchTerm }}</span>" that are currently in stock.</p>
                         
                         <div class="space-y-4">
                             <div class="text-sm text-gray-500">
@@ -272,7 +271,7 @@
                                         Browse All Products
                                     </a>
                                     <a href="{{ route('home') }}" 
-                                       class="inline-flex items-center px-6 py-3 bg-[#2c2c2e] hover:bg-[#3c3c3e] text-gray-300 font-semibold rounded-lg transition-all border border-gray-700">
+                                       class="inline-flex items-center px-6 py-3 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-lg transition-all border border-gray-300">
                                         Back to Home
                                     </a>
                             </div>

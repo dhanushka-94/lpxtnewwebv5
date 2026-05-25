@@ -4,13 +4,13 @@
 @section('description', 'Update your LAPTOP EXPERT account profile, change password, and manage personal information.')
 
 @section('content')
-<div class="min-h-screen bg-[#0f0f0f] py-8">
+<div class="min-h-screen bg-white py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Page Header -->
         <div class="mb-8">
-            <h1 class="text-3xl font-bold text-white mb-2">Profile Settings</h1>
-            <p class="text-gray-400">Manage your account information and preferences</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Profile Settings</h1>
+            <p class="text-gray-600">Manage your account information and preferences</p>
         </div>
 
         <!-- Success Messages -->
@@ -29,32 +29,32 @@
             
             <!-- Avatar Section -->
             <div class="lg:col-span-1">
-                <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                    <h3 class="text-lg font-medium text-white mb-4">Profile Picture</h3>
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Profile Picture</h3>
                     
                     <div class="text-center">
-                        <img class="mx-auto h-32 w-32 rounded-full border-4 border-[#f59e0b] object-cover" 
+                        <img class="mx-auto h-32 w-32 rounded-full border-4 border-blue-300 object-cover" 
                              src="{{ $user->avatar_url }}" 
                              alt="{{ $user->name }}">
                         
                         <form action="{{ route('user.avatar.update') }}" method="POST" enctype="multipart/form-data" class="mt-4">
                             @csrf
                             <div class="mt-4">
-                                <label for="avatar" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="avatar" class="block text-sm font-medium text-gray-700 mb-2">
                                     Choose new picture
                                 </label>
                                 <input type="file" 
                                        id="avatar" 
                                        name="avatar" 
                                        accept="image/*" 
-                                       class="block w-full text-sm text-gray-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-[#f59e0b] file:text-black hover:file:bg-[#d97706] file:cursor-pointer">
+                                       class="block w-full text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-blue-500 file:text-black hover:file:bg-blue-600 file:cursor-pointer">
                                 @error('avatar')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
                             </div>
                             
                             <button type="submit" 
-                                    class="mt-3 w-full px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-black bg-[#f59e0b] hover:bg-[#d97706] transition-colors">
+                                    class="mt-3 w-full px-4 py-2 border border-transparent text-sm font-medium rounded-lg text-black bg-blue-500 hover:bg-blue-600 transition-colors">
                                 Upload Photo
                             </button>
                         </form>
@@ -66,8 +66,8 @@
 
             <!-- Profile Information -->
             <div class="lg:col-span-2">
-                <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6 mb-6">
-                    <h3 class="text-lg font-medium text-white mb-4">Personal Information</h3>
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6 mb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Personal Information</h3>
                     
                     <form action="{{ route('user.profile.update') }}" method="POST">
                         @csrf
@@ -76,13 +76,13 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <!-- Full Name -->
                             <div>
-                                <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                                <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
                                 <input type="text" 
                                        id="name" 
                                        name="name" 
                                        value="{{ old('name', $user->name) }}" 
                                        required
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('name') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('name') border-red-500 @enderror">
                                 @error('name')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -90,13 +90,13 @@
 
                             <!-- Email -->
                             <div>
-                                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                                <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                                 <input type="email" 
                                        id="email" 
                                        name="email" 
                                        value="{{ old('email', $user->email) }}" 
                                        required
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('email') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('email') border-red-500 @enderror">
                                 @error('email')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -104,12 +104,12 @@
 
                             <!-- Phone -->
                             <div>
-                                <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                                <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
                                 <input type="tel" 
                                        id="phone" 
                                        name="phone" 
                                        value="{{ old('phone', $user->phone) }}"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('phone') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('phone') border-red-500 @enderror">
                                 @error('phone')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -117,12 +117,12 @@
 
                             <!-- Date of Birth -->
                             <div>
-                                <label for="date_of_birth" class="block text-sm font-medium text-gray-300 mb-2">Date of Birth</label>
+                                <label for="date_of_birth" class="block text-sm font-medium text-gray-700 mb-2">Date of Birth</label>
                                 <input type="date" 
                                        id="date_of_birth" 
                                        name="date_of_birth" 
                                        value="{{ old('date_of_birth', $user->date_of_birth?->format('Y-m-d')) }}"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('date_of_birth') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('date_of_birth') border-red-500 @enderror">
                                 @error('date_of_birth')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -130,22 +130,22 @@
 
                             <!-- Gender -->
                             <div class="md:col-span-2">
-                                <label class="block text-sm font-medium text-gray-300 mb-2">Gender</label>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Gender</label>
                                 <div class="flex space-x-4">
                                     <label class="flex items-center">
                                         <input type="radio" name="gender" value="male" {{ old('gender', $user->gender) === 'male' ? 'checked' : '' }}
-                                               class="h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 bg-[#0f0f0f]">
-                                        <span class="ml-2 text-sm text-gray-300">Male</span>
+                                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 bg-white">
+                                        <span class="ml-2 text-sm text-gray-700">Male</span>
                                     </label>
                                     <label class="flex items-center">
                                         <input type="radio" name="gender" value="female" {{ old('gender', $user->gender) === 'female' ? 'checked' : '' }}
-                                               class="h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 bg-[#0f0f0f]">
-                                        <span class="ml-2 text-sm text-gray-300">Female</span>
+                                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 bg-white">
+                                        <span class="ml-2 text-sm text-gray-700">Female</span>
                                     </label>
                                     <label class="flex items-center">
                                         <input type="radio" name="gender" value="other" {{ old('gender', $user->gender) === 'other' ? 'checked' : '' }}
-                                               class="h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 bg-[#0f0f0f]">
-                                        <span class="ml-2 text-sm text-gray-300">Other</span>
+                                               class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 bg-white">
+                                        <span class="ml-2 text-sm text-gray-700">Other</span>
                                     </label>
                                 </div>
                                 @error('gender')
@@ -156,7 +156,7 @@
 
                         <div class="mt-6">
                             <button type="submit" 
-                                    class="px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-black bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] hover:from-[#d97706] hover:to-[#f59e0b] transition-all duration-300">
+                                    class="px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 transition-all duration-300">
                                 Update Profile
                             </button>
                         </div>
@@ -164,8 +164,8 @@
                 </div>
 
                 <!-- Change Password -->
-                <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                    <h3 class="text-lg font-medium text-white mb-4">Change Password</h3>
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Change Password</h3>
                     
                     <form action="{{ route('user.profile.update') }}" method="POST">
                         @csrf
@@ -174,11 +174,11 @@
                         <div class="space-y-4">
                             <!-- Current Password -->
                             <div>
-                                <label for="current_password" class="block text-sm font-medium text-gray-300 mb-2">Current Password</label>
+                                <label for="current_password" class="block text-sm font-medium text-gray-700 mb-2">Current Password</label>
                                 <input type="password" 
                                        id="current_password" 
                                        name="current_password"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('current_password') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('current_password') border-red-500 @enderror">
                                 @error('current_password')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -186,11 +186,11 @@
 
                             <!-- New Password -->
                             <div>
-                                <label for="new_password" class="block text-sm font-medium text-gray-300 mb-2">New Password</label>
+                                <label for="new_password" class="block text-sm font-medium text-gray-700 mb-2">New Password</label>
                                 <input type="password" 
                                        id="new_password" 
                                        name="new_password"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent @error('new_password') border-red-500 @enderror">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent @error('new_password') border-red-500 @enderror">
                                 @error('new_password')
                                     <p class="mt-1 text-sm text-red-400">{{ $message }}</p>
                                 @enderror
@@ -199,17 +199,17 @@
 
                             <!-- Confirm New Password -->
                             <div>
-                                <label for="new_password_confirmation" class="block text-sm font-medium text-gray-300 mb-2">Confirm New Password</label>
+                                <label for="new_password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Confirm New Password</label>
                                 <input type="password" 
                                        id="new_password_confirmation" 
                                        name="new_password_confirmation"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#f59e0b] focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                             </div>
                         </div>
 
                         <div class="mt-6">
                             <button type="submit" 
-                                    class="px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-black bg-gradient-to-r from-[#f59e0b] to-[#fbbf24] hover:from-[#d97706] hover:to-[#f59e0b] transition-all duration-300">
+                                    class="px-6 py-3 border border-transparent text-sm font-medium rounded-lg text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 transition-all duration-300">
                                 Update Password
                             </button>
                         </div>
@@ -221,7 +221,7 @@
         <!-- Back to Dashboard -->
         <div class="mt-8">
             <a href="{{ route('user.dashboard') }}" 
-               class="inline-flex items-center text-[#f59e0b] hover:text-[#d97706] transition-colors">
+               class="inline-flex items-center text-blue-600 hover:text-[#d97706] transition-colors">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                 </svg>

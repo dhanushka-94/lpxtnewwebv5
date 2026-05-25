@@ -4,7 +4,7 @@
 @section('description', 'Sign in to your LAPTOP EXPERT account to track orders, manage your profile, and enjoy personalized shopping experience.')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-black via-[#0f0f0f] to-[#1a1a1c] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-white flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
     <!-- Enhanced Background Pattern -->
     <div class="absolute inset-0 opacity-10">
         <div class="absolute w-96 h-96 rounded-full bg-blue-500/20 blur-3xl -top-48 -left-48 animate-pulse"></div>
@@ -14,7 +14,7 @@
     
     <div class="max-w-md w-full space-y-8 relative z-10">
         <!-- Enhanced Glass Card Container -->
-        <div class="bg-[#1a1a1c]/90 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+        <div class="bg-white/90 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
             <!-- Decorative gradient border effect -->
             <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/10 via-transparent to-blue-600/10 opacity-50"></div>
             <div class="relative z-10">
@@ -28,10 +28,10 @@
                                  class="w-full h-full object-contain drop-shadow-lg group-hover:scale-105 transition-transform duration-300">
                         </div>
                     </div>
-                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-3 bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3 bg-gradient-to-r from-white via-blue-100 to-white bg-clip-text text-transparent">
                         Welcome Back
                     </h2>
-                    <p class="text-base md:text-lg text-gray-300">Sign in to your <span class="text-blue-400 font-semibold">LAPTOP EXPERT</span> account</p>
+                    <p class="text-base md:text-lg text-gray-700">Sign in to your <span class="text-blue-400 font-semibold">LAPTOP EXPERT</span> account</p>
                 </div>
 
                 <!-- Error Messages -->
@@ -78,7 +78,7 @@
                             </label>
                             <div class="relative group">
                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                    <svg class="w-5 h-5 text-gray-400 group-focus-within:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5 text-gray-600 group-focus-within:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                                     </svg>
                                 </div>
@@ -88,7 +88,7 @@
                                        autocomplete="email" 
                                        required 
                                        value="{{ old('email') }}"
-                                       class="w-full pl-12 pr-4 py-3.5 bg-[#0f0f0f]/60 backdrop-blur-sm border border-gray-600/50 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 hover:border-gray-500/70 @error('email') border-red-500 focus:ring-red-500/50 @enderror"
+                                       class="w-full pl-12 pr-4 py-3.5 bg-white/60 backdrop-blur-sm border border-gray-300/50 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 hover:border-gray-500/70 @error('email') border-red-500 focus:ring-red-500/50 @enderror"
                                        placeholder="your.email@example.com">
                             </div>
                             @error('email')
@@ -108,7 +108,7 @@
                             </label>
                             <div class="relative group">
                                 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                    <svg class="w-5 h-5 text-gray-400 group-focus-within:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <svg class="w-5 h-5 text-gray-600 group-focus-within:text-blue-400 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
                                     </svg>
                                 </div>
@@ -117,11 +117,11 @@
                                        type="password" 
                                        autocomplete="current-password" 
                                        required 
-                                       class="w-full pl-12 pr-12 py-3.5 bg-[#0f0f0f]/60 backdrop-blur-sm border border-gray-600/50 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 hover:border-gray-500/70 @error('password') border-red-500 focus:ring-red-500/50 @enderror"
+                                       class="w-full pl-12 pr-12 py-3.5 bg-white/60 backdrop-blur-sm border border-gray-300/50 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all duration-300 hover:border-gray-500/70 @error('password') border-red-500 focus:ring-red-500/50 @enderror"
                                        placeholder="••••••••">
                                 <button type="button" 
                                         onclick="togglePassword()"
-                                        class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-blue-400 transition-colors focus:outline-none">
+                                        class="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-600 hover:text-blue-400 transition-colors focus:outline-none">
                                     <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -143,8 +143,8 @@
                             <input id="remember" 
                                    name="remember" 
                                    type="checkbox" 
-                                   class="h-4 w-4 bg-[#0f0f0f] border-gray-600 rounded text-blue-500 focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-0 cursor-pointer transition-all">
-                            <label for="remember" class="ml-2.5 block text-sm text-gray-300 cursor-pointer group-hover:text-gray-200 transition-colors">
+                                   class="h-4 w-4 bg-white border-slate-200 rounded text-blue-500 focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-0 cursor-pointer transition-all">
+                            <label for="remember" class="ml-2.5 block text-sm text-gray-700 cursor-pointer group-hover:text-gray-200 transition-colors">
                                 Remember me
                             </label>
                         </div>
@@ -162,7 +162,7 @@
                     <!-- Submit Button -->
                     <div class="pt-2">
                         <button type="submit" 
-                                class="group relative w-full flex justify-center items-center py-3.5 px-6 text-base font-semibold rounded-xl text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-[#1a1a1c] transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30">
+                                class="group relative w-full flex justify-center items-center py-3.5 px-6 text-base font-semibold rounded-xl text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:ring-offset-2 focus:ring-offset-white transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/20 hover:shadow-xl hover:shadow-blue-500/30">
                             <svg class="w-5 h-5 mr-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
                             </svg>
@@ -175,7 +175,7 @@
 
                     <!-- Register Link -->
                     <div class="text-center pt-4">
-                        <p class="text-gray-400 text-sm">
+                        <p class="text-gray-600 text-sm">
                             Don't have an account? 
                             <a href="{{ route('register') }}" class="text-blue-400 hover:text-blue-300 font-semibold transition-colors inline-flex items-center gap-1">
                                 Sign up here
@@ -188,10 +188,10 @@
                 </form>
 
                 <!-- Enhanced Features Section -->
-                <div class="mt-8 pt-6 border-t border-gray-800/50">
-                    <p class="text-center text-gray-400 text-sm font-medium mb-5">Why create an account?</p>
+                <div class="mt-8 pt-6 border-t border-gray-200/50">
+                    <p class="text-center text-gray-600 text-sm font-medium mb-5">Why create an account?</p>
                     <div class="grid grid-cols-1 gap-4">
-                        <div class="flex items-center text-gray-300 text-sm bg-gray-800/20 rounded-lg p-3 hover:bg-gray-800/30 transition-colors group">
+                        <div class="flex items-center text-gray-700 text-sm bg-gray-50/20 rounded-lg p-3 hover:bg-gray-100/30 transition-colors group">
                             <div class="flex-shrink-0 w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-500/20 transition-colors">
                                 <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
@@ -199,7 +199,7 @@
                             </div>
                             <span class="flex-1">Track your orders in real-time</span>
                         </div>
-                        <div class="flex items-center text-gray-300 text-sm bg-gray-800/20 rounded-lg p-3 hover:bg-gray-800/30 transition-colors group">
+                        <div class="flex items-center text-gray-700 text-sm bg-gray-50/20 rounded-lg p-3 hover:bg-gray-100/30 transition-colors group">
                             <div class="flex-shrink-0 w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-500/20 transition-colors">
                                 <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
@@ -208,7 +208,7 @@
                             </div>
                             <span class="flex-1">Save multiple delivery addresses</span>
                         </div>
-                        <div class="flex items-center text-gray-300 text-sm bg-gray-800/20 rounded-lg p-3 hover:bg-gray-800/30 transition-colors group">
+                        <div class="flex items-center text-gray-700 text-sm bg-gray-50/20 rounded-lg p-3 hover:bg-gray-100/30 transition-colors group">
                             <div class="flex-shrink-0 w-10 h-10 bg-blue-500/10 rounded-lg flex items-center justify-center mr-3 group-hover:bg-blue-500/20 transition-colors">
                                 <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>

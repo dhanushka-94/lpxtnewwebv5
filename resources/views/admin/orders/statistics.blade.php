@@ -10,20 +10,20 @@
         <div>
             <div class="flex items-center space-x-3 mb-2">
                 <a href="{{ route('admin.orders.index') }}" 
-                   class="text-gray-400 hover:text-white transition-colors">
+                   class="text-gray-600 hover:text-blue-600 transition-colors">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                     </svg>
                 </a>
-                <h1 class="text-3xl font-bold text-white">Order Statistics</h1>
+                <h1 class="text-3xl font-bold text-gray-900">Order Statistics</h1>
             </div>
-            <p class="text-gray-400">Comprehensive analytics and insights for order management</p>
+            <p class="text-gray-600">Comprehensive analytics and insights for order management</p>
         </div>
         
         <div class="flex items-center space-x-4">
             <!-- Export Button -->
             <button onclick="exportStatistics()" 
-                    class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-medium rounded-lg transition-colors">
+                    class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-gray-900 font-medium rounded-lg transition-colors">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
@@ -32,7 +32,7 @@
             
             <!-- Refresh Button -->
             <button onclick="window.location.reload()" 
-                    class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors">
+                    class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-gray-900 font-medium rounded-lg transition-colors">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
@@ -45,11 +45,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         
         <!-- Today's Orders -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Today's Orders</p>
-                    <p class="text-3xl font-bold text-white">{{ number_format($stats['today_orders']) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Today's Orders</p>
+                    <p class="text-3xl font-bold text-gray-900">{{ number_format($stats['today_orders']) }}</p>
                     <p class="text-sm text-blue-400">New orders today</p>
                 </div>
                 <div class="p-3 bg-blue-500/20 rounded-lg">
@@ -61,11 +61,11 @@
         </div>
 
         <!-- Today's Revenue -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Today's Revenue</p>
-                    <p class="text-3xl font-bold text-white">LKR {{ number_format($stats['today_revenue'], 2) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Today's Revenue</p>
+                    <p class="text-3xl font-bold text-gray-900">LKR {{ number_format($stats['today_revenue'], 2) }}</p>
                     <p class="text-sm text-green-400">From paid orders</p>
                 </div>
                 <div class="p-3 bg-green-500/20 rounded-lg">
@@ -77,11 +77,11 @@
         </div>
 
         <!-- Pending Orders -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Pending Orders</p>
-                    <p class="text-3xl font-bold text-white">{{ number_format($stats['pending_orders']) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Pending Orders</p>
+                    <p class="text-3xl font-bold text-gray-900">{{ number_format($stats['pending_orders']) }}</p>
                     <p class="text-sm text-yellow-400">Require attention</p>
                 </div>
                 <div class="p-3 bg-yellow-500/20 rounded-lg">
@@ -93,11 +93,11 @@
         </div>
 
         <!-- Total Revenue -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Total Revenue</p>
-                    <p class="text-3xl font-bold text-white">LKR {{ number_format($stats['total_revenue'], 2) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Total Revenue</p>
+                    <p class="text-3xl font-bold text-gray-900">LKR {{ number_format($stats['total_revenue'], 2) }}</p>
                     <p class="text-sm text-purple-400">All time</p>
                 </div>
                 <div class="p-3 bg-purple-500/20 rounded-lg">
@@ -113,11 +113,11 @@
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
         <!-- Processing Orders -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Processing Orders</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['processing_orders']) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Processing Orders</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['processing_orders']) }}</p>
                     <a href="{{ route('admin.orders.index', ['status' => 'processing']) }}" 
                        class="text-sm text-blue-400 hover:text-blue-300 transition-colors">View orders →</a>
                 </div>
@@ -130,11 +130,11 @@
         </div>
 
         <!-- Shipped Orders -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
             <div class="flex items-center justify-between">
                 <div>
-                    <p class="text-sm font-medium text-gray-400">Shipped Orders</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['shipped_orders']) }}</p>
+                    <p class="text-sm font-medium text-gray-600">Shipped Orders</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['shipped_orders']) }}</p>
                     <a href="{{ route('admin.orders.index', ['status' => 'shipped']) }}" 
                        class="text-sm text-green-400 hover:text-green-300 transition-colors">View orders →</a>
                 </div>
@@ -147,8 +147,8 @@
         </div>
 
         <!-- Quick Actions -->
-        <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-            <h3 class="text-lg font-medium text-white mb-4">Quick Actions</h3>
+        <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+            <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
             <div class="space-y-3">
                 <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" 
                    class="flex items-center justify-between p-2 bg-yellow-500/10 border border-yellow-500/20 rounded-lg hover:bg-yellow-500/20 transition-colors">
@@ -174,28 +174,28 @@
     </div>
 
     <!-- Recent Activity -->
-    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-        <h3 class="text-lg font-medium text-white mb-6">📊 Statistics Overview</h3>
+    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+        <h3 class="text-lg font-medium text-gray-900 mb-6">📊 Statistics Overview</h3>
         
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div class="text-center">
                 <div class="text-2xl font-bold text-blue-400">{{ number_format($stats['today_orders']) }}</div>
-                <div class="text-sm text-gray-400">Orders Today</div>
+                <div class="text-sm text-gray-600">Orders Today</div>
             </div>
             
             <div class="text-center">
                 <div class="text-2xl font-bold text-green-400">LKR {{ number_format($stats['today_revenue'], 0) }}</div>
-                <div class="text-sm text-gray-400">Revenue Today</div>
+                <div class="text-sm text-gray-600">Revenue Today</div>
             </div>
             
             <div class="text-center">
                 <div class="text-2xl font-bold text-yellow-400">{{ number_format($stats['pending_orders']) }}</div>
-                <div class="text-sm text-gray-400">Pending Orders</div>
+                <div class="text-sm text-gray-600">Pending Orders</div>
             </div>
             
             <div class="text-center">
                 <div class="text-2xl font-bold text-purple-400">LKR {{ number_format($stats['total_revenue'], 0) }}</div>
-                <div class="text-sm text-gray-400">Total Revenue</div>
+                <div class="text-sm text-gray-600">Total Revenue</div>
             </div>
         </div>
     </div>

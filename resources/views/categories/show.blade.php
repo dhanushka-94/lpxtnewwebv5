@@ -9,7 +9,7 @@
 
 @section('content')
 <!-- Compact Category Header -->
-<section class="relative bg-[#0f0f0f] border-b border-gray-800/30 py-4 md:py-6">
+<section class="relative bg-white border-b border-gray-200/30 py-4 md:py-6">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb -->
         <nav class="mb-3 md:mb-4">
@@ -24,40 +24,31 @@
         
         <!-- Laptop Expert Banner (Show only for laptop-related categories) -->
         @if(str_contains(strtolower($category->name), 'laptop'))
-        <div class="mb-3 md:mb-4 bg-gradient-to-r from-yellow-600/15 via-yellow-500/8 to-yellow-600/15 border border-yellow-500/25 rounded-lg p-3">
+        <div class="mb-3 md:mb-4 category-msk-banner rounded-xl p-3 md:p-4">
             <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 flex-1 min-w-0">
-                    <!-- Compact Icon -->
-                    <div class="w-8 h-8 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <svg class="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24">
+                    <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-700 rounded-lg flex items-center justify-center flex-shrink-0 shadow-md shadow-blue-500/20">
+                        <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M20,18C20.5,18 21,17.5 21,17V7C21,6.5 20.5,6 20,6H4C3.5,6 3,6.5 3,7V17C3,17.5 3.5,18 4,18H1V20H23V18M5,8H19V16H5V8Z"/>
                         </svg>
                     </div>
-                    
-                    <!-- Compact Text -->
                     <div class="flex-1 min-w-0">
-                        <div class="flex items-center gap-2 mb-1">
-                            <h3 class="text-sm md:text-base font-bold text-yellow-400 truncate">LAPTOP EXPERT</h3>
-                            <span class="bg-blue-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">PRO</span>
+                        <div class="flex items-center gap-2 mb-0.5 flex-wrap">
+                            <h3 class="text-sm md:text-base font-bold text-blue-700 truncate">MSK COMPUTERS</h3>
+                            <span class="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Official</span>
                         </div>
-                        <p class="text-xs text-gray-300 truncate">Your Trusted Partner for All Computer Needs</p>
-                        <p class="text-xs text-gray-400 truncate">Professional Repairs | Expert Upgrades | Reliable Service</p>
+                        <p class="text-xs text-slate-600 truncate">Your trusted partner for all computer needs</p>
+                        <p class="text-xs text-slate-500 truncate hidden sm:block">Repairs · Upgrades · Sales · Service</p>
                     </div>
                 </div>
-                
-                <!-- Compact Buttons -->
-                <div class="flex gap-2 flex-shrink-0">
-                    <a href="https://www.laptopexpert.lk/" 
-                       target="_blank" 
-                       rel="noopener noreferrer"
-                       class="inline-flex items-center px-3 py-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-black text-xs font-semibold rounded-md hover:from-yellow-600 hover:to-yellow-700 transition-all duration-200 shadow-sm hover:shadow-md">
-                        <svg class="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                        </svg>
-                        <span class="hidden sm:inline">Visit</span>
-                        <span class="sm:hidden">Go</span>
-                    </a>
-                </div>
+                <a href="https://www.laptopexpert.lk/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-3 py-2 bg-white border border-blue-200 text-blue-700 text-xs font-semibold rounded-lg hover:bg-blue-50 hover:border-blue-300 transition-all shadow-sm flex-shrink-0">
+                    <span class="hidden sm:inline">Visit store</span>
+                    <span class="sm:hidden">Visit</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                </a>
             </div>
         </div>
         @endif
@@ -71,8 +62,8 @@
                     </svg>
                 </div>
                 <div class="min-w-0 flex-1">
-                    <h1 class="text-lg md:text-2xl font-bold text-white truncate">{{ $category->name }}</h1>
-                    <p class="text-xs md:text-sm text-gray-400">{{ $products->total() }} products available</p>
+                    <h1 class="text-lg md:text-2xl font-bold text-gray-900 truncate">{{ $category->name }}</h1>
+                    <p class="text-xs md:text-sm text-gray-600">{{ $products->total() }} products available</p>
                 </div>
             </div>
         </div>
@@ -80,12 +71,12 @@
 </section>
 
 <!-- Products Section -->
-<section class="py-8 md:py-16 bg-black min-h-screen">
+<section class="py-8 md:py-16 bg-gray-50 min-h-screen">
     <div class="w-full px-4 sm:px-6 lg:px-8">
         
         <!-- Mobile Filter Toggle -->
         <div class="lg:hidden mb-4">
-            <button id="mobile-filter-toggle" class="w-full bg-[#1c1c1e] border border-gray-800/30 rounded-lg px-4 py-3 flex items-center justify-between text-white hover:bg-[#2c2c2e] transition-colors">
+            <button id="mobile-filter-toggle" class="w-full bg-white border border-gray-200 rounded-lg px-4 py-3 flex items-center justify-between text-gray-900 hover:bg-gray-100 transition-colors shadow-sm">
                 <div class="flex items-center gap-2">
                     <svg class="w-5 h-5 text-[blue-500]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"/>
@@ -101,20 +92,20 @@
         <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
             <!-- Filter Sidebar -->
             <div class="w-full lg:w-72 lg:flex-shrink-0 hidden lg:block" id="filter-sidebar">
-                <div class="bg-[#1c1c1e] rounded-xl border border-gray-800/30 p-6 shadow-lg">
+                <div class="bg-white rounded-xl border border-gray-200/30 p-6 shadow-lg">
                     <div class="flex items-center gap-3 mb-6">
                         <div class="w-2 h-2 bg-[blue-500] rounded-full"></div>
-                        <h3 class="text-lg font-semibold text-white">Filters</h3>
-                        <button type="button" id="clear-filters" class="ml-auto text-xs text-gray-400 hover:text-[blue-500] transition-colors">Clear All</button>
+                        <h3 class="text-lg font-semibold text-gray-900">Filters</h3>
+                        <button type="button" id="clear-filters" class="ml-auto text-xs text-gray-600 hover:text-[blue-500] transition-colors">Clear All</button>
                     </div>
                     
                     <form id="filter-form" class="space-y-6">
                         <!-- Search -->
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">Search Products</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Search Products</label>
                             <input type="text" name="search" id="search" value="{{ request('search') }}" 
                                    placeholder="Search by name, code..." 
-                                   class="w-full bg-[#2c2c2e] border border-gray-700 text-white rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[blue-500] focus:border-[blue-500] transition-all">
+                                   class="w-full bg-gray-100 border border-gray-300 text-gray-900 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-[blue-500] focus:border-[blue-500] transition-all">
                         </div>
 
                         <!-- Price Range -->
@@ -125,16 +116,16 @@
                             </div>
                             
                             <!-- Current Price Display -->
-                            <div class="bg-[#2c2c2e] rounded-lg p-3 mb-4 border border-gray-700/50">
+                            <div class="bg-gray-100 rounded-lg p-3 mb-4 border border-gray-300/50">
                                 <div class="flex items-center justify-between">
                                     <div class="text-center flex-1">
                                         <div class="text-xs text-gray-500 mb-1">From</div>
-                                        <div class="text-sm font-medium text-white">Rs. <span id="min-price-display">{{ number_format($priceRange['min'] ?? 0) }}</span></div>
+                                        <div class="text-sm font-medium text-gray-900">Rs. <span id="min-price-display">{{ number_format($priceRange['min'] ?? 0) }}</span></div>
                                     </div>
                                     <div class="w-px h-8 bg-gray-600 mx-3"></div>
                                     <div class="text-center flex-1">
                                         <div class="text-xs text-gray-500 mb-1">To</div>
-                                        <div class="text-sm font-medium text-white">Rs. <span id="max-price-display">{{ number_format($priceRange['max'] ?? 100000) }}</span></div>
+                                        <div class="text-sm font-medium text-gray-900">Rs. <span id="max-price-display">{{ number_format($priceRange['max'] ?? 100000) }}</span></div>
                                     </div>
                                 </div>
                             </div>
@@ -167,7 +158,7 @@
                                            max="{{ $priceRange['max'] ?? 100000 }}" 
                                            value="{{ request('min_price', $priceRange['min'] ?? 0) }}"
                                            placeholder="Min"
-                                           class="w-full bg-[#2c2c2e] border border-gray-700 text-white rounded-lg pl-8 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all hover:border-gray-600">
+                                           class="w-full bg-gray-100 border border-gray-300 text-gray-900 rounded-lg pl-8 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all hover:border-slate-200">
                                 </div>
                                 <div class="relative">
                                     <div class="absolute left-3 top-1/2 transform -translate-y-1/2 text-xs text-gray-500">Rs.</div>
@@ -176,7 +167,7 @@
                                            max="{{ $priceRange['max'] ?? 100000 }}" 
                                            value="{{ request('max_price', $priceRange['max'] ?? 100000) }}"
                                            placeholder="Max"
-                                           class="w-full bg-[#2c2c2e] border border-gray-700 text-white rounded-lg pl-8 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all hover:border-gray-600">
+                                           class="w-full bg-gray-100 border border-gray-300 text-gray-900 rounded-lg pl-8 pr-3 py-2.5 text-sm focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all hover:border-slate-200">
                                 </div>
                             </div>
                             
@@ -184,13 +175,13 @@
                             <div class="mt-4">
                                 <div class="text-xs text-gray-500 mb-2">Quick filters:</div>
                                 <div class="flex flex-wrap gap-2">
-                                    <button type="button" onclick="setQuickPrice(0, 50000)" class="quick-price-btn text-xs px-3 py-1.5 bg-[#2c2c2e] text-gray-400 rounded-lg hover:bg-[blue-500] hover:text-white transition-all border border-gray-700 hover:border-[blue-500]">
+                                    <button type="button" onclick="setQuickPrice(0, 50000)" class="quick-price-btn text-xs px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg hover:bg-[blue-500] hover:text-blue-600 transition-all border border-gray-300 hover:border-[blue-500]">
                                         Under 50k
                                     </button>
-                                    <button type="button" onclick="setQuickPrice(50000, 100000)" class="quick-price-btn text-xs px-3 py-1.5 bg-[#2c2c2e] text-gray-400 rounded-lg hover:bg-[blue-500] hover:text-white transition-all border border-gray-700 hover:border-[blue-500]">
+                                    <button type="button" onclick="setQuickPrice(50000, 100000)" class="quick-price-btn text-xs px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg hover:bg-[blue-500] hover:text-blue-600 transition-all border border-gray-300 hover:border-[blue-500]">
                                         50k - 100k
                                     </button>
-                                    <button type="button" onclick="setQuickPrice(100000, 300000)" class="quick-price-btn text-xs px-3 py-1.5 bg-[#2c2c2e] text-gray-400 rounded-lg hover:bg-[blue-500] hover:text-white transition-all border border-gray-700 hover:border-[blue-500]">
+                                    <button type="button" onclick="setQuickPrice(100000, 300000)" class="quick-price-btn text-xs px-3 py-1.5 bg-gray-100 text-gray-600 rounded-lg hover:bg-[blue-500] hover:text-blue-600 transition-all border border-gray-300 hover:border-[blue-500]">
                                         Above 100k
                                     </button>
                                 </div>
@@ -201,15 +192,15 @@
                         @if(isset($availableAttributes) && !empty($availableAttributes))
                         @foreach($availableAttributes as $parentName => $attributes)
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-3">{{ $parentName }}</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">{{ $parentName }}</label>
                             <div class="space-y-2">
                                 @foreach($attributes as $attribute)
-                                <label class="flex items-center cursor-pointer hover:bg-[#2c2c2e] rounded p-2 transition-colors">
+                                <label class="flex items-center cursor-pointer hover:bg-gray-100 rounded p-2 transition-colors">
                                     <input type="checkbox" name="attributes[{{ $parentName }}][]" value="{{ $attribute['id'] }}" 
                                            {{ in_array($attribute['id'], request('attributes.'.$parentName, [])) ? 'checked' : '' }}
-                                           class="w-4 h-4 text-[blue-500] bg-[#2c2c2e] border-gray-600 rounded focus:ring-[blue-500] focus:ring-2">
-                                    <span class="ml-3 text-sm text-gray-300 flex-1">{{ $attribute['name'] }}</span>
-                                    <span class="text-xs text-gray-500 bg-[#2c2c2e] px-2 py-0.5 rounded">{{ $attribute['count'] }}</span>
+                                           class="w-4 h-4 text-[blue-500] bg-gray-100 border-slate-200 rounded focus:ring-[blue-500] focus:ring-2">
+                                    <span class="ml-3 text-sm text-gray-700 flex-1">{{ $attribute['name'] }}</span>
+                                    <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">{{ $attribute['count'] }}</span>
                                 </label>
                                 @endforeach
                             </div>
@@ -223,11 +214,11 @@
             <!-- Main Content -->
             <div class="flex-1">
                 <!-- Compact Top Bar with Results & Sort -->
-                <div class="bg-[#1c1c1e] rounded-lg border border-gray-800/30 p-3 mb-4 md:mb-6 shadow-sm">
+                <div class="bg-white rounded-lg border border-gray-200/30 p-3 mb-4 md:mb-6 shadow-sm">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <!-- Results Info -->
                         <div class="flex items-center">
-                            <span id="results-info" class="text-gray-300 text-xs sm:text-sm">
+                            <span id="results-info" class="text-gray-700 text-xs sm:text-sm">
                                 @if($products->total() > 0)
                                     {{ $products->total() }} products found
                                 @else
@@ -238,8 +229,8 @@
                         
                         <!-- Sort Options -->
                         <div class="flex items-center gap-2">
-                            <label for="sort-select" class="text-xs text-gray-400 whitespace-nowrap">Sort:</label>
-                            <select name="sort" id="sort-select" class="bg-[#2c2c2e] border border-gray-700 text-white rounded px-2 md:px-3 py-1.5 text-xs md:text-sm focus:ring-1 focus:ring-[blue-500] focus:border-[blue-500] transition-all">
+                            <label for="sort-select" class="text-xs text-gray-600 whitespace-nowrap">Sort:</label>
+                            <select name="sort" id="sort-select" class="bg-gray-100 border border-gray-300 text-gray-900 rounded px-2 md:px-3 py-1.5 text-xs md:text-sm focus:ring-1 focus:ring-[blue-500] focus:border-[blue-500] transition-all">
                                 <option value="latest" {{ request('sort') == 'latest' ? 'selected' : '' }}>Latest</option>
                                 <option value="price_low" {{ request('sort') == 'price_low' ? 'selected' : '' }}>Price ↑</option>
                                 <option value="price_high" {{ request('sort') == 'price_high' ? 'selected' : '' }}>Price ↓</option>
@@ -254,9 +245,9 @@
                     @if($products->count() > 0)
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6 mb-8 md:mb-12" id="products-grid">
                 @foreach($products as $product)
-                    <a href="{{ route('products.show', ['category' => $category->slug ?: $category->id, 'product' => $product->slug]) }}" class="product-card block bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-[blue-500]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[blue-500]/10 cursor-pointer">
+                    <a href="{{ route('products.show', ['category' => $category->slug ?: $category->id, 'product' => $product->slug]) }}" class="product-card block bg-white rounded-xl border border-gray-200/30 overflow-hidden hover:border-[blue-500]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[blue-500]/10 cursor-pointer">
                         <!-- Product Image -->
-                        <div class="relative overflow-hidden bg-[#1a1a1c] aspect-[4/3]">
+                        <div class="relative overflow-hidden bg-white aspect-[4/3]">
                             <img 
                                 src="{{ $product->main_image }}" 
                                 alt="{{ $product->name }}" 
@@ -291,7 +282,7 @@
                             <div class="mb-2">
                                 <span class="text-xs text-[blue-500] font-medium tracking-wide">{{ $product->category->name ?? 'Uncategorized' }}</span>
                             </div>
-                            <h3 class="text-sm md:text-base font-semibold text-white mb-2 md:mb-3 line-clamp-2 group-hover:text-[blue-500] transition-colors leading-tight">
+                            <h3 class="text-sm md:text-base font-semibold text-gray-900 mb-2 md:mb-3 line-clamp-2 group-hover:text-[blue-500] transition-colors leading-tight">
                                 {{ $product->name }}
                             </h3>
                             
@@ -302,7 +293,7 @@
                                         <span class="text-sm md:text-lg font-bold text-[blue-500]">LKR {{ number_format($product->final_price, 2) }}</span>
                                     @else
                                         @if($product->price > 0 && $product->final_price > 0)
-                                            <span class="text-sm md:text-lg font-bold text-white">LKR {{ number_format($product->final_price, 2) }}</span>
+                                            <span class="text-sm md:text-lg font-bold text-gray-900">LKR {{ number_format($product->final_price, 2) }}</span>
                                         @else
                                             <span class="text-sm md:text-lg font-bold text-[blue-500]">Contact for Price</span>
                                         @endif
@@ -317,22 +308,15 @@
                                 </div>
                             @endif
                             
-                            {{-- TEMPORARILY HIDDEN: Payment Method Badges (KOKO Pay & Installments) --}}
-                            {{-- @include('components.payment-badges') --}}
+                            <x-payment-badges />
                             
-                            <div class="mt-auto">
-                                @if($product->can_add_to_cart)
-                                    <button onclick="event.preventDefault(); event.stopPropagation(); addToCartFromCategory({{ $product->id }})" 
-                                            class="w-full bg-gradient-to-r from-primary-500/15 to-blue-500/15 backdrop-blur-sm border border-primary-400/40 hover:from-primary-500/25 hover:to-blue-500/25 hover:border-primary-400/60 text-primary-200 px-3 md:px-4 py-2 md:py-2.5 rounded-xl text-xs md:text-sm font-bold transition-all duration-300 shadow-lg hover:shadow-primary-500/20 hover:-translate-y-0.5 tracking-wide">
-                                        Add to Cart
-                                        </button>
-                                    @else
-                                        <button disabled 
-                                                class="w-full bg-[#2c2c2e] text-gray-500 px-3 md:px-4 py-2 md:py-2.5 rounded-lg text-xs md:text-sm font-medium cursor-not-allowed border border-gray-700"
-                                                title="{{ $product->cart_restriction_reason }}">
-                                            {{ $product->cart_restriction_reason ?: 'Unavailable' }}
-                                        </button>
-                                @endif
+                            <div class="mt-auto pt-3">
+                                <x-add-to-cart-button
+                                    :product-id="$product->id"
+                                    :disabled="!$product->can_add_to_cart"
+                                    :reason="$product->cart_restriction_reason ?: 'Unavailable'"
+                                    size="sm"
+                                />
                             </div>
                         </div>
                     </a>
@@ -349,13 +333,13 @@
                         <!-- No Products Found -->
                         <div class="text-center py-16">
                             <div class="max-w-md mx-auto">
-                                <div class="bg-[#2c2c2e] rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-700">
+                                <div class="bg-gray-100 rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-300">
                                     <svg class="w-12 h-12 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
                                         <path fill-rule="evenodd" d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                                     </svg>
                                 </div>
-                                <h3 class="text-xl font-semibold text-white mb-2">No products found</h3>
-                                <p class="text-gray-400 mb-6">Try adjusting your filters to see more results.</p>
+                                <h3 class="text-xl font-semibold text-gray-900 mb-2">No products found</h3>
+                                <p class="text-gray-600 mb-6">Try adjusting your filters to see more results.</p>
                                 <button onclick="clearAllFilters()" class="bg-[blue-500] hover:bg-[blue-600] text-white px-6 py-3 rounded-lg font-semibold transition-all inline-block">
                                     Clear Filters
                                 </button>
@@ -409,7 +393,7 @@
     }
     
     .custom-scrollbar::-webkit-scrollbar-track {
-        background: #2c2c2e;
+        background: #f3f4f6;
         border-radius: 3px;
     }
     
@@ -424,7 +408,7 @@
 
     /* Loading spinner */
     .loading-spinner {
-        border: 2px solid #2c2c2e;
+        border: 2px solid #e5e7eb;
         border-top: 2px solid blue-500;
         border-radius: 50%;
         width: 20px;
@@ -708,7 +692,7 @@
                 <div class="flex justify-center items-center py-16">
                     <div class="text-center">
                         <div class="loading-spinner mx-auto mb-4"></div>
-                        <p class="text-gray-400">Loading products...</p>
+                        <p class="text-gray-600">Loading products...</p>
                     </div>
                 </div>
             `;
@@ -719,12 +703,12 @@
             elements.productsContainer.innerHTML = `
                 <div class="text-center py-16">
                     <div class="max-w-md mx-auto">
-                        <div class="bg-[#2c2c2e] rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-700">
+                        <div class="bg-gray-100 rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-300">
                             <svg class="w-12 h-12 text-red-500" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
                             </svg>
                         </div>
-                        <h3 class="text-xl font-semibold text-white mb-2">Error Loading Products</h3>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">Error Loading Products</h3>
                         <p class="text-red-400 mb-6">${message}</p>
                         <button onclick="location.reload()" class="bg-[blue-500] hover:bg-[blue-600] text-white px-6 py-3 rounded-lg font-semibold transition-all">
                             Reload Page
@@ -742,13 +726,13 @@
                 elements.productsContainer.innerHTML = `
                     <div class="text-center py-16">
                         <div class="max-w-md mx-auto">
-                            <div class="bg-[#2c2c2e] rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-700">
+                            <div class="bg-gray-100 rounded-xl w-24 h-24 flex items-center justify-center mx-auto mb-6 border border-gray-300">
                                 <svg class="w-12 h-12 text-gray-500" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M10 2C5.58 2 2 5.58 2 10s3.58 8 8 8 8-3.58 8-8-3.58-8-8-8zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
                                 </svg>
                             </div>
-                            <h3 class="text-xl font-semibold text-white mb-2">No products found</h3>
-                            <p class="text-gray-400 mb-6">Try adjusting your filters to see more results.</p>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No products found</h3>
+                            <p class="text-gray-600 mb-6">Try adjusting your filters to see more results.</p>
                             <button onclick="clearAllFilters()" class="bg-[blue-500] hover:bg-[blue-600] text-white px-6 py-3 rounded-lg font-semibold transition-all">
                                 Clear Filters
                             </button>
@@ -776,7 +760,7 @@
                                  <span class="text-lg font-bold text-[blue-500]">LKR ${new Intl.NumberFormat().format(product.final_price)}</span>`;
                 } else {
                     if (product.final_price > 0) {
-                        priceHTML = `<span class="text-lg font-bold text-white">LKR ${new Intl.NumberFormat().format(product.final_price)}</span>`;
+                        priceHTML = `<span class="text-lg font-bold text-gray-900">LKR ${new Intl.NumberFormat().format(product.final_price)}</span>`;
                     } else {
                         priceHTML = `<span class="text-lg font-bold text-[blue-500]">Contact for Price</span>`;
                     }
@@ -788,8 +772,8 @@
                 const productUrl = `/${categorySlug}/${productSlug}`;
                 
                 gridHTML += `
-                    <a href="${productUrl}" class="product-card block bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-[blue-500]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[blue-500]/10 cursor-pointer">
-                        <div class="relative overflow-hidden bg-[#1a1a1c] aspect-[4/3]">
+                    <a href="${productUrl}" class="product-card block bg-white rounded-xl border border-gray-200/30 overflow-hidden hover:border-[blue-500]/30 transition-all duration-300 group shadow-lg hover:shadow-xl hover:shadow-[blue-500]/10 cursor-pointer">
+                        <div class="relative overflow-hidden bg-white aspect-[4/3]">
                             <img src="${product.main_image}" alt="${product.name}" class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105 p-6 bg-white/5 rounded-lg" loading="lazy">
                             ${stockBadge}
                             ${saleBadge}
@@ -798,16 +782,26 @@
                             <div class="mb-2">
                                 <span class="text-xs text-[blue-500] font-medium tracking-wide">${product.category?.name || 'Uncategorized'}</span>
                             </div>
-                            <h3 class="text-base font-semibold text-white mb-3 line-clamp-2 group-hover:text-[blue-500] transition-colors leading-tight">
+                            <h3 class="text-base font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-[blue-500] transition-colors leading-tight">
                                 ${product.name}
                             </h3>
                             <div class="flex items-center justify-between mb-4">
                                 <div class="flex flex-col">${priceHTML}</div>
                             </div>
+                            <div class="payment-badges mt-2 mb-2">
+                                <span class="payment-badge payment-badge--koko" title="KOKO Pay — Buy Now Pay Later">
+                                    <img src="{{ asset('images/kokopay-logo.png') }}" alt="" class="payment-badge__icon" width="16" height="16" loading="lazy">
+                                    <span>KOKO Pay</span>
+                                </span>
+                                <span class="payment-badge payment-badge--installments" title="Installment plans available">
+                                    <svg class="payment-badge__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                                    <span>Installments</span>
+                                </span>
+                            </div>
                             <div class="mt-auto">
                                 ${product.stock_quantity > 0 
-                                    ? `<button onclick="event.preventDefault(); event.stopPropagation(); addToCart(${product.id})" class="w-full bg-gradient-to-r from-primary-500/15 to-blue-500/15 backdrop-blur-sm border border-primary-400/40 hover:from-primary-500/25 hover:to-blue-500/25 hover:border-primary-400/60 text-primary-200 px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-300 shadow-lg hover:shadow-primary-500/20 hover:-translate-y-0.5 tracking-wide">Add to Cart</button>`
-                                    : `<button disabled class="w-full bg-[#2c2c2e] text-gray-500 px-4 py-2.5 rounded-lg text-sm font-medium cursor-not-allowed border border-gray-700">Out of Stock</button>`
+                                    ? `<button type="button" data-add-to-cart onclick="event.preventDefault(); event.stopPropagation(); addToCart(${product.id})" class="btn-add-to-cart w-full btn-add-to-cart--sm"><span class="btn-add-to-cart__icon-wrap" aria-hidden="true"><svg class="btn-add-to-cart__icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg></span><span class="btn-add-to-cart__text">Add to Cart</span><span class="btn-add-to-cart__loader" aria-hidden="true"><svg class="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg></span></button>`
+                                    : `<button type="button" disabled class="btn-add-to-cart btn-add-to-cart--disabled w-full btn-add-to-cart--sm"><span>Out of Stock</span></button>`
                                 }
                             </div>
                         </div>
@@ -860,14 +854,14 @@
                 prevParams.set('page', pagination.current_page - 1);
                 paginationHTML += `
                     <a href="?${prevParams.toString()}" 
-                       class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-300 bg-gray-800 border border-gray-700 rounded-md hover:bg-gray-700 hover:text-white transition-colors flex-shrink-0">
+                       class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-700 bg-gray-50 border border-gray-300 rounded-md hover:bg-gray-100 hover:text-blue-600 transition-colors flex-shrink-0">
                         <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
                     </a>`;
             } else {
                 paginationHTML += `
-                    <span class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-800 border border-gray-700 rounded-md cursor-not-allowed flex-shrink-0">
+                    <span class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-50 border border-gray-300 rounded-md cursor-not-allowed flex-shrink-0">
                         <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
                         </svg>
@@ -882,9 +876,9 @@
             if (startPage > 1) {
                 const firstParams = new URLSearchParams(currentParams);
                 firstParams.set('page', 1);
-                paginationHTML += `<a href="?${firstParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-300 bg-gray-800 border border-gray-700 rounded-md hover:bg-gray-700 hover:text-white transition-colors min-w-[32px] sm:min-w-[36px] text-center">1</a>`;
+                paginationHTML += `<a href="?${firstParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-700 bg-gray-50 border border-gray-300 rounded-md hover:bg-gray-100 hover:text-blue-600 transition-colors min-w-[32px] sm:min-w-[36px] text-center">1</a>`;
                 if (startPage > 2) {
-                    paginationHTML += `<span class="hidden sm:inline-flex px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-800 border border-gray-700 rounded-md">...</span>`;
+                    paginationHTML += `<span class="hidden sm:inline-flex px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-50 border border-gray-300 rounded-md">...</span>`;
                 }
             }
             
@@ -898,18 +892,18 @@
                     // Show only critical pages on mobile (current, first, last, and adjacent)
                     const showOnMobile = (page === 1 || page === pagination.last_page || Math.abs(page - pagination.current_page) <= 1);
                     const mobileClass = showOnMobile ? '' : 'hidden sm:inline-flex';
-                    paginationHTML += `<a href="?${pageParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-300 bg-gray-800 border border-gray-700 rounded-md hover:bg-gray-700 hover:text-white transition-colors min-w-[32px] sm:min-w-[36px] text-center ${mobileClass}">${page}</a>`;
+                    paginationHTML += `<a href="?${pageParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-700 bg-gray-50 border border-gray-300 rounded-md hover:bg-gray-100 hover:text-blue-600 transition-colors min-w-[32px] sm:min-w-[36px] text-center ${mobileClass}">${page}</a>`;
                 }
             }
             
             // Show last page if we're not ending at the last page
             if (endPage < pagination.last_page) {
                 if (endPage < pagination.last_page - 1) {
-                    paginationHTML += `<span class="hidden sm:inline-flex px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-800 border border-gray-700 rounded-md">...</span>`;
+                    paginationHTML += `<span class="hidden sm:inline-flex px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-50 border border-gray-300 rounded-md">...</span>`;
                 }
                 const lastParams = new URLSearchParams(currentParams);
                 lastParams.set('page', pagination.last_page);
-                paginationHTML += `<a href="?${lastParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-300 bg-gray-800 border border-gray-700 rounded-md hover:bg-gray-700 hover:text-white transition-colors min-w-[32px] sm:min-w-[36px] text-center">${pagination.last_page}</a>`;
+                paginationHTML += `<a href="?${lastParams.toString()}" class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-700 bg-gray-50 border border-gray-300 rounded-md hover:bg-gray-100 hover:text-blue-600 transition-colors min-w-[32px] sm:min-w-[36px] text-center">${pagination.last_page}</a>`;
             }
             
             // Next page link
@@ -918,14 +912,14 @@
                 nextParams.set('page', pagination.current_page + 1);
                 paginationHTML += `
                     <a href="?${nextParams.toString()}" 
-                       class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-300 bg-gray-800 border border-gray-700 rounded-md hover:bg-gray-700 hover:text-white transition-colors flex-shrink-0">
+                       class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-700 bg-gray-50 border border-gray-300 rounded-md hover:bg-gray-100 hover:text-blue-600 transition-colors flex-shrink-0">
                         <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
                     </a>`;
             } else {
                 paginationHTML += `
-                    <span class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-800 border border-gray-700 rounded-md cursor-not-allowed flex-shrink-0">
+                    <span class="px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm leading-4 text-gray-500 bg-gray-50 border border-gray-300 rounded-md cursor-not-allowed flex-shrink-0">
                         <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
@@ -1161,12 +1155,8 @@
 
     // Global function for add to cart from category page
     window.addToCartFromCategory = function(productId) {
-        const button = event.target;
-        const originalText = button.textContent;
-        
-        // Disable button during request
-        button.disabled = true;
-        button.textContent = 'Adding...';
+        const button = event?.target?.closest('[data-add-to-cart], .btn-add-to-cart, button') || event?.target;
+        if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'loading');
 
         fetch('/cart/add', {
             method: 'POST',
@@ -1181,44 +1171,20 @@
         })
         .then(response => response.json())
         .then(data => {
-            button.disabled = false;
-            button.innerHTML = originalText;
-            
             if (data.success) {
-                // Professional success feedback - no childish animations
-                button.classList.add('bg-gray-700', 'border-primary-500');
-                button.innerHTML = 'Added to Cart';
-                
-                setTimeout(() => {
-                    button.classList.remove('bg-gray-700', 'border-primary-500');
-                    button.innerHTML = originalText;
-                }, 1500);
-                
-                // Get product name for animation
-                const productCard = button.closest('.product-card');
-                const productName = productCard.querySelector('h3')?.textContent.trim() || 'Product';
-                
-                // Use professional cart animation (no flashy effects)
+                if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'success');
+                const productCard = button?.closest('.product-card, a.group, [class*="product"]');
+                const productName = productCard?.querySelector('h3')?.textContent?.trim() || 'Product';
                 window.animateCartAddition(data.cart_total, productName);
-                
             } else {
-                // Professional error feedback
-                button.classList.add('bg-red-900', 'border-red-500');
-                button.innerHTML = 'Error - Try Again';
-                
-                setTimeout(() => {
-                    button.classList.remove('bg-red-900', 'border-red-500');
-                    button.innerHTML = originalText;
-                }, 1500);
-                
+                if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'idle');
                 showNotification(data.message, 'error');
             }
         })
         .catch(error => {
-            button.disabled = false;
-            button.textContent = originalText;
+            if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'idle');
             console.error('Cart Error Details:', error);
-            showNotification('Something went wrong. Please try again. Check console for details.', 'error');
+            showNotification('Something went wrong. Please try again.', 'error');
         });
     }
     

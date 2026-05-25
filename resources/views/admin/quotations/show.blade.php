@@ -9,10 +9,10 @@
     <div class="flex justify-between items-center">
         <div>
             <div class="flex items-center space-x-3 mb-2">
-                <a href="{{ route('admin.quotations.index') }}" class="text-gray-400 hover:text-white">
+                <a href="{{ route('admin.quotations.index') }}" class="text-gray-600 hover:text-blue-600">
                     <i class="fas fa-arrow-left"></i>
                 </a>
-                <h1 class="text-3xl font-bold text-white">{{ $quotation->quotation_number }}</h1>
+                <h1 class="text-3xl font-bold text-gray-900">{{ $quotation->quotation_number }}</h1>
                 <span class="inline-flex px-3 py-1 text-sm font-semibold rounded-full 
                     @if($quotation->status_color === 'yellow') bg-yellow-100 text-yellow-800
                     @elseif($quotation->status_color === 'blue') bg-blue-100 text-blue-800
@@ -28,7 +28,7 @@
                 </span>
                 @endif
             </div>
-            <p class="text-gray-400">Created {{ $quotation->created_at->format('F d, Y \a\t g:i A') }}</p>
+            <p class="text-gray-600">Created {{ $quotation->created_at->format('F d, Y \a\t g:i A') }}</p>
         </div>
         <div class="flex space-x-3">
             <a href="{{ route('admin.quotations.download', $quotation) }}" 
@@ -47,29 +47,29 @@
         <div class="lg:col-span-2 space-y-6">
             
             <!-- Customer Information -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-user mr-2 text-blue-400"></i>
                     Customer Information
                 </h3>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Name</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Name</label>
                         <p class="text-white">{{ $quotation->customer_name }}</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Phone</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Phone</label>
                         <p class="text-white">{{ $quotation->customer_phone }}</p>
                     </div>
                     @if($quotation->customer_email)
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Email</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Email</label>
                         <p class="text-white">{{ $quotation->customer_email }}</p>
                     </div>
                     @endif
                     @if($quotation->customer_address)
                     <div class="md:col-span-2">
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Address</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Address</label>
                         <p class="text-white">
                             {{ $quotation->customer_address }}
                             @if($quotation->customer_city), {{ $quotation->customer_city }}@endif
@@ -82,34 +82,34 @@
             </div>
 
             <!-- Items -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 overflow-hidden">
-                <div class="p-6 border-b border-gray-800">
-                    <h3 class="text-lg font-semibold text-white flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 overflow-hidden">
+                <div class="p-6 border-b border-gray-200">
+                    <h3 class="text-lg font-semibold text-gray-900 flex items-center">
                         <i class="fas fa-shopping-cart mr-2 text-green-400"></i>
                         Items ({{ count($quotation->items_data) }})
                     </h3>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full">
-                        <thead class="bg-[#0f0f0f]">
+                        <thead class="bg-white">
                             <tr>
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase">Product</th>
-                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-300 uppercase">Qty</th>
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase">Unit Price</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase">Product</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-gray-700 uppercase">Qty</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-700 uppercase">Unit Price</th>
                                 @if($quotation->total_discount > 0)
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase">Discount</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-700 uppercase">Discount</th>
                                 @endif
-                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-300 uppercase">Total</th>
+                                <th class="px-6 py-3 text-right text-xs font-medium text-gray-700 uppercase">Total</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-800">
+                        <tbody class="divide-y divide-gray-200">
                             @foreach($quotation->items_data as $item)
                             <tr>
                                 <td class="px-6 py-4">
                                     <div class="flex flex-col">
-                                        <span class="text-white font-medium">{{ $item['product']['name'] }}</span>
+                                        <span class="text-gray-900 font-medium">{{ $item['product']['name'] }}</span>
                                         @if(isset($item['product']['description']) && $item['product']['description'])
-                                        <span class="text-sm text-gray-400">{{ Str::limit($item['product']['description'], 100) }}</span>
+                                        <span class="text-sm text-gray-600">{{ Str::limit($item['product']['description'], 100) }}</span>
                                         @endif
                                     </div>
                                 </td>
@@ -120,11 +120,11 @@
                                     @if($item['line_discount'] > 0)
                                     <span class="text-red-400">-{{ number_format($item['line_discount'], 2) }}</span>
                                     @else
-                                    <span class="text-gray-400">-</span>
+                                    <span class="text-gray-600">-</span>
                                     @endif
                                 </td>
                                 @endif
-                                <td class="px-6 py-4 text-right text-white font-medium">{{ number_format($item['line_total'], 2) }}</td>
+                                <td class="px-6 py-4 text-right text-gray-900 font-medium">{{ number_format($item['line_total'], 2) }}</td>
                             </tr>
                             @endforeach
                         </tbody>
@@ -132,38 +132,38 @@
                 </div>
                 
                 <!-- Currency Note -->
-                <div class="px-6 py-2 bg-[#0f0f0f] text-right">
-                    <span class="text-xs text-gray-400 italic">All amounts are in Sri Lankan Rupees (LKR)</span>
+                <div class="px-6 py-2 bg-white text-right">
+                    <span class="text-xs text-gray-600 italic">All amounts are in Sri Lankan Rupees (LKR)</span>
                 </div>
             </div>
 
             <!-- Notes -->
             @if($quotation->notes)
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-sticky-note mr-2 text-yellow-400"></i>
                     Customer Notes
                 </h3>
-                <p class="text-gray-300">{{ $quotation->notes }}</p>
+                <p class="text-gray-700">{{ $quotation->notes }}</p>
             </div>
             @endif
 
             <!-- Admin Notes -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-user-shield mr-2 text-purple-400"></i>
                     Admin Notes
                 </h3>
                 @if($quotation->admin_notes)
-                <div class="bg-[#0f0f0f] rounded-lg p-4 mb-4">
-                    <p class="text-gray-300">{{ $quotation->admin_notes }}</p>
+                <div class="bg-white rounded-lg p-4 mb-4">
+                    <p class="text-gray-700">{{ $quotation->admin_notes }}</p>
                 </div>
                 @endif
                 <form onsubmit="updateAdminNotes(event)">
                     <div class="flex space-x-3">
                         <textarea id="admin-notes" 
                                   placeholder="Add admin notes..."
-                                  class="flex-1 px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
+                                  class="flex-1 px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
                                   rows="3">{{ $quotation->admin_notes }}</textarea>
                         <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg transition-colors">
                             Save
@@ -177,35 +177,35 @@
         <div class="space-y-6">
             
             <!-- Summary -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-calculator mr-2 text-green-400"></i>
                     Summary
                 </h3>
                 <div class="space-y-3">
                     <div class="flex justify-between">
-                        <span class="text-gray-400">Subtotal:</span>
+                        <span class="text-gray-600">Subtotal:</span>
                         <span class="text-white">{{ number_format($quotation->original_subtotal > 0 ? $quotation->original_subtotal : $quotation->subtotal, 2) }}</span>
                     </div>
                     @if($quotation->total_discount > 0)
                     <div class="flex justify-between">
-                        <span class="text-gray-400">Total Discount:</span>
+                        <span class="text-gray-600">Total Discount:</span>
                         <span class="text-red-400">-{{ number_format($quotation->total_discount, 2) }}</span>
                     </div>
                     @endif
                     @if($quotation->shipping_cost > 0)
                     <div class="flex justify-between">
-                        <span class="text-gray-400">Shipping:</span>
+                        <span class="text-gray-600">Shipping:</span>
                         <span class="text-white">{{ number_format($quotation->shipping_cost, 2) }}</span>
                     </div>
                     @endif
                     @if($quotation->tax_amount > 0)
                     <div class="flex justify-between">
-                        <span class="text-gray-400">Tax:</span>
+                        <span class="text-gray-600">Tax:</span>
                         <span class="text-white">{{ number_format($quotation->tax_amount, 2) }}</span>
                     </div>
                     @endif
-                    <div class="border-t border-gray-700 pt-3">
+                    <div class="border-t border-gray-300 pt-3">
                         <div class="flex justify-between">
                             <span class="text-white font-semibold">Total:</span>
                             <span class="text-white font-bold text-lg">{{ number_format($quotation->total_amount, 2) }}</span>
@@ -215,41 +215,41 @@
             </div>
 
             <!-- Quotation Details -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-info-circle mr-2 text-blue-400"></i>
                     Details
                 </h3>
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Valid Until</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Valid Until</label>
                         <p class="text-white">{{ $quotation->valid_until->format('F d, Y') }}</p>
-                        <p class="text-xs text-gray-400">{{ $quotation->valid_until->diffForHumans() }}</p>
+                        <p class="text-xs text-gray-600">{{ $quotation->valid_until->diffForHumans() }}</p>
                     </div>
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Created</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Created</label>
                         <p class="text-white">{{ $quotation->created_at->format('F d, Y g:i A') }}</p>
                     </div>
                     @if($quotation->user)
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Customer Account</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Customer Account</label>
                         <p class="text-white">{{ $quotation->user->name }}</p>
-                        <p class="text-xs text-gray-400">{{ $quotation->user->email }}</p>
+                        <p class="text-xs text-gray-600">{{ $quotation->user->email }}</p>
                     </div>
                     @endif
                     @if($quotation->viewedByAdmin)
                     <div>
-                        <label class="block text-sm font-medium text-gray-400 mb-1">Last Viewed By</label>
+                        <label class="block text-sm font-medium text-gray-600 mb-1">Last Viewed By</label>
                         <p class="text-white">{{ $quotation->viewedByAdmin->name }}</p>
-                        <p class="text-xs text-gray-400">{{ $quotation->admin_viewed_at->diffForHumans() }}</p>
+                        <p class="text-xs text-gray-600">{{ $quotation->admin_viewed_at->diffForHumans() }}</p>
                     </div>
                     @endif
                 </div>
             </div>
 
             <!-- Quick Actions -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                     <i class="fas fa-bolt mr-2 text-yellow-400"></i>
                     Quick Actions
                 </h3>
@@ -270,13 +270,13 @@
 </div>
 
 <!-- Status Update Modal -->
-<div id="status-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-    <div class="bg-[#1a1a1c] rounded-xl border border-gray-800 p-6 w-full max-w-md">
-        <h3 class="text-lg font-semibold text-white mb-4">Update Quotation Status</h3>
+<div id="status-modal" class="hidden fixed inset-0 bg-gray-900/40 flex items-center justify-center z-50">
+    <div class="bg-white rounded-xl border border-gray-200 p-6 w-full max-w-md">
+        <h3 class="text-lg font-semibold text-gray-900 mb-4">Update Quotation Status</h3>
         <form onsubmit="updateQuotationStatus(event)">
             <div class="mb-4">
-                <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
-                <select id="status-select" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                <select id="status-select" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <option value="pending" {{ $quotation->status === 'pending' ? 'selected' : '' }}>Pending</option>
                     <option value="sent" {{ $quotation->status === 'sent' ? 'selected' : '' }}>Sent</option>
                     <option value="accepted" {{ $quotation->status === 'accepted' ? 'selected' : '' }}>Accepted</option>

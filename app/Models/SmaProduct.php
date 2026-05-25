@@ -162,8 +162,10 @@ class SmaProduct extends Model
             return 'https://erpsys.laptopexpert.lk/assets/uploads/' . $this->image;
         }
         
-        // Get first photo if no main image
-        $firstPhoto = $this->photos()->first();
+        // Use eager-loaded photos when available to avoid N+1 queries
+        $firstPhoto = $this->relationLoaded('photos')
+            ? $this->photos->first()
+            : $this->photos()->first();
         if ($firstPhoto) {
             if (str_starts_with($firstPhoto->photo, 'http')) {
                 return $firstPhoto->photo;

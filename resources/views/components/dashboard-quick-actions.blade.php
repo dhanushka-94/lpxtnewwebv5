@@ -1,6 +1,6 @@
 {{-- Dashboard Quick Actions Component --}}
-<div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-    <h3 class="text-lg font-medium text-white mb-4">Quick Actions</h3>
+<div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
     
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <!-- View Today's Orders -->
@@ -14,7 +14,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-white">Today's Orders</p>
-                    <p class="text-xs text-gray-400">{{ $stats['today_orders'] }} orders</p>
+                    <p class="text-xs text-gray-600">{{ $stats['today_orders'] }} orders</p>
                 </div>
             </div>
             <svg class="w-4 h-4 text-primary-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -33,7 +33,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-white">Pending Orders</p>
-                    <p class="text-xs text-gray-400">{{ $stats['pending_orders'] }} orders</p>
+                    <p class="text-xs text-gray-600">{{ $stats['pending_orders'] }} orders</p>
                 </div>
             </div>
             <svg class="w-4 h-4 text-yellow-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -52,7 +52,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-white">This Week</p>
-                    <p class="text-xs text-gray-400">{{ $stats['weekly_orders'] }} orders</p>
+                    <p class="text-xs text-gray-600">{{ $stats['weekly_orders'] }} orders</p>
                 </div>
             </div>
             <svg class="w-4 h-4 text-blue-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -71,7 +71,7 @@
                 </div>
                 <div>
                     <p class="text-sm font-medium text-white">Transactions</p>
-                    <p class="text-xs text-gray-400">View payments</p>
+                    <p class="text-xs text-gray-600">View payments</p>
                 </div>
             </div>
             <svg class="w-4 h-4 text-green-400 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">

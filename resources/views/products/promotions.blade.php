@@ -20,45 +20,29 @@
 @endpush
 
 @section('content')
-<div class="min-h-screen bg-[#0f0f0f]">
-    <!-- Compact Header Section -->
-    <section class="relative bg-gradient-to-r from-[#0f0f0f] to-[#1a1a1c] border-b border-gray-800/30 py-8">
-        <div class="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-transparent"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center space-x-4">
-                    <div class="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl">
-                        <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h1 class="text-2xl md:text-3xl font-bold text-white">
-                            Promotions & <span class="text-blue-500">Deals</span>
-                        </h1>
-                        <p class="text-sm text-gray-400 mt-1">
-                            Discover amazing deals with up to 50% off!
-                        </p>
-                    </div>
-                </div>
-                <div class="hidden md:block">
-                    <span class="inline-flex items-center px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg text-blue-500 text-sm font-medium">
-                        {{ $products->total() }} Products on Sale
-                    </span>
-                </div>
-            </div>
-        </div>
-    </section>
+<div class="info-page min-h-screen">
+    <x-page-hero
+        badge="Limited time offers"
+        title="Promotions &"
+        highlight="Deals"
+        description="Save on brand new and used laptops, accessories, and more."
+    >
+        <x-slot name="actions">
+            <span class="promo-hero-badge">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                {{ $products->total() }} products on sale
+            </span>
+        </x-slot>
+    </x-page-hero>
 
-    <!-- Main Content with Sidebar -->
-    <section class="py-8">
+    <section class="py-8 -mt-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row gap-8">
                 
                 <!-- Left Sidebar - Category Filter -->
                 <div class="lg:w-64 flex-shrink-0">
-                    <div class="bg-[#1a1a1c] rounded-xl border border-gray-800/30 p-6 sticky top-6">
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center">
+                    <div class="bg-white rounded-xl border border-gray-200/30 p-6 sticky top-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center">
                             <svg class="w-5 h-5 mr-2 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"/>
                             </svg>
@@ -67,32 +51,32 @@
                         
                         <div class="space-y-2">
                             <a href="{{ route('promotions.index') }}" 
-                               class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ !request('category') ? 'bg-blue-500 text-black' : 'text-gray-300 hover:bg-blue-500/10 hover:text-blue-500' }}">
+                               class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all {{ !request('category') ? 'bg-blue-500 text-white' : 'text-gray-700 hover:bg-blue-500/10 hover:text-blue-500' }}">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                                 </svg>
                                 All Deals
                                 @if(!request('category'))
-                                    <span class="ml-auto text-xs bg-black/20 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
+                                    <span class="ml-auto text-xs bg-white/50 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
                                 @endif
                             </a>
                             
                             @foreach($categories as $category)
                                 <a href="{{ route('promotions.index', ['category' => $category->slug ?: $category->id]) }}" 
-                                   class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all group {{ request('category') == ($category->slug ?: $category->id) ? 'bg-blue-500 text-black' : 'text-gray-300 hover:bg-blue-500/10 hover:text-blue-500' }}">
+                                   class="flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-all group {{ request('category') == ($category->slug ?: $category->id) ? 'bg-blue-500 text-white' : 'text-gray-700 hover:bg-blue-500/10 hover:text-blue-500' }}">
                                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
                                     </svg>
                                     <span class="truncate">{{ $category->name }}</span>
                                     @if(request('category') == ($category->slug ?: $category->id))
-                                        <span class="ml-auto text-xs bg-black/20 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
+                                        <span class="ml-auto text-xs bg-white/50 px-2 py-0.5 rounded-full">{{ $products->total() }}</span>
                                     @endif
                                 </a>
                             @endforeach
                         </div>
 
                         <!-- Mobile Category Count -->
-                        <div class="block md:hidden mt-4 pt-4 border-t border-gray-700">
+                        <div class="block md:hidden mt-4 pt-4 border-t border-gray-300">
                             <span class="inline-flex items-center px-3 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg text-blue-500 text-xs font-medium">
                                 {{ $products->total() }} Products on Sale
                             </span>
@@ -106,11 +90,12 @@
                         <!-- Products Grid -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
                     @foreach($products as $product)
+                        <div class="promo-product-card group flex flex-col">
                         <a href="{{ route('products.show', ['category' => $product->category->slug ?: $product->category->id, 'product' => $product->slug]) }}" 
-                           class="group bg-[#1c1c1e] rounded-xl border border-gray-800/30 overflow-hidden hover:border-blue-500/30 transition-all duration-300 shadow-lg hover:shadow-xl hover:shadow-blue-500/10">
+                           class="flex flex-col flex-1">
                             
                             <!-- Product Image -->
-                            <div class="relative overflow-hidden bg-[#1a1a1c] aspect-square">
+                            <div class="relative overflow-hidden bg-white aspect-square">
                                 <img 
                                     src="{{ $product->main_image }}" 
                                     alt="{{ $product->name }}" 
@@ -139,7 +124,7 @@
                                     <span class="text-xs text-blue-500 font-medium">{{ $product->category->name }}</span>
                                 </div>
                                 
-                                <h3 class="text-sm font-semibold text-white mb-3 line-clamp-2 group-hover:text-blue-500 transition-colors">
+                                <h3 class="text-sm font-semibold text-gray-900 mb-3 line-clamp-2 group-hover:text-blue-500 transition-colors">
                                     {{ $product->name }}
                                 </h3>
 
@@ -165,25 +150,22 @@
                                     </div>
                                 @endif
                                 
-                                {{-- TEMPORARILY HIDDEN: Payment Method Badges (KOKO Pay & Installments) --}}
-                                {{-- @include('components.payment-badges') --}}
+                                <x-payment-badges />
 
-                                <!-- Add to Cart Button -->
-                                <div class="mt-auto">
-                                    @if($product->can_add_to_cart)
-                                        <button onclick="event.preventDefault(); event.stopPropagation(); addToCartFromPromo({{ $product->id }}, '{{ addslashes($product->name) }}')" 
-                                                class="w-full bg-blue-500 hover:bg-blue-600 text-black px-4 py-2.5 rounded-lg text-sm font-semibold transition-all">
-                                            Add to Cart
-                                        </button>
-                                    @else
-                                        <button class="w-full bg-gray-600/50 text-gray-400 px-4 py-2.5 rounded-lg text-sm font-semibold cursor-not-allowed" 
-                                                disabled title="{{ $product->cart_restriction_reason }}">
-                                            {{ $product->cart_restriction_reason ?: 'Unavailable' }}
-                                        </button>
-                                    @endif
-                                </div>
                             </div>
                         </a>
+                                <div class="p-4 pt-0">
+                                    <x-add-to-cart-button
+                                        :product-id="$product->id"
+                                        handler="addToCartFromPromo"
+                                        :product-name="$product->name"
+                                        :disabled="!$product->can_add_to_cart"
+                                        :reason="$product->cart_restriction_reason ?: 'Unavailable'"
+                                        :sale="true"
+                                        size="sm"
+                                    />
+                                </div>
+                        </div>
                     @endforeach
                 </div>
 
@@ -194,16 +176,16 @@
                     @else
                         <!-- No Products -->
                         <div class="text-center py-16">
-                            <div class="w-24 h-24 bg-[#2c2c2e] rounded-full flex items-center justify-center mx-auto mb-6">
+                            <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
                                 <svg class="w-12 h-12 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
                                           d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                                 </svg>
                             </div>
-                            <h3 class="text-xl font-semibold text-white mb-2">No Active Promotions</h3>
-                            <p class="text-gray-400 mb-6">There are currently no promotional products available in this category. Check back soon for amazing deals!</p>
+                            <h3 class="text-xl font-semibold text-gray-900 mb-2">No Active Promotions</h3>
+                            <p class="text-gray-600 mb-6">There are currently no promotional products available in this category. Check back soon for amazing deals!</p>
                             <a href="{{ route('products.index') }}" 
-                               class="inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-black font-semibold rounded-lg transition-all">
+                               class="inline-flex items-center px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition-all">
                                 Browse All Products
                             </a>
                         </div>
@@ -220,13 +202,9 @@
 <script>
 // Enhanced Add to Cart from Promotions Page with Animations
 function addToCartFromPromo(productId, productName = 'Promotional Item') {
-    const button = event.target;
-    const originalText = button.textContent;
-    
-    // Disable button during request
-    button.disabled = true;
-    button.textContent = 'Adding...';
-    
+    const button = event?.target?.closest('[data-add-to-cart], .btn-add-to-cart, button') || event?.target;
+    if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'loading');
+
     fetch('{{ route("cart.add") }}', {
         method: 'POST',
         headers: {
@@ -240,27 +218,16 @@ function addToCartFromPromo(productId, productName = 'Promotional Item') {
     })
     .then(response => response.json())
     .then(data => {
-        button.disabled = false;
-        button.textContent = originalText;
-        
         if (data.success) {
-            // Animate cart addition with enhanced effects (simplified)
+            if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'success');
             window.animateCartAddition(data.cart_total, productName);
-            
-            // Add special promotional success effect
-            button.classList.add('cart-success-flash');
-            setTimeout(() => {
-                button.classList.remove('cart-success-flash');
-            }, 1000);
-            
         } else {
+            if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'idle');
             showNotification(data.message || 'Failed to add product to cart', 'error');
         }
     })
     .catch(error => {
-        button.disabled = false;
-        button.textContent = originalText;
-        console.error('Error:', error);
+        if (window.setAddToCartButtonState) window.setAddToCartButtonState(button, 'idle');
         showNotification('An error occurred. Please try again.', 'error');
     });
 }

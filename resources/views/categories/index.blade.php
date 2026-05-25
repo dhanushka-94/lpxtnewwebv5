@@ -5,17 +5,17 @@
 
 @section('content')
 <!-- Compact Header -->
-<section class="bg-black py-6 md:py-8">
+<section class="bg-white py-6 md:py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-2">Product Categories</h1>
-            <p class="text-base md:text-lg text-gray-300">Explore our comprehensive range of computer hardware and technology solutions</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-2">Product Categories</h1>
+            <p class="text-base md:text-lg text-gray-700">Explore our comprehensive range of computer hardware and technology solutions</p>
         </div>
     </div>
 </section>
 
 <!-- Categories Grid -->
-<section class="py-8 md:py-12 bg-black">
+<section class="py-8 md:py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 md:gap-6">
             @foreach($categories as $category)
@@ -23,7 +23,7 @@
                     <a href="{{ route('categories.show', $category->id) }}" class="block">
                         <div class="card card-hover overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-primary-500/20">
                             <!-- Icon Section -->
-                            <div class="relative p-6 bg-gradient-to-br from-gray-800/50 to-gray-900/50">
+                            <div class="relative p-6 bg-gradient-to-br from-gray-50 to-white">
                                 <div class="flex flex-col items-center">
                                     <!-- Category Icon -->
                                     <div class="w-16 h-16 bg-primary-500/10 rounded-2xl flex items-center justify-center group-hover:bg-primary-500/20 transition-all duration-300 mb-3">
@@ -187,7 +187,7 @@
                                     </div>
                                     
                                     <!-- Category Name -->
-                                    <h3 class="text-center text-white font-semibold text-sm md:text-base mb-1 group-hover:text-primary-400 transition-colors line-clamp-2">
+                                    <h3 class="text-center text-gray-900 font-semibold text-sm md:text-base mb-1 group-hover:text-primary-600 transition-colors line-clamp-2">
                                         {{ $category->name }}
                                     </h3>
                                     
@@ -209,10 +209,10 @@
 </section>
 
 <!-- Quick Actions Section -->
-<section class="py-12 bg-gray-900/50">
+<section class="py-12 bg-gray-100/50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Need Help Finding Something?</h2>
-        <p class="text-gray-300 mb-6">Our expert team can help you find the perfect computer solution</p>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">Need Help Finding Something?</h2>
+        <p class="text-gray-700 mb-6">Our expert team can help you find the perfect computer solution</p>
         
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
             <a href="{{ route('products.index') }}" class="btn-primary px-6 py-3">Browse All Products</a>

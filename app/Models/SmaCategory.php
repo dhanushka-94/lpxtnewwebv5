@@ -155,32 +155,21 @@ class SmaCategory extends Model
      */
     public function resolveRouteBinding($value, $field = null)
     {
-        \Log::info("Category route binding - Value: $value, Field: " . ($field ?: 'null'));
-        
-        // If it's numeric, treat as ID
         if (is_numeric($value)) {
-            $result = $this->where('id', $value)->first();
-            \Log::info("Category ID lookup result: " . ($result ? $result->name : 'not found'));
-            return $result;
+            return $this->where('id', $value)->first();
         }
-        
-        // Otherwise, treat as slug - check actual slug field first, then name-based slug
+
         $result = $this->where('slug', $value)->first();
         if ($result) {
-            \Log::info("Category slug lookup (stored) result: " . $result->name);
             return $result;
         }
-        
-        // Fallback: convert slug back to name and search
+
         $searchTerms = str_replace('-', ' ', $value);
-        \Log::info("Category slug lookup - searching for: $searchTerms");
-        
         $result = $this->where('name', 'like', '%' . $searchTerms . '%')->first();
         if (!$result) {
             $result = $this->whereRaw('REPLACE(LOWER(name), " ", "-") LIKE ?', ['%' . $value . '%'])->first();
         }
-        
-        // Try common category variations if still not found
+
         if (!$result) {
             $variations = [
                 'cables' => ['cable', 'networking', 'accessories', 'wire'],
@@ -188,21 +177,19 @@ class SmaCategory extends Model
                 'accessories' => ['cable', 'cables', 'misc', 'other'],
                 'monitors' => ['monitor', 'display', 'screen'],
                 'keyboard' => ['keyboards', 'input'],
-                'mouse' => ['mice', 'input']
+                'mouse' => ['mice', 'input'],
             ];
-            
+
             if (isset($variations[$value])) {
                 foreach ($variations[$value] as $variation) {
                     $result = $this->where('name', 'like', '%' . $variation . '%')->first();
                     if ($result) {
-                        \Log::info("Category variation found: " . $result->name . " for input: $value");
                         break;
                     }
                 }
             }
         }
-        
-        \Log::info("Category slug lookup result: " . ($result ? $result->name : 'not found'));
+
         return $result;
     }
 }

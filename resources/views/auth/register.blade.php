@@ -4,7 +4,7 @@
 @section('description', 'Create your LAPTOP EXPERT account to track orders, save addresses, and enjoy personalized shopping experience.')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-black via-[#0f0f0f] to-[#1a1a1c] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-white flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
     <!-- Background Pattern -->
     <div class="absolute inset-0 opacity-5">
         <div class="absolute w-96 h-96 rounded-full bg-blue-500/30 blur-3xl -top-48 -left-48"></div>
@@ -13,15 +13,15 @@
     
     <div class="max-w-md w-full space-y-8 relative z-10">
         <!-- Glass Card Container -->
-        <div class="bg-[#1a1a1c]/80 backdrop-blur-xl border border-gray-800/50 rounded-2xl p-6 md:p-8 shadow-2xl">
+        <div class="bg-white/80 backdrop-blur-xl border border-gray-200/50 rounded-2xl p-6 md:p-8 shadow-2xl">
             <!-- Logo and Header -->
             <div class="text-center">
                 <div class="h-32 w-32 md:h-40 md:w-40 mx-auto mb-4 md:mb-6 relative">
                     <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-xl"></div>
                     <img src="{{ asset('laptop-expert.webp') }}" alt="Laptop Expert Logo" class="w-full h-full object-contain relative z-10 scale-125">
                 </div>
-                <h2 class="text-2xl md:text-3xl font-bold text-white mb-2">Create Account</h2>
-                <p class="text-sm md:text-base text-gray-400 mb-4 md:mb-6">Join LAPTOP EXPERT for exclusive deals and faster checkout</p>
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">Create Account</h2>
+                <p class="text-sm md:text-base text-gray-600 mb-4 md:mb-6">Join LAPTOP EXPERT for exclusive deals and faster checkout</p>
             </div>
 
             <!-- Error Messages -->
@@ -58,53 +58,53 @@
             <div class="space-y-4">
                     <!-- Full Name -->
                     <div>
-                        <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
                         <div class="relative">
                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                                 </svg>
                             </div>
                             <input id="name" name="name" type="text" autocomplete="name" required 
                                    value="{{ old('name') }}"
-                                   class="w-full pl-10 pr-4 py-3 bg-[#0f0f0f]/50 backdrop-blur-sm border border-gray-600/50 rounded-xl text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all duration-300 @error('name') border-red-500 @enderror"
+                                   class="w-full pl-10 pr-4 py-3 bg-white/50 backdrop-blur-sm border border-gray-300/50 rounded-xl text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500]/50 focus:border-[blue-500] transition-all duration-300 @error('name') border-red-500 @enderror"
                                    placeholder="Enter your full name">
                         </div>
                     </div>
 
                 <!-- Email -->
                 <div>
-                    <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                     <input id="email" name="email" type="email" autocomplete="email" required 
                            value="{{ old('email') }}"
-                           class="w-full px-4 py-3 bg-[#1a1a1c] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('email') border-red-500 @enderror"
+                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('email') border-red-500 @enderror"
                            placeholder="Enter your email address">
                 </div>
 
                 <!-- Phone -->
                 <div>
-                    <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number <span class="text-gray-500">(Optional)</span></label>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number <span class="text-gray-500">(Optional)</span></label>
                     <input id="phone" name="phone" type="tel" autocomplete="tel" 
                            value="{{ old('phone') }}"
-                           class="w-full px-4 py-3 bg-[#1a1a1c] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('phone') border-red-500 @enderror"
+                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('phone') border-red-500 @enderror"
                            placeholder="Enter your phone number">
                     <p class="text-xs text-gray-500 mt-1">We'll use this for order updates and delivery coordination</p>
                 </div>
 
                 <!-- Password -->
                 <div>
-                    <label for="password" class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                    <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
                     <input id="password" name="password" type="password" autocomplete="new-password" required 
-                           class="w-full px-4 py-3 bg-[#1a1a1c] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('password') border-red-500 @enderror"
+                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300 @error('password') border-red-500 @enderror"
                            placeholder="Create a strong password">
                     <p class="text-xs text-gray-500 mt-1">Must be at least 8 characters with letters and numbers</p>
                 </div>
 
                 <!-- Confirm Password -->
                 <div>
-                    <label for="password_confirmation" class="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+                    <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
                     <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required 
-                           class="w-full px-4 py-3 bg-[#1a1a1c] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300"
+                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[blue-500] focus:border-transparent transition-all duration-300"
                            placeholder="Confirm your password">
                 </div>
             </div>
@@ -113,10 +113,10 @@
             <div class="flex items-start">
                 <div class="flex items-center h-5">
                     <input id="terms" name="terms" type="checkbox" required
-                           class="h-4 w-4 bg-[#1a1a1c] border-gray-700 rounded text-[blue-500] focus:ring-[blue-500] focus:ring-offset-gray-900 @error('terms') border-red-500 @enderror">
+                           class="h-4 w-4 bg-white border-gray-300 rounded text-[blue-500] focus:ring-[blue-500] focus:ring-offset-white @error('terms') border-red-500 @enderror">
                 </div>
                 <div class="ml-3 text-sm">
-                    <label for="terms" class="text-gray-300">
+                    <label for="terms" class="text-gray-700">
                         I agree to the <a href="#" class="text-[blue-500] hover:text-[blue-600] transition-colors">Terms of Service</a> 
                         and <a href="#" class="text-[blue-500] hover:text-[blue-600] transition-colors">Privacy Policy</a>
                     </label>
@@ -136,7 +136,7 @@
 
             <!-- Login Link -->
             <div class="text-center">
-                <p class="text-gray-400">
+                <p class="text-gray-600">
                     Already have an account? 
                     <a href="{{ route('login') }}" class="text-[blue-500] hover:text-[blue-600] font-medium transition-colors">Sign in here</a>
                 </p>
@@ -144,28 +144,28 @@
         </form>
 
         <!-- Benefits -->
-        <div class="mt-8 pt-6 border-t border-gray-800">
-            <p class="text-center text-gray-400 text-sm mb-4">Benefits of creating an account</p>
+        <div class="mt-8 pt-6 border-t border-gray-200">
+            <p class="text-center text-gray-600 text-sm mb-4">Benefits of creating an account</p>
             <div class="grid grid-cols-1 gap-3">
-                <div class="flex items-center text-gray-300 text-sm">
+                <div class="flex items-center text-gray-700 text-sm">
                     <svg class="w-4 h-4 text-[blue-500] mr-3" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
                     </svg>
                     Track orders and delivery status
                 </div>
-                <div class="flex items-center text-gray-300 text-sm">
+                <div class="flex items-center text-gray-700 text-sm">
                     <svg class="w-4 h-4 text-[blue-500] mr-3" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
                     </svg>
                     Save multiple delivery addresses
                 </div>
-                <div class="flex items-center text-gray-300 text-sm">
+                <div class="flex items-center text-gray-700 text-sm">
                     <svg class="w-4 h-4 text-[blue-500] mr-3" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
                     </svg>
                     Faster checkout & reorder previous purchases
                 </div>
-                <div class="flex items-center text-gray-300 text-sm">
+                <div class="flex items-center text-gray-700 text-sm">
                     <svg class="w-4 h-4 text-[blue-500] mr-3" fill="currentColor" viewBox="0 0 20 20">
                         <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"/>
                     </svg>

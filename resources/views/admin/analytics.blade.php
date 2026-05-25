@@ -7,46 +7,46 @@
     <!-- Header -->
     <div class="flex justify-between items-center">
         <div>
-            <h1 class="text-3xl font-bold text-white">Analytics Dashboard</h1>
-            <p class="text-gray-400 mt-1">Sales performance and business insights</p>
+            <h1 class="text-3xl font-bold text-gray-900">Analytics Dashboard</h1>
+            <p class="text-gray-600 mt-1">Sales performance and business insights</p>
         </div>
-        <a href="{{ route('admin.dashboard') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg transition-colors">
+        <a href="{{ route('admin.dashboard') }}" class="bg-gray-600 hover:bg-gray-200 text-gray-900 px-6 py-3 rounded-lg transition-colors">
             <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
         </a>
     </div>
 
     <!-- Enhanced Date Range Filters -->
-    <div class="bg-gradient-to-r from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+    <div class="bg-gradient-to-r from-white to-gray-50 rounded-xl border border-gray-200 p-6">
         <form method="GET" action="{{ route('admin.analytics') }}">
             <div class="space-y-4">
                 <!-- Filter Row -->
                 <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
                     <!-- Date From -->
                     <div>
-                        <label for="date_from" class="block text-sm font-medium text-gray-300 mb-2">Date From</label>
+                        <label for="date_from" class="block text-sm font-medium text-gray-700 mb-2">Date From</label>
                         <input type="date" 
                                id="date_from" 
                                name="date_from" 
                                value="{{ request('date_from') }}"
                                max="{{ now()->format('Y-m-d') }}"
-                               class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <!-- Date To -->
                     <div>
-                        <label for="date_to" class="block text-sm font-medium text-gray-300 mb-2">Date To</label>
+                        <label for="date_to" class="block text-sm font-medium text-gray-700 mb-2">Date To</label>
                         <input type="date" 
                                id="date_to" 
                                name="date_to" 
                                value="{{ request('date_to') }}"
                                max="{{ now()->format('Y-m-d') }}"
-                               class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <!-- Quick Presets -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Quick Periods</label>
-                        <select id="date_preset" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Quick Periods</label>
+                        <select id="date_preset" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Select Period</option>
                             <option value="today">Today</option>
                             <option value="yesterday">Yesterday</option>
@@ -63,8 +63,8 @@
 
                     <!-- Legacy Period (for backward compatibility) -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Legacy Periods</label>
-                        <select name="period" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Legacy Periods</label>
+                        <select name="period" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Custom Range</option>
                     <option value="7" {{ $period == '7' ? 'selected' : '' }}>Last 7 Days</option>
                     <option value="30" {{ $period == '30' ? 'selected' : '' }}>Last 30 Days</option>
@@ -75,14 +75,14 @@
 
                     <!-- Filter Buttons -->
                     <div class="flex items-end space-x-2">
-                        <button type="submit" class="px-4 py-2 bg-[#f59e0b] text-black rounded-lg hover:bg-[#d97706] transition-colors text-sm font-medium flex items-center">
+                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium flex items-center">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                             </svg>
                             Analyze
                         </button>
                         @if(request()->hasAny(['date_from', 'date_to', 'period']))
-                            <a href="{{ route('admin.analytics') }}" class="px-4 py-2 border border-gray-700 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors text-sm flex items-center">
+                            <a href="{{ route('admin.analytics') }}" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors text-sm flex items-center">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                 </svg>
@@ -94,8 +94,8 @@
 
                 <!-- Active Filters Display -->
                 @if(request()->hasAny(['date_from', 'date_to', 'period']))
-                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-700">
-                        <span class="text-sm text-gray-400 mr-2">Active Period:</span>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-300">
+                        <span class="text-sm text-gray-600 mr-2">Active Period:</span>
                         
                         @if(request('date_from') || request('date_to'))
                             <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-blue-900/50 text-blue-200 border border-blue-700">
@@ -190,10 +190,10 @@
     </div>
 
     <!-- Revenue Chart -->
-    <div class="bg-gray-800 rounded-lg p-6">
+    <div class="bg-gray-50 rounded-lg p-6">
         <div class="flex justify-between items-center mb-6">
             <h3 class="text-xl font-semibold text-white">Revenue Trends</h3>
-            <div class="text-sm text-gray-400">Last {{ $period }} days</div>
+            <div class="text-sm text-gray-600">Last {{ $period }} days</div>
         </div>
         
         <!-- Simple Chart -->
@@ -212,13 +212,13 @@
                              style="height: {{ max($height, 5) }}%; width: 20px;"
                              title="Date: {{ $data->date }}, Revenue: Rs. {{ number_format($data->revenue, 2) }}">
                         </div>
-                        <div class="text-xs text-gray-400 mt-2 transform -rotate-45 origin-left">
+                        <div class="text-xs text-gray-600 mt-2 transform -rotate-45 origin-left">
                             {{ \Carbon\Carbon::parse($data->date)->format('M d') }}
                         </div>
                     </div>
                 @endforeach
             @else
-                <div class="w-full text-center text-gray-400">
+                <div class="w-full text-center text-gray-600">
                     <i class="fas fa-chart-bar text-4xl mb-4"></i>
                     <p>No revenue data available for the selected period</p>
                 </div>
@@ -228,10 +228,10 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Top Products -->
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-xl font-semibold text-white">Top Selling Products</h3>
-                <span class="text-sm text-gray-400">Last {{ $period }} days</span>
+                <span class="text-sm text-gray-600">Last {{ $period }} days</span>
             </div>
             
             @if($productPerformance->count() > 0)
@@ -243,19 +243,19 @@
                                     {{ $index + 1 }}
                                 </div>
                                 <div>
-                                    <p class="text-white font-medium">{{ $product->product_name }}</p>
-                                    <p class="text-gray-400 text-sm">{{ $product->total_sold }} units sold</p>
+                                    <p class="text-gray-900 font-medium">{{ $product->product_name }}</p>
+                                    <p class="text-gray-600 text-sm">{{ $product->total_sold }} units sold</p>
                                 </div>
                             </div>
                             <div class="text-right">
                                 <p class="text-white font-semibold">Rs. {{ number_format($product->revenue, 2) }}</p>
-                                <p class="text-gray-400 text-sm">Revenue</p>
+                                <p class="text-gray-600 text-sm">Revenue</p>
                             </div>
                         </div>
                     @endforeach
                 </div>
             @else
-                <div class="text-center text-gray-400 py-8">
+                <div class="text-center text-gray-600 py-8">
                     <i class="fas fa-box text-4xl mb-4"></i>
                     <p>No product sales data available</p>
                 </div>
@@ -263,23 +263,23 @@
         </div>
 
         <!-- Customer Insights -->
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-xl font-semibold text-white">Customer Insights</h3>
-                <span class="text-sm text-gray-400">Last {{ $period }} days</span>
+                <span class="text-sm text-gray-600">Last {{ $period }} days</span>
             </div>
             
             <div class="space-y-6">
                 <!-- New vs Returning Customers -->
                 <div class="bg-gray-700 rounded-lg p-4">
-                    <h4 class="text-white font-medium mb-3">Customer Types</h4>
+                    <h4 class="text-gray-900 font-medium mb-3">Customer Types</h4>
                     <div class="space-y-3">
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">New Customers</span>
+                            <span class="text-gray-700">New Customers</span>
                             <span class="text-white font-semibold">{{ $customerInsights['new_customers'] }}</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Repeat Customers</span>
+                            <span class="text-gray-700">Repeat Customers</span>
                             <span class="text-white font-semibold">{{ $customerInsights['repeat_customers'] }}</span>
                         </div>
                     </div>
@@ -287,7 +287,7 @@
 
                 <!-- Customer Acquisition Rate -->
                 <div class="bg-gray-700 rounded-lg p-4">
-                    <h4 class="text-white font-medium mb-3">Growth Metrics</h4>
+                    <h4 class="text-gray-900 font-medium mb-3">Growth Metrics</h4>
                     <div class="space-y-3">
                         @php
                             $totalCustomers = $customerInsights['new_customers'] + $customerInsights['repeat_customers'];
@@ -295,11 +295,11 @@
                             $repeatRate = $totalCustomers > 0 ? ($customerInsights['repeat_customers'] / $totalCustomers) * 100 : 0;
                         @endphp
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">New Customer Rate</span>
+                            <span class="text-gray-700">New Customer Rate</span>
                             <span class="text-green-400 font-semibold">{{ number_format($newCustomerRate, 1) }}%</span>
                         </div>
                         <div class="flex justify-between items-center">
-                            <span class="text-gray-300">Repeat Purchase Rate</span>
+                            <span class="text-gray-700">Repeat Purchase Rate</span>
                             <span class="text-blue-400 font-semibold">{{ number_format($repeatRate, 1) }}%</span>
                         </div>
                     </div>
@@ -307,14 +307,14 @@
 
                 <!-- Quick Actions -->
                 <div class="pt-4">
-                    <h4 class="text-white font-medium mb-3">Quick Actions</h4>
+                    <h4 class="text-gray-900 font-medium mb-3">Quick Actions</h4>
                     <div class="space-y-2">
                         <a href="{{ route('admin.orders.index') }}" 
                            class="block w-full text-center bg-primary-500 hover:bg-primary-600 text-white py-2 px-4 rounded-lg transition-colors">
                             <i class="fas fa-list mr-2"></i>View All Orders
                         </a>
                         <a href="{{ route('admin.users.index') }}" 
-                           class="block w-full text-center bg-gray-600 hover:bg-gray-700 text-white py-2 px-4 rounded-lg transition-colors">
+                           class="block w-full text-center bg-gray-600 hover:bg-gray-200 text-gray-900 py-2 px-4 rounded-lg transition-colors">
                             <i class="fas fa-users mr-2"></i>Manage Customers
                         </a>
                     </div>
@@ -324,27 +324,27 @@
     </div>
 
     <!-- Additional Insights -->
-    <div class="bg-gray-800 rounded-lg p-6">
-        <h3 class="text-xl font-semibold text-white mb-6">Business Summary</h3>
+    <div class="bg-gray-50 rounded-lg p-6">
+        <h3 class="text-xl font-semibold text-gray-900 mb-6">Business Summary</h3>
         
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="text-center">
                 <div class="text-3xl font-bold text-primary-400">
                     Rs. {{ number_format($revenueData->avg('revenue'), 2) }}
                 </div>
-                <div class="text-gray-400 mt-1">Average Daily Revenue</div>
+                <div class="text-gray-600 mt-1">Average Daily Revenue</div>
             </div>
             <div class="text-center">
                 <div class="text-3xl font-bold text-green-400">
                     {{ number_format($revenueData->avg('orders'), 1) }}
                 </div>
-                <div class="text-gray-400 mt-1">Average Daily Orders</div>
+                <div class="text-gray-600 mt-1">Average Daily Orders</div>
             </div>
             <div class="text-center">
                 <div class="text-3xl font-bold text-blue-400">
                     {{ $productPerformance->count() }}
                 </div>
-                <div class="text-gray-400 mt-1">Products Sold</div>
+                <div class="text-gray-600 mt-1">Products Sold</div>
             </div>
         </div>
     </div>

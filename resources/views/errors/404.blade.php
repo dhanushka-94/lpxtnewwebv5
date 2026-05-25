@@ -3,7 +3,7 @@
 @section('title', 'Page Not Found - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-dark-900 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="min-h-screen bg-white flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-md w-full space-y-8 text-center">
         <div>
             <!-- 404 Icon -->
@@ -15,8 +15,8 @@
             
             <!-- Error Message -->
             <h1 class="text-6xl font-bold text-primary-400 mb-4">404</h1>
-            <h2 class="text-2xl font-semibold text-white mb-4">Page Not Found</h2>
-            <p class="text-gray-400 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-900 mb-4">Page Not Found</h2>
+            <p class="text-gray-600 mb-8">
                 Sorry, the page you are looking for doesn't exist or has been moved.
             </p>
         </div>
@@ -32,7 +32,7 @@
             </a>
             
             <button onclick="history.back()" 
-                    class="w-full flex justify-center py-3 px-4 border border-gray-600 rounded-md shadow-sm text-sm font-medium text-gray-300 bg-transparent hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors">
+                    class="w-full flex justify-center py-3 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-transparent hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition-colors">
                 <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
                 </svg>

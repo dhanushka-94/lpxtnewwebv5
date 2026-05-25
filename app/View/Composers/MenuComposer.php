@@ -15,7 +15,10 @@ class MenuComposer
     {
         try {
             // Use cached menu categories to avoid database queries on every page load
-            $menuCategories = Cache::remember('menu_categories_with_subcategories', 60, function () {
+            $menuCategories = Cache::remember(
+                'menu_categories_with_subcategories',
+                \App\Services\PerformanceCacheService::CATEGORY_CACHE_DURATION,
+                function () {
                 $categories = SmaCategory::mainCategories()
                     ->with(['subcategories' => function($query) {
                         $query->withCount(['subcategoryProducts as subcategory_products_count' => function($q) {

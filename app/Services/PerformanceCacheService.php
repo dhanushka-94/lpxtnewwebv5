@@ -8,11 +8,11 @@ use App\Models\SmaProduct;
 
 class PerformanceCacheService
 {
-    /**
-     * Cache duration in minutes
-     */
-    const CACHE_DURATION = 30; // 30 minutes for product data
-    const CATEGORY_CACHE_DURATION = 60; // 1 hour for categories (less frequent changes)
+    /** Product list cache TTL (seconds) */
+    const CACHE_DURATION = 1800; // 30 minutes
+
+    /** Category/menu cache TTL (seconds) */
+    const CATEGORY_CACHE_DURATION = 3600; // 1 hour
     
     /**
      * Get cached main categories with product counts
@@ -178,6 +178,8 @@ class PerformanceCacheService
     {
         Cache::forget('main_categories_with_counts');
         Cache::forget('navigation_categories');
+        Cache::forget('menu_categories_with_subcategories');
+        Cache::forget('menu_categories_top12');
     }
 
     /**

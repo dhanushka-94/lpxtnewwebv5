@@ -8,8 +8,8 @@
     <!-- Page Header -->
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-3xl font-bold text-white mb-2">Order Management</h1>
-            <p class="text-gray-400">Manage and track all customer orders</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Order Management</h1>
+            <p class="text-gray-600">Manage and track all customer orders</p>
         </div>
         <div class="flex space-x-3">
             <a href="{{ route('admin.orders.create') }}" 
@@ -17,21 +17,21 @@
                 <i class="fas fa-plus mr-2"></i>Create Order
             </a>
             <a href="{{ route('admin.orders.statistics') }}" 
-               class="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors">
+               class="px-4 py-2 bg-gray-50 text-white rounded-lg hover:bg-gray-100 transition-colors">
                 <i class="fas fa-chart-bar mr-2"></i>Statistics
             </a>
         </div>
     </div>
 
     <!-- Quick Sort & Filter Buttons -->
-    <div class="bg-gradient-to-r from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-4">
+    <div class="bg-gradient-to-r from-white to-gray-50 rounded-xl border border-gray-200 p-4">
         <div class="flex flex-wrap items-center gap-3">
-            <span class="text-sm font-medium text-gray-300">🚀 Quick Filters:</span>
+            <span class="text-sm font-medium text-gray-700">🚀 Quick Filters:</span>
             
             <!-- New/Unread Orders -->
             <a href="{{ route('admin.orders.index', ['status' => 'pending', 'view_status' => 'unread']) }}" 
                class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      {{ request('status') === 'pending' && request('view_status') === 'unread' ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-gray-700/50 text-gray-300 hover:bg-red-500/10 hover:text-red-400' }}">
+                      {{ request('status') === 'pending' && request('view_status') === 'unread' ? 'bg-red-500/20 text-red-400 border border-red-500/30' : 'bg-gray-700/50 text-gray-700 hover:bg-red-500/10 hover:text-red-400' }}">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z"/>
                 </svg>
@@ -47,7 +47,7 @@
             <!-- Confirmed Orders -->
             <a href="{{ route('admin.orders.index', ['status' => 'confirmed']) }}" 
                class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      {{ request('status') === 'confirmed' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'bg-gray-700/50 text-gray-300 hover:bg-blue-500/10 hover:text-blue-400' }}">
+                      {{ request('status') === 'confirmed' ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30' : 'bg-gray-700/50 text-gray-700 hover:bg-blue-500/10 hover:text-blue-400' }}">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
                 </svg>
@@ -63,7 +63,7 @@
             <!-- Pending Orders -->
             <a href="{{ route('admin.orders.index', ['status' => 'pending']) }}" 
                class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      {{ request('status') === 'pending' && !request('view_status') ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' : 'bg-gray-700/50 text-gray-300 hover:bg-yellow-500/10 hover:text-yellow-400' }}">
+                      {{ request('status') === 'pending' && !request('view_status') ? 'bg-yellow-500/20 text-yellow-400 border border-yellow-500/30' : 'bg-gray-700/50 text-gray-700 hover:bg-yellow-500/10 hover:text-yellow-400' }}">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>
@@ -79,7 +79,7 @@
             <!-- Processing Orders -->
             <a href="{{ route('admin.orders.index', ['status' => 'processing']) }}" 
                class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      {{ request('status') === 'processing' ? 'bg-purple-500/20 text-purple-400 border border-purple-500/30' : 'bg-gray-700/50 text-gray-300 hover:bg-purple-500/10 hover:text-purple-400' }}">
+                      {{ request('status') === 'processing' ? 'bg-purple-500/20 text-purple-400 border border-purple-500/30' : 'bg-gray-700/50 text-gray-700 hover:bg-purple-500/10 hover:text-purple-400' }}">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
@@ -95,7 +95,7 @@
             <!-- Payment Pending -->
             <a href="{{ route('admin.orders.index', ['payment_status' => 'pending']) }}" 
                class="inline-flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors
-                      {{ request('payment_status') === 'pending' ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30' : 'bg-gray-700/50 text-gray-300 hover:bg-orange-500/10 hover:text-orange-400' }}">
+                      {{ request('payment_status') === 'pending' ? 'bg-orange-500/20 text-orange-400 border border-orange-500/30' : 'bg-gray-700/50 text-gray-700 hover:bg-orange-500/10 hover:text-orange-400' }}">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3-3v8a3 3 0 003 3z"/>
                 </svg>
@@ -109,9 +109,9 @@
             </a>
             
             <!-- Clear All Filters -->
-            <div class="border-l border-gray-600 pl-3 ml-2">
+            <div class="border-l border-slate-200 pl-3 ml-2">
                 <a href="{{ route('admin.orders.index') }}" 
-                   class="inline-flex items-center px-3 py-2 bg-gray-600/50 text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-500/50 transition-colors">
+                   class="inline-flex items-center px-3 py-2 bg-gray-600/50 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-500/50 transition-colors">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                     </svg>
@@ -122,26 +122,26 @@
     </div>
 
     <!-- Filters -->
-    <div class="bg-gradient-to-r from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+    <div class="bg-gradient-to-r from-white to-gray-50 rounded-xl border border-gray-200 p-6">
         <form method="GET" action="{{ route('admin.orders.index') }}">
             <div class="space-y-4">
                 <!-- First Row: Search, Status, Payment Status, Payment Method -->
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <!-- Search -->
                     <div>
-                        <label for="search" class="block text-sm font-medium text-gray-300 mb-2">Search</label>
+                        <label for="search" class="block text-sm font-medium text-gray-700 mb-2">Search</label>
                         <input type="text" 
                                id="search" 
                                name="search" 
                                value="{{ request('search') }}"
                                placeholder="Order number, customer, email, mobile..."
-                               class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <!-- Status Filter -->
                     <div>
-                        <label for="status" class="block text-sm font-medium text-gray-300 mb-2">Status</label>
-                        <select id="status" name="status" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label for="status" class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select id="status" name="status" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">All Status</option>
                             <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
                             <option value="confirmed" {{ request('status') === 'confirmed' ? 'selected' : '' }}>Confirmed</option>
@@ -154,8 +154,8 @@
 
                     <!-- Payment Status -->
                     <div>
-                        <label for="payment_status" class="block text-sm font-medium text-gray-300 mb-2">Payment Status</label>
-                        <select id="payment_status" name="payment_status" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label for="payment_status" class="block text-sm font-medium text-gray-700 mb-2">Payment Status</label>
+                        <select id="payment_status" name="payment_status" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">All Status</option>
                             <option value="pending" {{ request('payment_status') === 'pending' ? 'selected' : '' }}>Pending</option>
                             <option value="paid" {{ request('payment_status') === 'paid' ? 'selected' : '' }}>Paid</option>
@@ -166,8 +166,8 @@
 
                     <!-- Payment Method -->
                     <div>
-                        <label for="payment_method" class="block text-sm font-medium text-gray-300 mb-2">Payment Method</label>
-                        <select id="payment_method" name="payment_method" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label for="payment_method" class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                        <select id="payment_method" name="payment_method" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">All Methods</option>
                             <option value="webxpay" {{ request('payment_method') === 'webxpay' ? 'selected' : '' }}>💳 WebXPay</option>
                             <option value="kokopay" {{ request('payment_method') === 'kokopay' ? 'selected' : '' }}>⏰ Koko Pay (BNPL)</option>
@@ -180,30 +180,30 @@
                 <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <!-- Date From -->
                     <div>
-                        <label for="date_from" class="block text-sm font-medium text-gray-300 mb-2">Date From</label>
+                        <label for="date_from" class="block text-sm font-medium text-gray-700 mb-2">Date From</label>
                         <input type="date" 
                                id="date_from" 
                                name="date_from" 
                                value="{{ request('date_from') }}"
                                max="{{ now()->format('Y-m-d') }}"
-                               class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <!-- Date To -->
                     <div>
-                        <label for="date_to" class="block text-sm font-medium text-gray-300 mb-2">Date To</label>
+                        <label for="date_to" class="block text-sm font-medium text-gray-700 mb-2">Date To</label>
                         <input type="date" 
                                id="date_to" 
                                name="date_to" 
                                value="{{ request('date_to') }}"
                                max="{{ now()->format('Y-m-d') }}"
-                               class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                               class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
 
                     <!-- View Status -->
                     <div>
-                        <label for="view_status" class="block text-sm font-medium text-gray-300 mb-2">View Status</label>
-                        <select id="view_status" name="view_status" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label for="view_status" class="block text-sm font-medium text-gray-700 mb-2">View Status</label>
+                        <select id="view_status" name="view_status" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">All Orders</option>
                             <option value="unviewed" {{ request('view_status') === 'unviewed' ? 'selected' : '' }}>🔵 Unviewed Only</option>
                             <option value="viewed" {{ request('view_status') === 'viewed' ? 'selected' : '' }}>👁️ Viewed Only</option>
@@ -212,8 +212,8 @@
 
                     <!-- Quick Date Presets -->
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Quick Filters</label>
-                        <select id="date_preset" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Quick Filters</label>
+                        <select id="date_preset" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">Select Period</option>
                             <option value="today">Today</option>
                             <option value="yesterday">Yesterday</option>
@@ -228,14 +228,14 @@
 
                     <!-- Filter Buttons -->
                     <div class="flex items-end space-x-2">
-                        <button type="submit" class="px-4 py-2 bg-[#f59e0b] text-black rounded-lg hover:bg-[#d97706] transition-colors text-sm font-medium flex items-center">
+                        <button type="submit" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm font-medium flex items-center">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.414A1 1 0 013 6.707V4z"/>
                             </svg>
                             Filter
                         </button>
                         @if(request()->hasAny(['search', 'status', 'payment_status', 'payment_method', 'view_status', 'date_from', 'date_to']))
-                            <a href="{{ route('admin.orders.index') }}" class="px-4 py-2 border border-gray-700 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors text-sm flex items-center">
+                            <a href="{{ route('admin.orders.index') }}" class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors text-sm flex items-center">
                                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
                                 </svg>
@@ -247,8 +247,8 @@
 
                 <!-- Active Filters Display -->
                 @if(request()->hasAny(['search', 'status', 'payment_status', 'payment_method', 'view_status', 'date_from', 'date_to']))
-                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-700">
-                        <span class="text-sm text-gray-400 mr-2">Active Filters:</span>
+                    <div class="flex flex-wrap gap-2 pt-2 border-t border-gray-300">
+                        <span class="text-sm text-gray-600 mr-2">Active Filters:</span>
                         
                         @if(request('search'))
                             <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-blue-900/50 text-blue-200 border border-blue-700">
@@ -314,28 +314,28 @@
     </div>
 
     <!-- Orders Table -->
-    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 overflow-hidden">
+    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 overflow-hidden">
         
         <!-- Bulk Actions Form - Wraps the entire table -->
         <form id="bulk-form" action="{{ route('admin.orders.bulk-action') }}" method="POST">
             @csrf
             
             <!-- Bulk Actions Controls -->
-            <div class="px-6 py-4 border-b border-gray-800 bg-gray-800/20">
+            <div class="px-6 py-4 border-b border-gray-200 bg-gray-50/20">
                 <div class="flex items-center space-x-4">
                     <label class="flex items-center">
-                        <input type="checkbox" id="select-all" class="h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 rounded bg-[#0f0f0f]">
-                        <span class="ml-2 text-sm text-gray-300">Select All</span>
+                        <input type="checkbox" id="select-all" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded bg-white">
+                        <span class="ml-2 text-sm text-gray-700">Select All</span>
                     </label>
                     
-                    <select name="action" id="bulk-action-select" class="px-3 py-1 bg-[#0f0f0f] border border-gray-700 rounded text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]">
+                    <select name="action" id="bulk-action-select" class="px-3 py-1 bg-white border border-gray-300 rounded text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">Bulk Actions</option>
                         <option value="update_status">Update Status</option>
                         <option value="export">Export Selected</option>
                         <option value="delete">Delete</option>
                     </select>
                     
-                    <select name="bulk_status" id="bulk-status-select" class="px-3 py-1 bg-[#0f0f0f] border border-gray-700 rounded text-white text-sm focus:outline-none focus:ring-2 focus:ring-[#f59e0b]" style="display: none;">
+                    <select name="bulk_status" id="bulk-status-select" class="px-3 py-1 bg-white border border-gray-300 rounded text-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" style="display: none;">
                         <option value="confirmed">Confirmed</option>
                         <option value="processing">Processing</option>
                         <option value="shipped">Shipped</option>
@@ -343,11 +343,11 @@
                         <option value="cancelled">Cancelled</option>
                     </select>
                     
-                    <button type="submit" id="bulk-submit-btn" class="px-4 py-1 bg-[#f59e0b] text-black rounded hover:bg-[#d97706] transition-colors text-sm font-medium">
+                    <button type="submit" id="bulk-submit-btn" class="px-4 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-colors text-sm font-medium">
                         Apply
                     </button>
                     
-                    <span id="selected-count" class="text-sm text-gray-400 ml-4" style="display: none;">
+                    <span id="selected-count" class="text-sm text-gray-600 ml-4" style="display: none;">
                         <span id="count-number">0</span> orders selected
                     </span>
                 </div>
@@ -357,27 +357,27 @@
             <!-- Orders Table -->
             <div class="overflow-x-auto">
                 <table class="w-full">
-                    <thead class="bg-gray-800/50">
+                    <thead class="bg-gray-100">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                                <input type="checkbox" class="h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 rounded bg-[#0f0f0f]">
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                                <input type="checkbox" class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded bg-white">
                             </th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Order</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Customer</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Payment Method</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Payment Status</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Total</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Date</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Order</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Customer</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Payment Method</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Payment Status</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Total</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-800">
+                    <tbody class="divide-y divide-gray-200">
                         @foreach($orders as $order)
-                            <tr class="hover:bg-gray-800/30 transition-colors {{ !$order->isViewedByAdmin() ? 'bg-blue-900/20 border-l-4 border-blue-500' : '' }}">
+                            <tr class="hover:bg-gray-100/30 transition-colors {{ !$order->isViewedByAdmin() ? 'bg-blue-900/20 border-l-4 border-blue-500' : '' }}">
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div class="flex items-center space-x-2">
-                                        <input type="checkbox" name="selected_orders[]" value="{{ $order->id }}" class="order-checkbox h-4 w-4 text-[#f59e0b] focus:ring-[#f59e0b] border-gray-700 rounded bg-[#0f0f0f]">
+                                        <input type="checkbox" name="selected_orders[]" value="{{ $order->id }}" class="order-checkbox h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded bg-white">
                                         @if(!$order->isViewedByAdmin())
                                             <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse" title="Unviewed order"></div>
                                         @endif
@@ -400,14 +400,14 @@
                                                     </span>
                                                 @endif
                                             </div>
-                                            <div class="text-sm text-gray-400">{{ $order->orderItems->count() }} items</div>
+                                            <div class="text-sm text-gray-600">{{ $order->orderItems->count() }} items</div>
                                         </div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
                                     <div>
                                         <div class="text-sm font-medium text-white">{{ $order->customer_name }}</div>
-                                        <div class="text-sm text-gray-400">{{ $order->customer_email }}</div>
+                                        <div class="text-sm text-gray-600">{{ $order->customer_email }}</div>
                                     </div>
                                 </td>
                                 <td class="px-6 py-4 whitespace-nowrap">
@@ -442,7 +442,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-white">
                                     LKR {{ number_format($order->total_amount, 2) }}
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-400">
+                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
                                     <div class="flex flex-col">
                                         <div>{{ $order->created_at->format('M d, Y') }}</div>
                                         <div class="text-xs text-gray-500">{{ $order->created_at->format('h:i A') }}</div>
@@ -451,7 +451,7 @@
                                 <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                     <div class="flex items-center space-x-2">
                                         <a href="{{ route('admin.orders.show', $order) }}" 
-                                           class="text-[#f59e0b] hover:text-[#d97706] transition-colors">
+                                           class="text-blue-600 hover:text-[#d97706] transition-colors">
                                             <i class="fas fa-eye mr-1"></i>View
                                         </a>
                                         <button onclick="editOrder({{ $order->id }})" 
@@ -476,25 +476,25 @@
             </div>
 
             <!-- Pagination -->
-            <div class="px-6 py-4 border-t border-gray-800">
+            <div class="px-6 py-4 border-t border-gray-200">
                 {{ $orders->appends(request()->query())->links('custom.pagination') }}
             </div>
 
         @else
             <!-- Empty State -->
             <div class="px-6 py-12 text-center">
-                <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="mx-auto h-12 w-12 text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                 </svg>
-                <h3 class="text-lg font-medium text-white mb-2">No orders found</h3>
+                <h3 class="text-lg font-medium text-gray-900 mb-2">No orders found</h3>
                 @if(request()->hasAny(['search', 'status', 'payment_status', 'date_from', 'date_to']))
-                    <p class="text-gray-400 mb-4">Try adjusting your filters</p>
+                    <p class="text-gray-600 mb-4">Try adjusting your filters</p>
                     <a href="{{ route('admin.orders.index') }}" 
-                       class="inline-flex items-center px-4 py-2 border border-gray-700 text-gray-300 rounded-lg hover:bg-gray-800 transition-colors">
+                       class="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition-colors">
                         Clear Filters
                     </a>
                 @else
-                    <p class="text-gray-400">No orders have been placed yet</p>
+                    <p class="text-gray-600">No orders have been placed yet</p>
                 @endif
             </div>
         @endif

@@ -3,7 +3,7 @@
 @section('title', 'Complete Your Secure Payment - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#1a1a1c] to-[#0f0f0f] py-12">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-slate-50 py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Simple Header -->
@@ -13,7 +13,7 @@
                     <img src="{{ asset('images/kokopay-logo.png') }}" alt="Koko Pay" class="h-8 brightness-0 invert">
                 </div>
                 <div>
-                    <h1 class="text-3xl font-bold text-white">Complete Your Secure Payment</h1>
+                    <h1 class="text-3xl font-bold text-gray-900">Complete Your Secure Payment</h1>
                     <p class="text-purple-400 text-sm">Buy Now, Pay Later with Koko Pay</p>
                 </div>
             </div>
@@ -22,8 +22,8 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             
             <!-- Order Summary -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
                     <svg class="w-5 h-5 mr-2 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
@@ -31,13 +31,13 @@
                 </h2>
 
                 <!-- Order Info -->
-                <div class="bg-[#0f0f0f] rounded-lg p-4 mb-6">
+                <div class="bg-white rounded-lg p-4 mb-6">
                     <div class="flex justify-between items-center mb-2">
-                        <span class="text-gray-400">Order Number:</span>
+                        <span class="text-gray-600">Order Number:</span>
                         <span class="font-mono text-purple-400 font-medium">{{ $order->order_number }}</span>
                     </div>
                     <div class="flex justify-between items-center">
-                        <span class="text-gray-400">Customer:</span>
+                        <span class="text-gray-600">Customer:</span>
                         <span class="text-white">{{ $order->customer_name }}</span>
                     </div>
                 </div>
@@ -45,10 +45,10 @@
                 <!-- Items -->
                 <div class="space-y-3 mb-6">
                     @foreach($order->orderItems as $item)
-                    <div class="flex justify-between items-center py-2 border-b border-gray-700 last:border-b-0">
+                    <div class="flex justify-between items-center py-2 border-b border-gray-300 last:border-b-0">
                         <div class="flex-1">
-                            <p class="text-white font-medium text-sm">{{ $item->product_name }}</p>
-                            <p class="text-gray-400 text-xs">Qty: {{ $item->quantity }}</p>
+                            <p class="text-gray-900 font-medium text-sm">{{ $item->product_name }}</p>
+                            <p class="text-gray-600 text-xs">Qty: {{ $item->quantity }}</p>
                         </div>
                         <div class="text-purple-400 font-semibold">
                             LKR {{ number_format($item->total_price, 2) }}
@@ -58,12 +58,12 @@
                 </div>
 
                 <!-- Total -->
-                <div class="border-t border-gray-700 pt-4">
+                <div class="border-t border-gray-300 pt-4">
                     <div class="flex justify-between text-lg font-bold">
                         <span class="text-white">Total Amount:</span>
                         <span class="text-purple-400">LKR {{ number_format($totalWithFee, 2) }}</span>
                     </div>
-                    <p class="text-xs text-gray-400 mt-1">Includes 10% processing fee</p>
+                    <p class="text-xs text-gray-600 mt-1">Includes 10% processing fee</p>
                 </div>
 
                 <!-- Payment Plan -->
@@ -80,12 +80,12 @@
                             <span class="text-purple-300 font-semibold">LKR {{ number_format($totalWithFee / 3, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-300">In 30 days:</span>
-                            <span class="text-gray-300">LKR {{ number_format($totalWithFee / 3, 2) }}</span>
+                            <span class="text-gray-700">In 30 days:</span>
+                            <span class="text-gray-700">LKR {{ number_format($totalWithFee / 3, 2) }}</span>
                         </div>
                         <div class="flex justify-between text-sm">
-                            <span class="text-gray-300">In 60 days:</span>
-                            <span class="text-gray-300">LKR {{ number_format($totalWithFee / 3, 2) }}</span>
+                            <span class="text-gray-700">In 60 days:</span>
+                            <span class="text-gray-700">LKR {{ number_format($totalWithFee / 3, 2) }}</span>
                         </div>
                     </div>
                     <p class="text-purple-300 text-xs mt-3">✓ No hidden fees • ✓ Automatic payments</p>
@@ -93,8 +93,8 @@
             </div>
 
             <!-- Payment Form -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-lg font-semibold text-white mb-6">Customer Information</h3>
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-6">Customer Information</h3>
 
                 <form action="{{ $apiUrl }}" method="POST" id="kokopay-form" class="space-y-6">
                     @csrf
@@ -108,30 +108,30 @@
                     <div class="space-y-4">
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
-                                <div class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                                <div class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg">
                                     {{ $paymentData['_firstName'] }}
                                 </div>
                             </div>
                             
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
-                                <div class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg">
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                                <div class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg">
                                     {{ $paymentData['_lastName'] ?: 'Not provided' }}
                                 </div>
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                            <div class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <div class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg">
                                 {{ $paymentData['_email'] }}
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">Mobile Number</label>
-                            <div class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mobile Number</label>
+                            <div class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg">
                                 {{ $paymentData['_mobileNo'] ?: 'Not provided' }}
                             </div>
                         </div>
@@ -175,7 +175,7 @@
                                     <!-- Button text -->
                                     <div class="text-center">
                                         <div class="text-xl font-extrabold tracking-wide">Complete KOKO Payment</div>
-                                        <div class="text-sm font-semibold text-purple-100 group-hover:text-white transition-colors duration-300">
+                                        <div class="text-sm font-semibold text-purple-100 group-hover:text-blue-600 transition-colors duration-300">
                                             LKR {{ number_format($totalWithFee, 2) }}
                                         </div>
                                     </div>
@@ -193,7 +193,7 @@
                         
                         <!-- Back to Checkout Button -->
                         <a href="{{ route('checkout.index') }}" 
-                           class="w-full relative overflow-hidden bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800 text-white font-semibold py-4 px-6 rounded-xl hover:from-gray-700 hover:via-gray-600 hover:to-gray-700 transition-all duration-300 flex items-center justify-center shadow-xl shadow-gray-900/25 ring-1 ring-gray-600/50 hover:ring-gray-500/60 transform hover:scale-102 hover:-translate-y-0.5 group border border-gray-600/50">
+                           class="w-full relative overflow-hidden bg-gradient-to-r from-white via-slate-50 to-white text-white font-semibold py-4 px-6 rounded-xl hover:from-blue-50 hover:via-white hover:to-blue-50 transition-all duration-300 flex items-center justify-center shadow-xl shadow-blue-500/10 ring-1 ring-blue-200 hover:ring-blue-300 transform hover:scale-102 hover:-translate-y-0.5 group border border-gray-300/50">
                             <!-- Button content -->
                             <div class="flex items-center space-x-3">
                                 <!-- Back arrow -->

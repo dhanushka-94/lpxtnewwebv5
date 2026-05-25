@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use App\Models\SmaCategory;
 use App\Models\SmaProduct;
 use App\Models\SmaAttribute;
@@ -85,11 +87,8 @@ class CategoryController extends Controller
 
         $products = $productsQuery->paginate(12);
         
-        // Get available attributes for this category
-        $availableAttributes = $this->getCategoryAttributes($category->id);
-        
-        // Get price range for this category
-        $priceRange = $this->getPriceRange($category->id);
+        $availableAttributes = $this->getCachedCategoryAttributes($category->id);
+        $priceRange = $this->getCachedPriceRange($category->id);
 
         // Handle AJAX requests
         if ($request->ajax() || $request->wantsJson()) {
@@ -147,66 +146,70 @@ class CategoryController extends Controller
         }
     }
 
+    private function getCachedCategoryAttributes(int $categoryId): array
+    {
+        return Cache::remember(
+            "category_attributes_{$categoryId}",
+            \App\Services\PerformanceCacheService::CACHE_DURATION,
+            fn () => $this->getCategoryAttributes($categoryId)
+        );
+    }
+
+    private function getCachedPriceRange(int $categoryId): array
+    {
+        return Cache::remember(
+            "category_price_range_{$categoryId}",
+            \App\Services\PerformanceCacheService::CACHE_DURATION,
+            fn () => $this->getPriceRange($categoryId)
+        );
+    }
+
     /**
      * Get available attributes for products in a category
      */
     private function getCategoryAttributes($categoryId)
     {
-        // Get all attribute IDs used by products in this category
-        $attributeIds = \DB::connection('products_db')->table('sma_product_attributes')
+        $attributeCounts = DB::connection('products_db')
+            ->table('sma_product_attributes')
             ->join('sma_products', 'sma_product_attributes.product_id', '=', 'sma_products.id')
-            ->where(function($query) use ($categoryId) {
+            ->where(function ($query) use ($categoryId) {
                 $query->where('sma_products.category_id', $categoryId)
-                      ->orWhere('sma_products.subcategory_id', $categoryId);
+                    ->orWhere('sma_products.subcategory_id', $categoryId);
             })
             ->where('sma_products.hide', 0)
             ->where('sma_product_attributes.status', 1)
-            ->pluck('sma_product_attributes.attribute_id')
-            ->unique();
+            ->groupBy('sma_product_attributes.attribute_id')
+            ->selectRaw('sma_product_attributes.attribute_id, COUNT(DISTINCT sma_products.id) as product_count')
+            ->pluck('product_count', 'attribute_id');
 
-        if ($attributeIds->isEmpty()) {
+        if ($attributeCounts->isEmpty()) {
             return [];
         }
 
-        // Get the attributes grouped by their parent
-        $attributes = SmaAttribute::whereIn('id', $attributeIds)
+        $attributes = SmaAttribute::whereIn('id', $attributeCounts->keys())
             ->with('parent')
             ->where('status', 1)
             ->get()
-            ->groupBy(function($attribute) {
-                return $attribute->parent ? $attribute->parent->attribute_name : 'Other';
-            });
+            ->groupBy(fn ($attribute) => $attribute->parent ? $attribute->parent->attribute_name : 'Other');
 
-        // Transform to include counts
         $result = [];
         foreach ($attributes as $parentName => $attributeGroup) {
-            if ($parentName === 'Other') continue; // Skip orphaned attributes
-            
-            $result[$parentName] = $attributeGroup->map(function($attribute) use ($categoryId) {
-                // Count products that have this attribute in this category
-                $productCount = \DB::connection('products_db')->table('sma_product_attributes')
-                    ->join('sma_products', 'sma_product_attributes.product_id', '=', 'sma_products.id')
-                    ->where('sma_product_attributes.attribute_id', $attribute->id)
-                    ->where(function($query) use ($categoryId) {
-                        $query->where('sma_products.category_id', $categoryId)
-                              ->orWhere('sma_products.subcategory_id', $categoryId);
-                    })
-                    ->where('sma_products.hide', 0)
-                    ->where('sma_product_attributes.status', 1)
-                    ->count();
+            if ($parentName === 'Other') {
+                continue;
+            }
 
+            $result[$parentName] = $attributeGroup->map(function ($attribute) use ($attributeCounts) {
                 return [
                     'id' => $attribute->id,
                     'name' => $attribute->attribute_name,
-                    'count' => $productCount
+                    'count' => (int) ($attributeCounts[$attribute->id] ?? 0),
                 ];
             })->sortBy('name')->values();
         }
 
-        // Sort by most used attributes first
-        return collect($result)->sortByDesc(function($attributes) {
-            return $attributes->sum('count');
-        })->take(6)->toArray(); // Limit to top 6 attribute categories
+        return collect($result)->sortByDesc(fn ($attributes) => $attributes->sum('count'))
+            ->take(6)
+            ->toArray();
     }
 
     /**

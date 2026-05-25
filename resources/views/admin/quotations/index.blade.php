@@ -8,8 +8,8 @@
     <!-- Page Header -->
     <div class="flex justify-between items-center">
         <div>
-            <h1 class="text-3xl font-bold text-white mb-2">Quotation Management</h1>
-            <p class="text-gray-400">Manage customer quotations and requests</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Quotation Management</h1>
+            <p class="text-gray-600">Manage customer quotations and requests</p>
         </div>
         <div class="flex space-x-3">
             <button onclick="refreshData()" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">
@@ -25,7 +25,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-blue-400 text-sm font-medium">Total</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['total']) }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['total']) }}</p>
                 </div>
                 <div class="bg-blue-500/20 p-3 rounded-lg">
                     <i class="fas fa-file-invoice text-blue-400 text-xl"></i>
@@ -38,7 +38,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-yellow-400 text-sm font-medium">Pending</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['pending']) }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['pending']) }}</p>
                 </div>
                 <div class="bg-yellow-500/20 p-3 rounded-lg">
                     <i class="fas fa-clock text-yellow-400 text-xl"></i>
@@ -51,7 +51,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-green-400 text-sm font-medium">Accepted</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['accepted']) }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['accepted']) }}</p>
                 </div>
                 <div class="bg-green-500/20 p-3 rounded-lg">
                     <i class="fas fa-check-circle text-green-400 text-xl"></i>
@@ -64,7 +64,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-red-400 text-sm font-medium">Expired</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['expired']) }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['expired']) }}</p>
                 </div>
                 <div class="bg-red-500/20 p-3 rounded-lg">
                     <i class="fas fa-exclamation-triangle text-red-400 text-xl"></i>
@@ -77,7 +77,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-purple-400 text-sm font-medium">Today</p>
-                    <p class="text-2xl font-bold text-white">{{ number_format($stats['today']) }}</p>
+                    <p class="text-2xl font-bold text-gray-900">{{ number_format($stats['today']) }}</p>
                 </div>
                 <div class="bg-purple-500/20 p-3 rounded-lg">
                     <i class="fas fa-calendar-day text-purple-400 text-xl"></i>
@@ -87,22 +87,22 @@
     </div>
 
     <!-- Filters -->
-    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
         <form method="GET" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- Search -->
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Search</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
                 <input type="text" 
                        name="search" 
                        value="{{ request('search') }}"
                        placeholder="Quotation #, customer name, email, phone..."
-                       class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                       class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500">
             </div>
 
             <!-- Status Filter -->
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
-                <select name="status" class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                <select name="status" class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
                     <option value="">All Statuses</option>
                     <option value="pending" {{ request('status') === 'pending' ? 'selected' : '' }}>Pending</option>
                     <option value="sent" {{ request('status') === 'sent' ? 'selected' : '' }}>Sent</option>
@@ -114,20 +114,20 @@
 
             <!-- Date From -->
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">From Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">From Date</label>
                 <input type="date" 
                        name="date_from" 
                        value="{{ request('date_from') }}"
-                       class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                       class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
             </div>
 
             <!-- Date To -->
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">To Date</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">To Date</label>
                 <input type="date" 
                        name="date_to" 
                        value="{{ request('date_to') }}"
-                       class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
+                       class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary-500">
             </div>
 
             <!-- Filter Buttons -->
@@ -143,13 +143,13 @@
     </div>
 
     <!-- Quotations Table -->
-    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 overflow-hidden">
-        <div class="p-6 border-b border-gray-800">
+    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 overflow-hidden">
+        <div class="p-6 border-b border-gray-200">
             <div class="flex justify-between items-center">
-                <h3 class="text-lg font-semibold text-white">Quotations ({{ $quotations->total() }})</h3>
+                <h3 class="text-lg font-semibold text-gray-900">Quotations ({{ $quotations->total() }})</h3>
                 <div class="flex space-x-2">
-                    <button onclick="selectAll()" class="text-sm text-gray-400 hover:text-white">Select All</button>
-                    <button onclick="selectNone()" class="text-sm text-gray-400 hover:text-white">Select None</button>
+                    <button onclick="selectAll()" class="text-sm text-gray-600 hover:text-blue-600">Select All</button>
+                    <button onclick="selectNone()" class="text-sm text-gray-600 hover:text-blue-600">Select None</button>
                 </div>
             </div>
         </div>
@@ -157,25 +157,25 @@
         @if($quotations->count() > 0)
         <div class="overflow-x-auto">
             <table class="w-full">
-                <thead class="bg-[#0f0f0f]">
+                <thead class="bg-white">
                     <tr>
                         <th class="px-6 py-3 text-left">
-                            <input type="checkbox" id="select-all" class="rounded border-gray-600 bg-gray-700 text-primary-500">
+                            <input type="checkbox" id="select-all" class="rounded border-slate-200 bg-gray-700 text-primary-500">
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Quotation</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Customer</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Amount</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Valid Until</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Created</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Quotation</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Customer</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Amount</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Valid Until</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Created</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-800">
+                <tbody class="divide-y divide-gray-200">
                     @foreach($quotations as $quotation)
-                    <tr class="hover:bg-gray-800/50 transition-colors">
+                    <tr class="hover:bg-gray-100/50 transition-colors">
                         <td class="px-6 py-4">
-                            <input type="checkbox" name="quotation_ids[]" value="{{ $quotation->id }}" class="quotation-checkbox rounded border-gray-600 bg-gray-700 text-primary-500">
+                            <input type="checkbox" name="quotation_ids[]" value="{{ $quotation->id }}" class="quotation-checkbox rounded border-slate-200 bg-gray-700 text-primary-500">
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex flex-col">
@@ -187,16 +187,16 @@
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex flex-col">
-                                <span class="text-white font-medium">{{ $quotation->customer_name }}</span>
-                                <span class="text-sm text-gray-400">{{ $quotation->customer_phone }}</span>
+                                <span class="text-gray-900 font-medium">{{ $quotation->customer_name }}</span>
+                                <span class="text-sm text-gray-600">{{ $quotation->customer_phone }}</span>
                                 @if($quotation->customer_email)
-                                <span class="text-sm text-gray-400">{{ $quotation->customer_email }}</span>
+                                <span class="text-sm text-gray-600">{{ $quotation->customer_email }}</span>
                                 @endif
                             </div>
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex flex-col">
-                                <span class="text-white font-medium">LKR {{ number_format($quotation->total_amount, 2) }}</span>
+                                <span class="text-gray-900 font-medium">LKR {{ number_format($quotation->total_amount, 2) }}</span>
                                 @if($quotation->total_discount > 0)
                                 <span class="text-sm text-red-400">-LKR {{ number_format($quotation->total_discount, 2) }} discount</span>
                                 @endif
@@ -219,13 +219,13 @@
                         <td class="px-6 py-4">
                             <div class="flex flex-col">
                                 <span class="text-white">{{ $quotation->valid_until->format('M d, Y') }}</span>
-                                <span class="text-xs text-gray-400">{{ $quotation->valid_until->diffForHumans() }}</span>
+                                <span class="text-xs text-gray-600">{{ $quotation->valid_until->diffForHumans() }}</span>
                             </div>
                         </td>
                         <td class="px-6 py-4">
                             <div class="flex flex-col">
                                 <span class="text-white">{{ $quotation->created_at->format('M d, Y') }}</span>
-                                <span class="text-xs text-gray-400">{{ $quotation->created_at->format('g:i A') }}</span>
+                                <span class="text-xs text-gray-600">{{ $quotation->created_at->format('g:i A') }}</span>
                             </div>
                         </td>
                         <td class="px-6 py-4">
@@ -254,26 +254,26 @@
         </div>
 
         <!-- Pagination -->
-        <div class="px-6 py-4 border-t border-gray-800">
+        <div class="px-6 py-4 border-t border-gray-200">
             {{ $quotations->links() }}
         </div>
         @else
         <div class="p-12 text-center">
             <i class="fas fa-file-invoice text-gray-600 text-4xl mb-4"></i>
-            <p class="text-gray-400 text-lg">No quotations found</p>
+            <p class="text-gray-600 text-lg">No quotations found</p>
             <p class="text-gray-500 text-sm">Quotations will appear here when customers request them</p>
         </div>
         @endif
     </div>
 
     <!-- Bulk Actions -->
-    <div id="bulk-actions" class="hidden bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-4">
+    <div id="bulk-actions" class="hidden bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-4">
         <div class="flex items-center justify-between">
             <span class="text-white">
                 <span id="selected-count">0</span> quotation(s) selected
             </span>
             <div class="flex space-x-2">
-                <select id="bulk-status" class="px-3 py-2 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white">
+                <select id="bulk-status" class="px-3 py-2 bg-white border border-gray-300 rounded-lg text-white">
                     <option value="">Change Status</option>
                     <option value="pending">Pending</option>
                     <option value="sent">Sent</option>

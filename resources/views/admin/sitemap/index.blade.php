@@ -8,8 +8,8 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h1 class="text-3xl font-bold text-white mb-2">Sitemap Management</h1>
-            <p class="text-gray-400">Manage and regenerate sitemaps for Google Search Console</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Sitemap Management</h1>
+            <p class="text-gray-600">Manage and regenerate sitemaps for Google Search Console</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-3">
             <button id="regenerate-btn" 
@@ -20,7 +20,7 @@
                 <span id="regenerate-text">Regenerate All Sitemaps</span>
             </button>
             <button id="refresh-btn"
-                    class="inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm font-medium rounded-lg transition-colors">
+                    class="inline-flex items-center px-4 py-2 bg-gray-600 hover:bg-gray-200 text-gray-900 text-sm font-medium rounded-lg transition-colors">
                 <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                 </svg>
@@ -55,7 +55,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-blue-400 text-sm font-medium">Total Pages</p>
-                    <p id="total-pages" class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['total_pages']) }}</p>
+                    <p id="total-pages" class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['total_pages']) }}</p>
                 </div>
                 <div class="bg-blue-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +70,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-green-400 text-sm font-medium">Categories</p>
-                    <p id="categories-count" class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['categories']) }}</p>
+                    <p id="categories-count" class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['categories']) }}</p>
                 </div>
                 <div class="bg-green-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -85,7 +85,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-purple-400 text-sm font-medium">Products</p>
-                    <p id="products-count" class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['products']) }}</p>
+                    <p id="products-count" class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['products']) }}</p>
                 </div>
                 <div class="bg-purple-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,7 +100,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-yellow-400 text-sm font-medium">Sitemap Files</p>
-                    <p id="files-count" class="text-2xl lg:text-3xl font-bold text-white">{{ count($stats['sitemap_files']) }}</p>
+                    <p id="files-count" class="text-2xl lg:text-3xl font-bold text-gray-900">{{ count($stats['sitemap_files']) }}</p>
                 </div>
                 <div class="bg-yellow-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,7 +115,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-indigo-400 text-sm font-medium">Last Generated</p>
-                    <p id="last-generated" class="text-lg lg:text-xl font-bold text-white">
+                    <p id="last-generated" class="text-lg lg:text-xl font-bold text-gray-900">
                         {{ $stats['last_generated'] ? date('M j', strtotime($stats['last_generated'])) : 'Never' }}
                     </p>
                     @if($stats['last_generated'])
@@ -140,9 +140,9 @@
                 </svg>
             </div>
             <div class="flex-1">
-                <h3 class="text-lg font-semibold text-white mb-2">Google Search Console Submission</h3>
-                <p class="text-gray-300 text-sm mb-3">Submit this URL to Google Search Console for complete coverage:</p>
-                <div class="bg-gray-800/50 rounded-lg p-3 mb-3">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Google Search Console Submission</h3>
+                <p class="text-gray-700 text-sm mb-3">Submit this URL to Google Search Console for complete coverage:</p>
+                <div class="bg-gray-100 rounded-lg p-3 mb-3">
                     <code class="text-primary-400 font-mono text-sm break-all">{{ url('/sitemap-index.xml') }}</code>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
@@ -154,7 +154,7 @@
                         View Sitemap Index
                     </a>
                     <button onclick="navigator.clipboard.writeText('{{ url('/sitemap-index.xml') }}')" 
-                            class="inline-flex items-center px-3 py-2 bg-gray-600/20 text-gray-300 text-sm font-medium rounded-lg hover:bg-gray-600/30 transition-colors">
+                            class="inline-flex items-center px-3 py-2 bg-gray-600/20 text-gray-700 text-sm font-medium rounded-lg hover:bg-gray-600/30 transition-colors">
                         <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
                         </svg>
@@ -166,10 +166,10 @@
     </div>
 
     <!-- Sitemap Files -->
-    <div class="bg-gray-800/50 border border-gray-700 rounded-xl overflow-hidden">
-        <div class="px-4 lg:px-6 py-4 border-b border-gray-700">
-            <h3 class="text-lg font-semibold text-white">Sitemap Files</h3>
-            <p class="mt-1 text-sm text-gray-400">
+    <div class="bg-gray-100 border border-gray-300 rounded-xl overflow-hidden">
+        <div class="px-4 lg:px-6 py-4 border-b border-gray-300">
+            <h3 class="text-lg font-semibold text-gray-900">Sitemap Files</h3>
+            <p class="mt-1 text-sm text-gray-600">
                 Individual sitemap files and their details
             </p>
         </div>
@@ -177,7 +177,7 @@
         <div class="divide-y divide-gray-700">
             <ul id="sitemap-files" class="divide-y divide-gray-700">
                 @forelse($stats['sitemap_files'] as $file)
-                <li class="px-4 lg:px-6 py-4 hover:bg-gray-700/30 transition-colors">
+                <li class="px-4 lg:px-6 py-4 hover:bg-gray-100/30 transition-colors">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="flex items-center">
                             <div class="bg-blue-500/20 p-2 rounded-lg flex-shrink-0">
@@ -187,7 +187,7 @@
                             </div>
                             <div class="ml-4">
                                 <div class="text-sm font-medium text-white">{{ $file['name'] }}</div>
-                                <div class="text-sm text-gray-400">
+                                <div class="text-sm text-gray-600">
                                     {{ $file['size'] }} • Modified {{ date('M j, Y H:i', $file['last_modified']) }}
                                 </div>
                             </div>
@@ -214,12 +214,12 @@
                 <li class="px-4 lg:px-6 py-12">
                     <div class="text-center">
                         <div class="bg-gray-600/20 p-4 rounded-lg inline-block mb-4">
-                            <svg class="w-12 h-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-12 h-12 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-medium text-gray-300 mb-2">No sitemap files found</h3>
-                        <p class="text-gray-400 mb-4">Click "Regenerate All Sitemaps" to create them.</p>
+                        <h3 class="text-lg font-medium text-gray-700 mb-2">No sitemap files found</h3>
+                        <p class="text-gray-600 mb-4">Click "Regenerate All Sitemaps" to create them.</p>
                         <button onclick="document.getElementById('regenerate-btn').click()" 
                                 class="inline-flex items-center px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition-colors">
                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -236,8 +236,8 @@
 </div>
 
 <!-- Loading Modal -->
-<div id="loading-modal" class="hidden fixed inset-0 bg-gray-900/80 backdrop-blur-sm overflow-y-auto h-full w-full z-50">
-    <div class="relative top-20 mx-auto p-6 border border-gray-600 w-96 shadow-2xl rounded-xl bg-gray-800">
+<div id="loading-modal" class="hidden fixed inset-0 bg-gray-100/80 backdrop-blur-sm overflow-y-auto h-full w-full z-50">
+    <div class="relative top-20 mx-auto p-6 border border-gray-300 w-96 shadow-2xl rounded-xl bg-gray-50">
         <div class="text-center">
             <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-primary-500/20 mb-4">
                 <svg class="animate-spin h-8 w-8 text-primary-400" fill="none" viewBox="0 0 24 24">
@@ -245,14 +245,14 @@
                     <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
             </div>
-            <h3 class="text-xl font-semibold text-white mb-3">Generating Sitemaps</h3>
+            <h3 class="text-xl font-semibold text-gray-900 mb-3">Generating Sitemaps</h3>
             <div class="mb-4">
-                <p class="text-gray-300 text-sm">
+                <p class="text-gray-700 text-sm">
                     Please wait while we regenerate all sitemaps with your latest content...
                 </p>
             </div>
             <div class="bg-gray-700/50 rounded-lg p-3">
-                <p class="text-xs text-gray-400">
+                <p class="text-xs text-gray-600">
                     This process includes all 2,366+ products across multiple sitemap files
                 </p>
             </div>

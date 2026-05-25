@@ -3,7 +3,7 @@
 @section('title', 'Get Quotation - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#1a1a1c] to-[#0f0f0f] py-12">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-slate-50 py-12">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
@@ -12,9 +12,9 @@
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
-                <h1 class="text-3xl font-bold text-white">Get Quotation</h1>
+                <h1 class="text-3xl font-bold text-gray-900">Get Quotation</h1>
             </div>
-            <p class="text-gray-300">Fill in your details to download a professional PDF quotation</p>
+            <p class="text-gray-700">Fill in your details to download a professional PDF quotation</p>
         </div>
 
         <!-- Validation Errors -->
@@ -41,8 +41,8 @@
                 @csrf
                 
                 <!-- Simple Contact Information -->
-                <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-8 mb-6">
-                    <h3 class="text-xl font-semibold text-white mb-6 text-center flex items-center justify-center space-x-2">
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-8 mb-6">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-6 text-center flex items-center justify-center space-x-2">
                         <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                         </svg>
@@ -51,7 +51,7 @@
                     
                     <div class="space-y-4">
                         <div>
-                            <label for="first_name" class="block text-sm font-medium text-gray-300 mb-2">
+                            <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">
                                 First Name *
                             </label>
                             <input type="text" 
@@ -60,11 +60,11 @@
                                    value="{{ old('first_name', Auth::user() ? explode(' ', Auth::user()->name)[0] : '') }}" 
                                    required
                                    placeholder="Enter your first name"
-                                   class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                   class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                         </div>
                         
                         <div>
-                            <label for="last_name" class="block text-sm font-medium text-gray-300 mb-2">
+                            <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">
                                 Last Name *
                             </label>
                             <input type="text" 
@@ -73,11 +73,11 @@
                                    value="{{ old('last_name', Auth::user() && str_contains(Auth::user()->name, ' ') ? substr(Auth::user()->name, strpos(Auth::user()->name, ' ') + 1) : '') }}" 
                                    required
                                    placeholder="Enter your last name"
-                                   class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                   class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                         </div>
                         
                         <div>
-                            <label for="customer_phone" class="block text-sm font-medium text-gray-300 mb-2">
+                            <label for="customer_phone" class="block text-sm font-medium text-gray-700 mb-2">
                                 Phone Number *
                             </label>
                             <input type="tel" 
@@ -86,19 +86,19 @@
                                    value="{{ old('customer_phone', Auth::user()->phone ?? '') }}" 
                                    required
                                    placeholder="Enter your phone number"
-                                   class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                   class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
                         </div>
                     </div>
                 </div>
 
                 <!-- Terms and Conditions -->
-                <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6 mb-6">
+                <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6 mb-6">
                     <label class="flex items-start">
                         <input type="checkbox" 
                                name="terms" 
                                required
-                               class="h-4 w-4 text-blue-500 focus:ring-blue-500 border-gray-700 rounded bg-[#0f0f0f] mt-0.5">
-                        <span class="ml-3 text-sm text-gray-300">
+                               class="h-4 w-4 text-blue-500 focus:ring-blue-500 border-gray-300 rounded bg-white mt-0.5">
+                        <span class="ml-3 text-sm text-gray-700">
                             I agree to the <a href="{{ route('terms-of-service') }}" target="_blank" class="text-blue-400 hover:text-blue-300 underline">Terms of Service</a> and 
                             <a href="{{ route('privacy-policy') }}" target="_blank" class="text-blue-400 hover:text-blue-300 underline">Privacy Policy</a> *
                         </span>
@@ -117,7 +117,7 @@
                     
                     <!-- Back Link -->
                     <div class="mt-4">
-                        <a href="{{ route('checkout.index') }}" class="text-gray-400 hover:text-blue-400 text-sm transition-colors">
+                        <a href="{{ route('checkout.index') }}" class="text-gray-600 hover:text-blue-400 text-sm transition-colors">
                             ← Back to options
                         </a>
                     </div>

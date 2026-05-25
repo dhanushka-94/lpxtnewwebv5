@@ -3,16 +3,16 @@
 @section('title', 'Account Settings - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-[#0a0a0a] py-8">
+<div class="min-h-screen bg-white py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header -->
         <div class="mb-8">
             <div class="flex items-center justify-between">
                 <div>
-                    <h1 class="text-3xl font-bold text-white">Account Settings</h1>
-                    <p class="text-gray-400 mt-2">Manage your notification preferences and account settings</p>
+                    <h1 class="text-3xl font-bold text-gray-900">Account Settings</h1>
+                    <p class="text-gray-600 mt-2">Manage your notification preferences and account settings</p>
                 </div>
-                <a href="{{ route('user.dashboard') }}" class="bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-lg transition-colors">
+                <a href="{{ route('user.dashboard') }}" class="bg-gray-50 hover:bg-gray-200 text-gray-900 px-4 py-2 rounded-lg transition-colors">
                     <i class="fas fa-arrow-left mr-2"></i>Back to Dashboard
                 </a>
             </div>
@@ -21,18 +21,18 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Settings Navigation -->
             <div class="lg:col-span-1">
-                <div class="bg-[#1c1c1e] rounded-xl border border-gray-800/30 p-6">
-                    <h3 class="text-lg font-semibold text-white mb-4">Settings Categories</h3>
+                <div class="bg-white rounded-xl border border-gray-200/30 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Settings Categories</h3>
                     <nav class="space-y-2">
-                        <a href="#notifications" class="flex items-center p-3 text-gray-300 hover:text-primary-400 hover:bg-gray-800/50 rounded-lg transition-colors">
+                        <a href="#notifications" class="flex items-center p-3 text-gray-700 hover:text-primary-400 hover:bg-gray-100/50 rounded-lg transition-colors">
                             <i class="fas fa-bell w-5 mr-3"></i>
                             Notifications
                         </a>
-                        <a href="#preferences" class="flex items-center p-3 text-gray-300 hover:text-primary-400 hover:bg-gray-800/50 rounded-lg transition-colors">
+                        <a href="#preferences" class="flex items-center p-3 text-gray-700 hover:text-primary-400 hover:bg-gray-100/50 rounded-lg transition-colors">
                             <i class="fas fa-cog w-5 mr-3"></i>
                             Preferences
                         </a>
-                        <a href="#privacy" class="flex items-center p-3 text-gray-300 hover:text-primary-400 hover:bg-gray-800/50 rounded-lg transition-colors">
+                        <a href="#privacy" class="flex items-center p-3 text-gray-700 hover:text-primary-400 hover:bg-gray-100/50 rounded-lg transition-colors">
                             <i class="fas fa-shield-alt w-5 mr-3"></i>
                             Privacy
                         </a>
@@ -47,16 +47,16 @@
                     @method('PUT')
                     
                     <!-- Notification Settings -->
-                    <div id="notifications" class="bg-[#1c1c1e] rounded-xl border border-gray-800/30 p-6 mb-6">
-                        <h3 class="text-lg font-semibold text-white mb-4">
+                    <div id="notifications" class="bg-white rounded-xl border border-gray-200/30 p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
                             <i class="fas fa-bell text-primary-400 mr-2"></i>
                             Notification Preferences
                         </h3>
                         <div class="space-y-4">
-                            <div class="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg">
+                            <div class="flex items-center justify-between p-4 bg-gray-50/30 rounded-lg">
                                 <div>
-                                    <h4 class="text-white font-medium">Email Notifications</h4>
-                                    <p class="text-gray-400 text-sm">Receive order updates and important notifications via email</p>
+                                    <h4 class="text-gray-900 font-medium">Email Notifications</h4>
+                                    <p class="text-gray-600 text-sm">Receive order updates and important notifications via email</p>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" name="email_notifications" value="1" class="sr-only peer" 
@@ -65,10 +65,10 @@
                                 </label>
                             </div>
 
-                            <div class="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg">
+                            <div class="flex items-center justify-between p-4 bg-gray-50/30 rounded-lg">
                                 <div>
-                                    <h4 class="text-white font-medium">SMS Notifications</h4>
-                                    <p class="text-gray-400 text-sm">Receive order status updates via SMS</p>
+                                    <h4 class="text-gray-900 font-medium">SMS Notifications</h4>
+                                    <p class="text-gray-600 text-sm">Receive order status updates via SMS</p>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" name="sms_notifications" value="1" class="sr-only peer"
@@ -77,10 +77,10 @@
                                 </label>
                             </div>
 
-                            <div class="flex items-center justify-between p-4 bg-gray-800/30 rounded-lg">
+                            <div class="flex items-center justify-between p-4 bg-gray-50/30 rounded-lg">
                                 <div>
-                                    <h4 class="text-white font-medium">Marketing Notifications</h4>
-                                    <p class="text-gray-400 text-sm">Receive promotional offers and new product updates</p>
+                                    <h4 class="text-gray-900 font-medium">Marketing Notifications</h4>
+                                    <p class="text-gray-600 text-sm">Receive promotional offers and new product updates</p>
                                 </div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" name="marketing_notifications" value="1" class="sr-only peer"
@@ -92,15 +92,15 @@
                     </div>
 
                     <!-- Preference Settings -->
-                    <div id="preferences" class="bg-[#1c1c1e] rounded-xl border border-gray-800/30 p-6 mb-6">
-                        <h3 class="text-lg font-semibold text-white mb-4">
+                    <div id="preferences" class="bg-white rounded-xl border border-gray-200/30 p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
                             <i class="fas fa-cog text-primary-400 mr-2"></i>
                             General Preferences
                         </h3>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
-                                <label for="language" class="block text-sm font-medium text-gray-300 mb-2">Language</label>
-                                <select id="language" name="language" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500">
+                                <label for="language" class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                                <select id="language" name="language" class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:border-primary-500">
                                     <option value="en" {{ (old('language', json_decode($user->settings ?? '{}', true)['language'] ?? 'en') == 'en') ? 'selected' : '' }}>English</option>
                                     <option value="si" {{ (old('language', json_decode($user->settings ?? '{}', true)['language'] ?? 'en') == 'si') ? 'selected' : '' }}>Sinhala</option>
                                     <option value="ta" {{ (old('language', json_decode($user->settings ?? '{}', true)['language'] ?? 'en') == 'ta') ? 'selected' : '' }}>Tamil</option>
@@ -108,16 +108,16 @@
                             </div>
 
                             <div>
-                                <label for="currency" class="block text-sm font-medium text-gray-300 mb-2">Currency</label>
-                                <select id="currency" name="currency" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500">
+                                <label for="currency" class="block text-sm font-medium text-gray-700 mb-2">Currency</label>
+                                <select id="currency" name="currency" class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:border-primary-500">
                                     <option value="LKR" {{ (old('currency', json_decode($user->settings ?? '{}', true)['currency'] ?? 'LKR') == 'LKR') ? 'selected' : '' }}>Sri Lankan Rupee (LKR)</option>
                                     <option value="USD" {{ (old('currency', json_decode($user->settings ?? '{}', true)['currency'] ?? 'LKR') == 'USD') ? 'selected' : '' }}>US Dollar (USD)</option>
                                 </select>
                             </div>
 
                             <div class="md:col-span-2">
-                                <label for="timezone" class="block text-sm font-medium text-gray-300 mb-2">Timezone</label>
-                                <select id="timezone" name="timezone" class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500">
+                                <label for="timezone" class="block text-sm font-medium text-gray-700 mb-2">Timezone</label>
+                                <select id="timezone" name="timezone" class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:border-primary-500">
                                     <option value="Asia/Colombo" {{ (old('timezone', json_decode($user->settings ?? '{}', true)['timezone'] ?? 'Asia/Colombo') == 'Asia/Colombo') ? 'selected' : '' }}>Asia/Colombo (GMT+5:30)</option>
                                     <option value="UTC" {{ (old('timezone', json_decode($user->settings ?? '{}', true)['timezone'] ?? 'Asia/Colombo') == 'UTC') ? 'selected' : '' }}>UTC (GMT+0:00)</option>
                                 </select>
@@ -126,25 +126,25 @@
                     </div>
 
                     <!-- Privacy Settings -->
-                    <div id="privacy" class="bg-[#1c1c1e] rounded-xl border border-gray-800/30 p-6 mb-6">
-                        <h3 class="text-lg font-semibold text-white mb-4">
+                    <div id="privacy" class="bg-white rounded-xl border border-gray-200/30 p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">
                             <i class="fas fa-shield-alt text-primary-400 mr-2"></i>
                             Privacy & Security
                         </h3>
                         <div class="space-y-4">
-                            <div class="p-4 bg-gray-800/30 rounded-lg">
-                                <h4 class="text-white font-medium mb-2">Profile Visibility</h4>
-                                <p class="text-gray-400 text-sm mb-3">Control who can see your profile information</p>
-                                <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500">
+                            <div class="p-4 bg-gray-50/30 rounded-lg">
+                                <h4 class="text-gray-900 font-medium mb-2">Profile Visibility</h4>
+                                <p class="text-gray-600 text-sm mb-3">Control who can see your profile information</p>
+                                <select class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:border-primary-500">
                                     <option value="private">Private (Only you)</option>
                                     <option value="limited">Limited (LAPTOP EXPERT Staff only)</option>
                                 </select>
                             </div>
 
-                            <div class="p-4 bg-gray-800/30 rounded-lg">
-                                <h4 class="text-white font-medium mb-2">Order History Visibility</h4>
-                                <p class="text-gray-400 text-sm mb-3">Choose who can view your order history</p>
-                                <select class="w-full bg-gray-800 border border-gray-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500">
+                            <div class="p-4 bg-gray-50/30 rounded-lg">
+                                <h4 class="text-gray-900 font-medium mb-2">Order History Visibility</h4>
+                                <p class="text-gray-600 text-sm mb-3">Choose who can view your order history</p>
+                                <select class="w-full bg-gray-50 border border-gray-300 rounded-lg px-4 py-3 text-gray-900 focus:outline-none focus:border-primary-500">
                                     <option value="private">Private (Only you and LAPTOP EXPERT support)</option>
                                     <option value="public">Public (Visible in reviews)</option>
                                 </select>

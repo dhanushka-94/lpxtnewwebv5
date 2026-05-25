@@ -6,7 +6,7 @@
 <div class="space-y-6">
     <!-- Header -->
     <div class="flex justify-between items-center">
-        <h1 class="text-3xl font-bold text-white">User Management</h1>
+        <h1 class="text-3xl font-bold text-gray-900">User Management</h1>
         <a href="{{ route('admin.users.create') }}" class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg transition-colors">
             <i class="fas fa-plus mr-2"></i>Create User
         </a>
@@ -14,46 +14,46 @@
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
                     <i class="fas fa-users text-2xl text-blue-400"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-400">Total Users</p>
+                    <p class="text-sm font-medium text-gray-600">Total Users</p>
                     <p class="text-2xl font-semibold text-white">{{ $users->total() }}</p>
                 </div>
             </div>
         </div>
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
                     <i class="fas fa-user-check text-2xl text-green-400"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-400">Active Users</p>
+                    <p class="text-sm font-medium text-gray-600">Active Users</p>
                     <p class="text-2xl font-semibold text-white">{{ \App\Models\User::where('status', 'active')->count() }}</p>
                 </div>
             </div>
         </div>
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
                     <i class="fas fa-shopping-cart text-2xl text-yellow-400"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-400">Customers</p>
+                    <p class="text-sm font-medium text-gray-600">Customers</p>
                     <p class="text-2xl font-semibold text-white">{{ \App\Models\User::where('role', 'customer')->count() }}</p>
                 </div>
             </div>
         </div>
-        <div class="bg-gray-800 rounded-lg p-6">
+        <div class="bg-gray-50 rounded-lg p-6">
             <div class="flex items-center">
                 <div class="flex-shrink-0">
                     <i class="fas fa-user-shield text-2xl text-purple-400"></i>
                 </div>
                 <div class="ml-4">
-                    <p class="text-sm font-medium text-gray-400">Admins</p>
+                    <p class="text-sm font-medium text-gray-600">Admins</p>
                     <p class="text-2xl font-semibold text-white">{{ \App\Models\User::where('role', 'admin')->count() }}</p>
                 </div>
             </div>
@@ -61,17 +61,17 @@
     </div>
 
     <!-- Filters -->
-    <div class="bg-gray-800 rounded-lg p-6">
+    <div class="bg-gray-50 rounded-lg p-6">
         <form method="GET" action="{{ route('admin.users.index') }}" class="grid grid-cols-1 md:grid-cols-4 gap-4">
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Search</label>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Search</label>
                 <input type="text" name="search" value="{{ request('search') }}" 
                        placeholder="Name or email..." 
-                       class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white placeholder-gray-400 focus:outline-none focus:border-primary-500">
+                       class="w-full bg-gray-700 border border-gray-300 rounded-lg px-4 py-2 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-primary-500">
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Role</label>
-                <select name="role" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary-500">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                <select name="role" class="w-full bg-gray-700 border border-gray-300 rounded-lg px-4 py-2 text-gray-900 focus:outline-none focus:border-primary-500">
                     <option value="">All Roles</option>
                     <option value="customer" {{ request('role') == 'customer' ? 'selected' : '' }}>Customer</option>
                     <option value="admin" {{ request('role') == 'admin' ? 'selected' : '' }}>Admin</option>
@@ -79,8 +79,8 @@
                 </select>
             </div>
             <div>
-                <label class="block text-sm font-medium text-gray-300 mb-2">Status</label>
-                <select name="status" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white focus:outline-none focus:border-primary-500">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                <select name="status" class="w-full bg-gray-700 border border-gray-300 rounded-lg px-4 py-2 text-gray-900 focus:outline-none focus:border-primary-500">
                     <option value="">All Status</option>
                     <option value="active" {{ request('status') == 'active' ? 'selected' : '' }}>Active</option>
                     <option value="inactive" {{ request('status') == 'inactive' ? 'selected' : '' }}>Inactive</option>
@@ -96,16 +96,16 @@
     </div>
 
     <!-- Bulk Actions -->
-    <div class="bg-gray-800 rounded-lg p-4">
+    <div class="bg-gray-50 rounded-lg p-4">
         <form id="bulkActionForm" method="POST" action="{{ route('admin.users.bulk-action') }}">
             @csrf
             <div class="flex flex-wrap items-center gap-4">
                 <div class="flex items-center">
-                    <input type="checkbox" id="selectAll" class="mr-2 rounded border-gray-600 bg-gray-700 text-primary-500 focus:ring-primary-500">
-                    <label for="selectAll" class="text-sm text-gray-300">Select All</label>
+                    <input type="checkbox" id="selectAll" class="mr-2 rounded border-slate-200 bg-gray-700 text-primary-500 focus:ring-primary-500">
+                    <label for="selectAll" class="text-sm text-gray-700">Select All</label>
                 </div>
                 
-                <select name="action" id="bulkAction" class="bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-primary-500">
+                <select name="action" id="bulkAction" class="bg-gray-700 border border-gray-300 rounded-lg px-3 py-2 text-white text-sm focus:outline-none focus:border-primary-500">
                     <option value="">Choose Action...</option>
                     <option value="activate">Activate Users</option>
                     <option value="deactivate">Deactivate Users</option>
@@ -117,35 +117,35 @@
                     Apply Action
                 </button>
                 
-                <span id="selectedCount" class="text-sm text-gray-400">0 users selected</span>
+                <span id="selectedCount" class="text-sm text-gray-600">0 users selected</span>
             </div>
         </form>
     </div>
 
     <!-- Users Table -->
-    <div class="bg-gray-800 rounded-lg overflow-hidden">
+    <div class="bg-gray-50 rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-700">
                 <thead class="bg-gray-700">
                     <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
-                            <input type="checkbox" id="selectAllTable" class="rounded border-gray-600 bg-gray-700 text-primary-500 focus:ring-primary-500">
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                            <input type="checkbox" id="selectAllTable" class="rounded border-slate-200 bg-gray-700 text-primary-500 focus:ring-primary-500">
                         </th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">User</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Contact</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Role</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Status</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Orders</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Joined</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">User</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Contact</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Role</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Orders</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Joined</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
-                <tbody class="bg-gray-800 divide-y divide-gray-700">
+                <tbody class="bg-gray-50 divide-y divide-gray-700">
                     @forelse($users as $user)
-                        <tr class="hover:bg-gray-700">
+                        <tr class="hover:bg-gray-100">
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($user->id !== auth()->id())
-                                    <input type="checkbox" name="selected_users[]" value="{{ $user->id }}" class="user-checkbox rounded border-gray-600 bg-gray-700 text-primary-500 focus:ring-primary-500">
+                                    <input type="checkbox" name="selected_users[]" value="{{ $user->id }}" class="user-checkbox rounded border-slate-200 bg-gray-700 text-primary-500 focus:ring-primary-500">
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
@@ -157,14 +157,14 @@
                                     </div>
                                     <div class="ml-4">
                                         <div class="text-sm font-medium text-white">{{ $user->name }}</div>
-                                        <div class="text-sm text-gray-400">{{ $user->email }}</div>
+                                        <div class="text-sm text-gray-600">{{ $user->email }}</div>
                                     </div>
                                 </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="text-sm text-gray-300">{{ $user->phone ?: 'N/A' }}</div>
+                                <div class="text-sm text-gray-700">{{ $user->phone ?: 'N/A' }}</div>
                                 @if($user->last_login_at)
-                                    <div class="text-sm text-gray-400">Last: {{ $user->last_login_at->diffForHumans() }}</div>
+                                    <div class="text-sm text-gray-600">Last: {{ $user->last_login_at->diffForHumans() }}</div>
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
@@ -183,10 +183,10 @@
                                     {{ ucfirst($user->status) }}
                                 </span>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                                 {{ $user->orders_count ?? 0 }}
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-300">
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
                                 {{ $user->created_at->format('M d, Y') }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -236,7 +236,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-6 py-12 text-center text-gray-400">
+                            <td colspan="8" class="px-6 py-12 text-center text-gray-600">
                                 <i class="fas fa-users text-4xl mb-4"></i>
                                 <p>No users found</p>
                             </td>

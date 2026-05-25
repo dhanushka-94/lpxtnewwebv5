@@ -10,7 +10,7 @@
                 <div class="flex justify-between items-start">
                     <div>
                         <img src="{{ asset('laptop-expert.webp') }}" alt="Laptop Expert" class="h-20 mb-4">
-                        <h1 class="text-3xl font-bold text-white">INVOICE</h1>
+                        <h1 class="text-3xl font-bold text-gray-900">INVOICE</h1>
                         <p class="text-blue-100">Invoice #{{ $order->order_number }}</p>
                     </div>
                     <div class="text-right text-white">
@@ -260,7 +260,7 @@
     </button>
     
     <a href="{{ route('orders.track') }}" 
-       class="inline-flex items-center px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-colors font-medium shadow-lg">
+       class="inline-flex items-center px-6 py-3 bg-gray-700 text-white rounded-lg hover:bg-gray-100 transition-colors font-medium shadow-lg">
         <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16l2.879-2.879m0 0a3 3 0 104.243-4.242 3 3 0 00-4.243 4.242zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
         </svg>

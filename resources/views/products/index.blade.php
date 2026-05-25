@@ -5,35 +5,35 @@
 
 @section('content')
 <!-- Page Header -->
-<section class="bg-black py-8 md:py-12">
+<section class="bg-white py-8 md:py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center">
-            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-3 md:mb-4">Our Products</h1>
-            <p class="text-base md:text-xl text-gray-300 max-w-3xl mx-auto">Discover premium computer hardware and solutions tailored for your needs</p>
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 md:mb-4">Our Products</h1>
+            <p class="text-base md:text-xl text-gray-700 max-w-3xl mx-auto">Discover premium computer hardware and solutions tailored for your needs</p>
         </div>
     </div>
 </section>
 
 <!-- Filters and Products -->
-<section class="py-8 md:py-12 bg-black">
+<section class="py-8 md:py-12 bg-gray-50">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row gap-6 md:gap-8">
             <!-- Sidebar Filters -->
             <div class="lg:w-1/4">
                 <div class="card p-6 sticky top-20">
-                    <h3 class="text-lg font-semibold text-white mb-4">Filter Products</h3>
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Filter Products</h3>
                     
                     <!-- Categories Filter -->
                     <div class="mb-6">
                         <h4 class="text-md font-medium text-primary-400 mb-3">Categories</h4>
                         <div class="space-y-2">
                             <a href="{{ route('products.index') }}" 
-                               class="block py-2 px-3 rounded {{ !request('category') ? 'bg-primary-500 text-dark-900' : 'text-gray-300 hover:text-primary-400' }}">
+                               class="block py-2 px-3 rounded {{ !request('category') ? 'filter-active' : 'text-gray-700 hover:text-primary-600 hover:bg-blue-50' }}">
                                 All Products
                             </a>
                             @foreach($categories as $category)
                                 <a href="{{ route('products.index', ['category' => $category->slug]) }}" 
-                                   class="block py-2 px-3 rounded {{ request('category') == $category->slug ? 'bg-primary-500 text-dark-900' : 'text-gray-300 hover:text-primary-400' }}">
+                                   class="block py-2 px-3 rounded {{ request('category') == $category->slug ? 'filter-active' : 'text-gray-700 hover:text-primary-600 hover:bg-blue-50' }}">
                                     {{ $category->name }}
                                 </a>
                             @endforeach
@@ -66,7 +66,7 @@
                 <!-- Search Results Info -->
                 @if(request('category') || request('search'))
                     <div class="mb-6">
-                        <p class="text-gray-300">
+                        <p class="text-gray-700">
                             @if(request('search'))
                                 Search results for "<span class="text-primary-400">{{ request('search') }}</span>"
                             @elseif(request('category'))
@@ -114,7 +114,7 @@
                                     <div class="mb-2">
                                         <span class="text-xs text-primary-400 font-medium">{{ $product->category->name }}</span>
                                     </div>
-                                    <h3 class="text-lg font-semibold text-white mb-2">
+                                    <h3 class="text-lg font-semibold text-gray-900 mb-2">
                                         <a href="{{ route('products.show', ['category' => $product->category->slug ?: $product->category->id, 'product' => $product->slug]) }}" class="hover:text-primary-400 transition-colors">
                                             {{ $product->name }}
                                         </a>
@@ -127,26 +127,26 @@
                                         </div>
                                     @endif
                                     
-                                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">{{ Str::limit($product->description, 100) }}</p>
+                                    <p class="text-gray-600 text-sm mb-4 line-clamp-2">{{ Str::limit($product->description, 100) }}</p>
                                     
                                     <!-- Price and Actions -->
                                     <div class="flex items-center justify-between">
                                         <div class="flex items-center gap-2">
                                             @if($product->is_on_sale)
                                                 <span class="text-sm text-gray-500 line-through">LKR {{ number_format($product->price, 2) }}</span>
-                                                <span class="text-lg font-bold text-[#f59e0b]">LKR {{ number_format($product->promo_price, 2) }}</span>
+                                                <span class="text-lg font-bold text-blue-600">LKR {{ number_format($product->promo_price, 2) }}</span>
                                             @else
                                                 @if($product->price > 0)
-                                                    <span class="text-lg font-bold text-white">LKR {{ number_format($product->price, 2) }}</span>
+                                                    <span class="text-lg font-bold text-gray-900">LKR {{ number_format($product->price, 2) }}</span>
                                                 @else
-                                                    <span class="text-lg font-bold text-[#f59e0b]">Contact for Price</span>
+                                                    <span class="text-lg font-bold text-blue-600">Contact for Price</span>
                                                 @endif
                                             @endif
                                         </div>
                                     </div>
 
                                     <!-- Payment Method Badges -->
-                                    @include('components.payment-badges')
+                                    <x-payment-badges />
                                     
                                     <div class="flex items-center justify-between">
                                         <div></div>
@@ -176,8 +176,8 @@
                         <svg class="w-24 h-24 text-gray-500 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.137 0-4.146-.832-5.657-2.343"></path>
                         </svg>
-                        <h3 class="text-xl font-semibold text-white mb-2">No Products Found</h3>
-                        <p class="text-gray-400 mb-6">Sorry, we couldn't find any products matching your criteria.</p>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-2">No Products Found</h3>
+                        <p class="text-gray-600 mb-6">Sorry, we couldn't find any products matching your criteria.</p>
                         <a href="{{ route('products.index') }}" class="btn-primary">View All Products</a>
                     </div>
                 @endif

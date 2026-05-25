@@ -3,7 +3,7 @@
 @section('title', 'Checkout Payment - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-[#0f0f0f] via-[#1a1a1c] to-[#0f0f0f] py-12">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-slate-50 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
@@ -12,9 +12,9 @@
                 <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
                 </svg>
-                <h1 class="text-3xl font-bold text-white">Secure Checkout</h1>
+                <h1 class="text-3xl font-bold text-gray-900">Secure Checkout</h1>
             </div>
-            <p class="text-gray-300">Complete your purchase with secure payment</p>
+            <p class="text-gray-700">Complete your purchase with secure payment</p>
         </div>
 
         <!-- Error Messages -->
@@ -45,8 +45,8 @@
                 <div class="lg:col-span-2 space-y-6">
                     
                     <!-- Customer Information -->
-                    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center space-x-2">
                             <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                             </svg>
@@ -55,7 +55,7 @@
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
-                                <label for="first_name" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="first_name" class="block text-sm font-medium text-gray-700 mb-2">
                                     First Name *
                                 </label>
                                 <input type="text" 
@@ -64,11 +64,11 @@
                                        value="{{ old('first_name', Auth::user() ? explode(' ', Auth::user()->name)[0] : '') }}" 
                                        required
                                        placeholder="Enter your first name"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                             
                             <div>
-                                <label for="last_name" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="last_name" class="block text-sm font-medium text-gray-700 mb-2">
                                     Last Name *
                                 </label>
                                 <input type="text" 
@@ -77,13 +77,13 @@
                                        value="{{ old('last_name', Auth::user() && str_contains(Auth::user()->name, ' ') ? substr(Auth::user()->name, strpos(Auth::user()->name, ' ') + 1) : '') }}" 
                                        required
                                        placeholder="Enter your last name"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                         </div>
                         
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
                             <div>
-                                <label for="customer_phone" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="customer_phone" class="block text-sm font-medium text-gray-700 mb-2">
                                     Phone Number *
                                 </label>
                                 <input type="tel" 
@@ -92,11 +92,11 @@
                                        value="{{ old('customer_phone', Auth::user()->phone ?? '') }}" 
                                        required
                                        placeholder="Enter your phone number"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                             
                             <div>
-                                <label for="customer_email" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="customer_email" class="block text-sm font-medium text-gray-700 mb-2">
                                     Email Address *
                                 </label>
                                 <input type="email" 
@@ -105,14 +105,14 @@
                                        value="{{ old('customer_email', Auth::user()->email ?? '') }}" 
                                        required
                                        placeholder="Enter your email address"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                         </div>
                     </div>
 
                     <!-- Billing Address -->
-                    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center space-x-2">
                             <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -122,7 +122,7 @@
                         
                         <div class="space-y-4">
                             <div>
-                                <label for="billing_address_line_1" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="billing_address_line_1" class="block text-sm font-medium text-gray-700 mb-2">
                                     Address Line 1 *
                                 </label>
                                 <input type="text" 
@@ -131,12 +131,12 @@
                                        value="{{ old('billing_address_line_1') }}" 
                                        required
                                        placeholder="Enter your street address"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label for="billing_city" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="billing_city" class="block text-sm font-medium text-gray-700 mb-2">
                                         City *
                                     </label>
                                     <input type="text" 
@@ -145,11 +145,11 @@
                                            value="{{ old('billing_city') }}" 
                                            required
                                            placeholder="Enter your city"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                                 
                                 <div>
-                                    <label for="billing_state" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="billing_state" class="block text-sm font-medium text-gray-700 mb-2">
                                         State/Province
                                     </label>
                                     <input type="text" 
@@ -157,11 +157,11 @@
                                            name="billing_state" 
                                            value="{{ old('billing_state') }}" 
                                            placeholder="Enter your state"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                                 
                                 <div>
-                                    <label for="billing_postal_code" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="billing_postal_code" class="block text-sm font-medium text-gray-700 mb-2">
                                         Postal Code
                                     </label>
                                     <input type="text" 
@@ -169,16 +169,16 @@
                                            name="billing_postal_code" 
                                            value="{{ old('billing_postal_code') }}" 
                                            placeholder="Enter postal code"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Shipping Address -->
-                    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
                         <div class="flex items-center justify-between mb-4">
-                            <h3 class="text-lg font-semibold text-white flex items-center space-x-2">
+                            <h3 class="text-lg font-semibold text-gray-900 flex items-center space-x-2">
                                 <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
                                 </svg>
@@ -192,13 +192,13 @@
                                 <input type="checkbox" 
                                        id="different_shipping_address" 
                                        name="different_shipping_address"
-                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-700 rounded bg-[#0f0f0f]"
+                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-300 rounded bg-white"
                                        onchange="toggleShippingAddress()">
-                                <span class="ml-3 text-sm text-gray-300">
+                                <span class="ml-3 text-sm text-gray-700">
                                     Ship to a different address
                                 </span>
                             </label>
-                            <p class="text-xs text-gray-400 mt-1 ml-7">
+                            <p class="text-xs text-gray-600 mt-1 ml-7">
                                 By default, we'll ship to your billing address
                             </p>
                         </div>
@@ -206,7 +206,7 @@
                         <!-- Shipping Address Fields (Hidden by default) -->
                         <div id="shipping-address-fields" class="space-y-4" style="display: none;">
                             <div>
-                                <label for="shipping_address_line_1" class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="shipping_address_line_1" class="block text-sm font-medium text-gray-700 mb-2">
                                     Address Line 1 *
                                 </label>
                                 <input type="text" 
@@ -214,12 +214,12 @@
                                        name="shipping_address_line_1" 
                                        value="{{ old('shipping_address_line_1') }}" 
                                        placeholder="Enter shipping street address"
-                                       class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                       class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                             </div>
                             
                             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 <div>
-                                    <label for="shipping_city" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="shipping_city" class="block text-sm font-medium text-gray-700 mb-2">
                                         City *
                                     </label>
                                     <input type="text" 
@@ -227,11 +227,11 @@
                                            name="shipping_city" 
                                            value="{{ old('shipping_city') }}" 
                                            placeholder="Enter shipping city"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                                 
                                 <div>
-                                    <label for="shipping_state" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="shipping_state" class="block text-sm font-medium text-gray-700 mb-2">
                                         State/Province
                                     </label>
                                     <input type="text" 
@@ -239,11 +239,11 @@
                                            name="shipping_state" 
                                            value="{{ old('shipping_state') }}" 
                                            placeholder="Enter shipping state"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                                 
                                 <div>
-                                    <label for="shipping_postal_code" class="block text-sm font-medium text-gray-300 mb-2">
+                                    <label for="shipping_postal_code" class="block text-sm font-medium text-gray-700 mb-2">
                                         Postal Code
                                     </label>
                                     <input type="text" 
@@ -251,15 +251,15 @@
                                            name="shipping_postal_code" 
                                            value="{{ old('shipping_postal_code') }}" 
                                            placeholder="Enter shipping postal code"
-                                           class="w-full px-4 py-3 bg-[#0f0f0f] border border-gray-700 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                           class="w-full px-4 py-3 bg-white border border-gray-300 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Payment Methods -->
-                    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center space-x-2">
                             <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
                             </svg>
@@ -268,12 +268,12 @@
                         
                         <div class="space-y-4">
                             <!-- Bank Transfer -->
-                            <label class="flex items-center p-4 border border-gray-700 rounded-lg hover:border-green-400 transition-colors cursor-pointer">
+                            <label class="flex items-center p-4 border border-gray-300 rounded-lg hover:border-green-400 transition-colors cursor-pointer">
                                 <input type="radio" 
                                        name="payment_method" 
                                        value="bank_transfer"
                                        checked
-                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-700 bg-[#0f0f0f]">
+                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-300 bg-white">
                                 <div class="ml-3 flex-1">
                                     <div class="flex items-center space-x-2">
                                         <div class="text-sm font-medium text-white">Bank Transfer</div>
@@ -281,7 +281,7 @@
                             Most Popular
                         </span>
                                     </div>
-                                    <div class="text-sm text-gray-400">Direct bank transfer • No transaction fees</div>
+                                    <div class="text-sm text-gray-600">Direct bank transfer • No transaction fees</div>
                                 </div>
                                 <div class="flex items-center space-x-2 text-green-400">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -291,11 +291,11 @@
                             </label>
 
                             {{-- TEMPORARILY HIDDEN: WebXPay --}}
-                            {{-- <label class="flex items-center p-4 border border-gray-700 rounded-lg hover:border-primary-400 transition-colors cursor-pointer">
+                            {{-- <label class="flex items-center p-4 border border-gray-300 rounded-lg hover:border-primary-400 transition-colors cursor-pointer">
                                 <input type="radio" 
                                        name="payment_method" 
                                        value="webxpay"
-                                       class="h-4 w-4 text-primary-500 focus:ring-primary-500 border-gray-700 bg-[#0f0f0f]">
+                                       class="h-4 w-4 text-primary-500 focus:ring-primary-500 border-gray-300 bg-white">
                                 <div class="ml-3 flex-1">
                                     <div class="flex items-center space-x-2">
                                         <div class="text-sm font-medium text-white">Credit/Debit Card</div>
@@ -303,7 +303,7 @@
                                             Instant
                                         </span>
                                     </div>
-                                    <div class="text-sm text-gray-400">Visa, MasterCard, American Express • 3% transaction fee</div>
+                                    <div class="text-sm text-gray-600">Visa, MasterCard, American Express • 3% transaction fee</div>
                                 </div>
                                 <div class="flex items-center space-x-2 text-primary-400">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -313,11 +313,11 @@
                             </label> --}}
 
                             {{-- TEMPORARILY HIDDEN: KokoPay --}}
-                            {{-- <label class="flex items-center p-4 border border-gray-700 rounded-lg hover:border-purple-400 transition-colors cursor-pointer">
+                            {{-- <label class="flex items-center p-4 border border-gray-300 rounded-lg hover:border-purple-400 transition-colors cursor-pointer">
                                 <input type="radio" 
                                        name="payment_method" 
                                        value="kokopay"
-                                       class="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-700 bg-[#0f0f0f]">
+                                       class="h-4 w-4 text-purple-500 focus:ring-purple-500 border-gray-300 bg-white">
                                 <div class="ml-3 flex-1">
                                     <div class="flex items-center space-x-2">
                                         <div class="text-sm font-medium text-white">Koko Pay</div>
@@ -325,7 +325,7 @@
                                             Buy Now, Pay Later
                                         </span>
                                     </div>
-                                    <div class="text-sm text-gray-400">Split into 3 easy payments • 10% transaction fee</div>
+                                    <div class="text-sm text-gray-600">Split into 3 easy payments • 10% transaction fee</div>
                                 </div>
                                 <div class="flex items-center space-x-2 text-purple-400">
                                     <img src="/images/kokopay-logo.png" alt="Koko Pay" class="h-6 w-auto">
@@ -335,7 +335,7 @@
                         
                         <!-- Bank Transfer Details (shown when bank transfer is selected) -->
                         <div id="bank-transfer-details" class="mt-6 bg-gradient-to-br from-green-900/20 to-green-800/20 border border-green-700/50 rounded-lg p-6">
-                            <h4 class="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                            <h4 class="text-lg font-semibold text-gray-900 mb-4 flex items-center space-x-2">
                                 <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-4m-5 0H9m11 0a2 2 0 01-2 2H7a2 2 0 01-2-2m14 0V9a2 2 0 00-2-2M9 7h6m-6 4h6m-6 4h6m-6 4h6"/>
                                 </svg>
@@ -343,39 +343,39 @@
                             </h4>
                             
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                                <div class="bg-[#0f0f0f] rounded-lg p-4">
+                                <div class="bg-white rounded-lg p-4">
                                     <div class="space-y-3">
                                         <div>
-                                            <div class="text-gray-400 mb-1">Bank Name:</div>
-                                            <div class="text-white font-medium">Commercial Bank</div>
+                                            <div class="text-gray-600 mb-1">Bank Name:</div>
+                                            <div class="text-gray-900 font-medium">Commercial Bank</div>
                                         </div>
                                         <div>
-                                            <div class="text-gray-400 mb-1">Account Name:</div>
-                                            <div class="text-white font-medium">LAPTOP EXPERT (PVT) LTD</div>
+                                            <div class="text-gray-600 mb-1">Account Name:</div>
+                                            <div class="text-gray-900 font-medium">LAPTOP EXPERT (PVT) LTD</div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="bg-[#0f0f0f] rounded-lg p-4">
+                                <div class="bg-white rounded-lg p-4">
                                     <div class="space-y-3">
                                         <div>
-                                            <div class="text-gray-400 mb-1">Account Number:</div>
-                                            <div class="text-white font-medium">1000926420</div>
+                                            <div class="text-gray-600 mb-1">Account Number:</div>
+                                            <div class="text-gray-900 font-medium">1000926420</div>
                                         </div>
                                         <div>
-                                            <div class="text-gray-400 mb-1">Branch:</div>
-                                            <div class="text-white font-medium">Ragama Branch</div>
+                                            <div class="text-gray-600 mb-1">Branch:</div>
+                                            <div class="text-gray-900 font-medium">Ragama Branch</div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="bg-[#0f0f0f] rounded-lg p-4">
+                                <div class="bg-white rounded-lg p-4">
                                     <div class="space-y-3">
                                         <div>
-                                            <div class="text-gray-400 mb-1">Branch Code:</div>
-                                            <div class="text-white font-medium">221</div>
+                                            <div class="text-gray-600 mb-1">Branch Code:</div>
+                                            <div class="text-gray-900 font-medium">221</div>
                                         </div>
                                         <div>
-                                            <div class="text-gray-400 mb-1">Swift Code:</div>
-                                            <div class="text-white font-medium">CCEYLKLX</div>
+                                            <div class="text-gray-600 mb-1">Swift Code:</div>
+                                            <div class="text-gray-900 font-medium">CCEYLKLX</div>
                                         </div>
                                     </div>
                                 </div>
@@ -385,7 +385,7 @@
                                 <p class="text-green-300 font-medium">
                                     💡 <strong>Instructions:</strong>
                                 </p>
-                                <ul class="text-gray-300 space-y-1 ml-4">
+                                <ul class="text-gray-700 space-y-1 ml-4">
                                     <li>• Transfer the exact amount to the above bank account</li>
                                     <li>• Use your order number as the reference</li>
                                     <li>• Upload your transfer slip below for faster processing (optional)</li>
@@ -394,8 +394,8 @@
                             </div>
                             
                             <!-- Transfer Slip Upload -->
-                            <div class="bg-[#1a1a1c] rounded-lg p-4 border border-gray-700">
-                                <label class="block text-sm font-medium text-gray-300 mb-3">
+                            <div class="bg-white rounded-lg p-4 border border-gray-300">
+                                <label class="block text-sm font-medium text-gray-700 mb-3">
                                     <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                                     </svg>
@@ -405,8 +405,8 @@
                                        name="transfer_slip" 
                                        id="transfer_slip"
                                        accept="image/*,application/pdf"
-                                       class="w-full px-3 py-2 bg-[#0f0f0f] border border-gray-600 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-green-600 file:text-white hover:file:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
-                                <p class="text-xs text-gray-400 mt-2">
+                                       class="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-green-600 file:text-white hover:file:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <p class="text-xs text-gray-600 mt-2">
                                     Supported formats: JPG, PNG, PDF (Max 2MB) • This helps us verify your payment faster
                                 </p>
                             </div>
@@ -417,8 +417,8 @@
 
                 <!-- Order Summary Sidebar -->
                 <div class="lg:col-span-1">
-                    <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6 sticky top-6">
-                        <h3 class="text-lg font-semibold text-white mb-4 flex items-center space-x-2">
+                    <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6 sticky top-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4 flex items-center space-x-2">
                             <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l-1 12H6L5 9z"/>
                             </svg>
@@ -429,15 +429,15 @@
                         <div id="cart-items-summary" class="space-y-3 mb-6">
                             <div class="text-center py-4">
                                 <div class="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400 mx-auto"></div>
-                                <p class="text-gray-400 text-sm mt-2">Loading cart items...</p>
+                                <p class="text-gray-600 text-sm mt-2">Loading cart items...</p>
                             </div>
                         </div>
                         
                         <!-- Detailed Pricing Breakdown -->
-                        <div class="border-t border-gray-700 pt-4 space-y-3">
+                        <div class="border-t border-gray-300 pt-4 space-y-3">
                             <!-- Subtotal -->
                             <div class="flex justify-between text-sm">
-                                <span class="text-gray-400">Subtotal:</span>
+                                <span class="text-gray-600">Subtotal:</span>
                                 <span class="text-white" id="subtotal-amount">LKR 0.00</span>
                             </div>
                             
@@ -449,13 +449,13 @@
                             
                             <!-- Subtotal after discount -->
                             <div class="flex justify-between text-sm" id="subtotal-after-discount-row" style="display: none;">
-                                <span class="text-gray-400">Subtotal (after discount):</span>
+                                <span class="text-gray-600">Subtotal (after discount):</span>
                                 <span class="text-white" id="subtotal-after-discount-amount">LKR 0.00</span>
                             </div>
                             
                             <!-- Shipping -->
                             <div class="flex justify-between text-sm">
-                                <span class="text-gray-400">Shipping:</span>
+                                <span class="text-gray-600">Shipping:</span>
                                 <span class="text-blue-400 text-xs">Pay on delivery</span>
                             </div>
                             
@@ -466,7 +466,7 @@
                             </div>
                             
                             <!-- Order Total -->
-                            <div class="border-t border-gray-600 pt-3 mt-3">
+                            <div class="border-t border-slate-200 pt-3 mt-3">
                                 <div class="flex justify-between items-center text-lg font-bold">
                                     <span class="text-white">Order Total:</span>
                                     <span class="text-green-400" id="total-amount">LKR 0.00</span>
@@ -475,14 +475,14 @@
                         </div>
                         
                         <!-- Terms and Conditions -->
-                        <div class="border-t border-gray-700 pt-4 mt-4">
+                        <div class="border-t border-gray-300 pt-4 mt-4">
                             <label class="flex items-start">
                                 <input type="checkbox" 
                                        name="terms" 
                                        required
                                        checked
-                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-700 rounded bg-[#0f0f0f] mt-0.5">
-                                <span class="ml-3 text-xs text-gray-300">
+                                       class="h-4 w-4 text-green-500 focus:ring-green-500 border-gray-300 rounded bg-white mt-0.5">
+                                <span class="ml-3 text-xs text-gray-700">
                                     I agree to the <a href="{{ route('terms-of-service') }}" target="_blank" class="text-green-400 hover:text-green-300 underline">Terms of Service</a> and 
                                     <a href="{{ route('privacy-policy') }}" target="_blank" class="text-green-400 hover:text-green-300 underline">Privacy Policy</a> *
                                 </span>
@@ -500,7 +500,7 @@
                         
                         <!-- Back Link -->
                         <div class="mt-4 text-center">
-                            <a href="{{ route('checkout.index') }}" class="text-gray-400 hover:text-green-400 text-sm transition-colors">
+                            <a href="{{ route('checkout.index') }}" class="text-gray-600 hover:text-green-400 text-sm transition-colors">
                                 ← Back to options
                             </a>
                         </div>
@@ -599,7 +599,7 @@ function displayCartItems(items) {
     const container = document.getElementById('cart-items-summary');
     
     if (items.length === 0) {
-        container.innerHTML = '<p class="text-gray-400 text-sm">No items in cart</p>';
+        container.innerHTML = '<p class="text-gray-600 text-sm">No items in cart</p>';
         return;
     }
     
@@ -608,8 +608,8 @@ function displayCartItems(items) {
         html += `
             <div class="flex justify-between items-start text-sm">
                 <div class="flex-1">
-                    <p class="text-white font-medium">${item.name}</p>
-                    <p class="text-gray-400">Qty: ${item.quantity}</p>
+                    <p class="text-gray-900 font-medium">${item.name}</p>
+                    <p class="text-gray-600">Qty: ${item.quantity}</p>
                 </div>
                 <div class="text-green-400 font-medium">
                     LKR ${item.total.toLocaleString('en-US', {minimumFractionDigits: 2})}

@@ -8,8 +8,8 @@
     <!-- Page Header -->
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-            <h1 class="text-3xl font-bold text-white mb-2">Activity Logs</h1>
-            <p class="text-gray-400">Monitor system and user activities</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Activity Logs</h1>
+            <p class="text-gray-600">Monitor system and user activities</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-3">
             <a href="{{ route('admin.activity-logs.export') }}" 
@@ -36,7 +36,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-blue-400 text-sm font-medium">Total Activities</p>
-                    <p class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['total_activities'] ?? 0) }}</p>
+                    <p class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['total_activities'] ?? 0) }}</p>
                 </div>
                 <div class="bg-blue-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -51,7 +51,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-green-400 text-sm font-medium">Customer Activities</p>
-                    <p class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['by_type']['customer'] ?? 0) }}</p>
+                    <p class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['by_type']['customer'] ?? 0) }}</p>
                 </div>
                 <div class="bg-green-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-purple-400 text-sm font-medium">System Activities</p>
-                    <p class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['by_type']['system'] ?? 0) }}</p>
+                    <p class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['by_type']['system'] ?? 0) }}</p>
                 </div>
                 <div class="bg-purple-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,7 +81,7 @@
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-orange-400 text-sm font-medium">Admin Activities</p>
-                    <p class="text-2xl lg:text-3xl font-bold text-white">{{ number_format($stats['by_type']['admin'] ?? 0) }}</p>
+                    <p class="text-2xl lg:text-3xl font-bold text-gray-900">{{ number_format($stats['by_type']['admin'] ?? 0) }}</p>
                 </div>
                 <div class="bg-orange-500/20 p-2 lg:p-3 rounded-lg">
                     <svg class="w-5 h-5 lg:w-6 lg:h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,18 +93,18 @@
     </div>
 
     <!-- Filters and Search -->
-    <div class="bg-gray-800/50 border border-gray-700 rounded-xl p-4 lg:p-6">
+    <div class="bg-gray-100 border border-gray-300 rounded-xl p-4 lg:p-6">
         <div class="flex flex-col lg:flex-row gap-4">
             <!-- Search -->
             <div class="flex-1">
-                <label for="search" class="block text-sm font-medium text-gray-300 mb-2">Search Activities</label>
+                <label for="search" class="block text-sm font-medium text-gray-700 mb-2">Search Activities</label>
                 <div class="relative">
                     <input type="text" id="search" name="search" 
                            value="{{ request('search') }}"
                            placeholder="Search by description, user, or IP address..."
-                           class="w-full bg-gray-900/50 border border-gray-600 text-white placeholder-gray-400 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                           class="w-full bg-gray-100/50 border border-gray-300 text-gray-900 placeholder-gray-400 rounded-lg px-4 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
                     <div class="absolute inset-y-0 right-0 pr-3 flex items-center">
-                        <svg class="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="h-5 w-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
                     </div>
@@ -115,9 +115,9 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Type Filter -->
                 <div>
-                    <label for="type" class="block text-sm font-medium text-gray-300 mb-2">Type</label>
+                    <label for="type" class="block text-sm font-medium text-gray-700 mb-2">Type</label>
                     <select id="type" name="type" 
-                            class="w-full bg-gray-900/50 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            class="w-full bg-gray-100/50 border border-slate-300 text-slate-900 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
                         <option value="">All Types</option>
                         <option value="customer" {{ request('type') == 'customer' ? 'selected' : '' }}>Customer</option>
                         <option value="system" {{ request('type') == 'system' ? 'selected' : '' }}>System</option>
@@ -127,9 +127,9 @@
 
                 <!-- Action Filter -->
                 <div>
-                    <label for="action" class="block text-sm font-medium text-gray-300 mb-2">Action</label>
+                    <label for="action" class="block text-sm font-medium text-gray-700 mb-2">Action</label>
                     <select id="action" name="action"
-                            class="w-full bg-gray-900/50 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            class="w-full bg-gray-100/50 border border-slate-300 text-slate-900 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
                         <option value="">All Actions</option>
                         <option value="login" {{ request('action') == 'login' ? 'selected' : '' }}>Login</option>
                         <option value="logout" {{ request('action') == 'logout' ? 'selected' : '' }}>Logout</option>
@@ -141,9 +141,9 @@
 
                 <!-- Severity Filter -->
                 <div>
-                    <label for="severity" class="block text-sm font-medium text-gray-300 mb-2">Severity</label>
+                    <label for="severity" class="block text-sm font-medium text-gray-700 mb-2">Severity</label>
                     <select id="severity" name="severity"
-                            class="w-full bg-gray-900/50 border border-gray-600 text-white rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                            class="w-full bg-gray-100/50 border border-slate-300 text-slate-900 rounded-lg px-3 py-2 focus:ring-2 focus:ring-primary-500 focus:border-transparent">
                         <option value="">All Levels</option>
                         <option value="low" {{ request('severity') == 'low' ? 'selected' : '' }}>Low</option>
                         <option value="medium" {{ request('severity') == 'medium' ? 'selected' : '' }}>Medium</option>
@@ -155,7 +155,7 @@
                 <!-- Apply Button -->
                 <div class="flex items-end">
                     <button type="button" id="apply-filters"
-                            class="w-full bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors">
+                            class="w-full bg-primary-600 hover:bg-primary-700 text-gray-900 font-medium py-2 px-4 rounded-lg transition-colors">
                         Apply Filters
                     </button>
                 </div>
@@ -164,33 +164,33 @@
     </div>
 
     <!-- Activity Logs Table -->
-    <div class="bg-gray-800/50 border border-gray-700 rounded-xl overflow-hidden">
-        <div class="px-4 lg:px-6 py-4 border-b border-gray-700">
-            <h3 class="text-lg font-semibold text-white">Recent Activities</h3>
+    <div class="bg-gray-100 border border-gray-300 rounded-xl overflow-hidden">
+        <div class="px-4 lg:px-6 py-4 border-b border-gray-300">
+            <h3 class="text-lg font-semibold text-gray-900">Recent Activities</h3>
         </div>
         
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-700">
-                <thead class="bg-gray-900/50">
+                <thead class="bg-gray-100/50">
                     <tr>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Activity</th>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider hidden sm:table-cell">User</th>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider hidden md:table-cell">Type</th>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider hidden lg:table-cell">IP Address</th>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Time</th>
-                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">Actions</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Activity</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider hidden sm:table-cell">User</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider hidden md:table-cell">Type</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider hidden lg:table-cell">IP Address</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Time</th>
+                        <th class="px-4 lg:px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-700">
                     @forelse($activities as $log)
-                    <tr class="hover:bg-gray-700/30 transition-colors">
+                    <tr class="hover:bg-gray-100/30 transition-colors">
                         <!-- Activity Description -->
                         <td class="px-4 lg:px-6 py-4">
                             <div class="flex flex-col">
                                 <div class="text-sm font-medium text-white truncate max-w-xs lg:max-w-md">
                                     {{ $log->description }}
                                 </div>
-                                <div class="text-xs text-gray-400 mt-1 sm:hidden">
+                                <div class="text-xs text-gray-600 mt-1 sm:hidden">
                                     {{ $log->causer ? $log->causer->name : 'System' }} • 
                                     <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium
                                         {{ $log->type == 'customer' ? 'bg-green-100 text-green-800' : 
@@ -206,7 +206,7 @@
                             <div class="text-sm text-white">
                                 {{ $log->causer ? $log->causer->name : 'System' }}
                             </div>
-                            <div class="text-xs text-gray-400">
+                            <div class="text-xs text-gray-600">
                                 {{ $log->causer ? $log->causer->email : 'Automated' }}
                             </div>
                         </td>
@@ -222,7 +222,7 @@
 
                         <!-- IP Address (Hidden on medium screens and below) -->
                         <td class="px-4 lg:px-6 py-4 hidden lg:table-cell">
-                            <div class="text-sm text-gray-300 font-mono">
+                            <div class="text-sm text-gray-700 font-mono">
                                 {{ $log->ip_address ?? 'N/A' }}
                             </div>
                         </td>
@@ -232,7 +232,7 @@
                             <div class="text-sm text-white">
                                 {{ $log->created_at->format('M j') }}
                             </div>
-                            <div class="text-xs text-gray-400">
+                            <div class="text-xs text-gray-600">
                                 {{ $log->created_at->format('H:i') }}
                             </div>
                         </td>
@@ -253,11 +253,11 @@
                     <tr>
                         <td colspan="6" class="px-4 lg:px-6 py-12 text-center">
                             <div class="flex flex-col items-center">
-                                <svg class="w-12 h-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-12 h-12 text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
-                                <h3 class="text-lg font-medium text-gray-300 mb-2">No activity logs found</h3>
-                                <p class="text-gray-400">Activities will appear here as users interact with the system.</p>
+                                <h3 class="text-lg font-medium text-gray-700 mb-2">No activity logs found</h3>
+                                <p class="text-gray-600">Activities will appear here as users interact with the system.</p>
                             </div>
                         </td>
                     </tr>
@@ -268,9 +268,9 @@
 
         <!-- Pagination -->
         @if($activities->hasPages())
-        <div class="px-4 lg:px-6 py-4 border-t border-gray-700">
+        <div class="px-4 lg:px-6 py-4 border-t border-gray-300">
             <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="text-sm text-gray-400">
+                <div class="text-sm text-gray-600">
                     Showing {{ $activities->firstItem() }} to {{ $activities->lastItem() }} of {{ $activities->total() }} results
                 </div>
                 <div class="flex space-x-1">

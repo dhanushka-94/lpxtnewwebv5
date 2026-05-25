@@ -3,26 +3,26 @@
 @section('title', 'Complete Card Payment - LAPTOP EXPERT')
 
 @section('content')
-<div class="min-h-screen bg-gradient-to-br from-[#0a0a0a] via-[#1a1a1a] to-[#0f0f0f] py-8">
+<div class="min-h-screen bg-gradient-to-br from-white via-blue-50 to-slate-50 py-8">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <!-- Header -->
         <div class="text-center mb-8">
             <div class="flex items-center justify-center space-x-4 mb-6">
                 <img src="{{ asset('laptop-expert.webp') }}" alt="Laptop Expert" class="w-24 h-24">
-                <div class="text-4xl text-gray-400">→</div>
+                <div class="text-4xl text-gray-600">→</div>
                 <div class="bg-white p-3 rounded-lg shadow-lg">
                     <img src="{{ asset('images/webxpay-logo.webp') }}" alt="WebXPay" class="h-10">
                 </div>
             </div>
-            <h1 class="text-3xl font-bold text-white mb-2">Complete Card Payment</h1>
-            <p class="text-gray-400">Secure payment processing via WebXPay</p>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Complete Card Payment</h1>
+            <p class="text-gray-600">Secure payment processing via WebXPay</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <!-- Order Summary -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h2 class="text-xl font-semibold text-white mb-6 flex items-center">
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h2 class="text-xl font-semibold text-gray-900 mb-6 flex items-center">
                     <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
@@ -30,13 +30,13 @@
                 </h2>
 
                 <!-- Order Info -->
-                <div class="bg-[#0f0f0f] rounded-lg p-4 mb-6">
+                <div class="bg-white rounded-lg p-4 mb-6">
                     <div class="flex justify-between items-center text-sm mb-2">
-                        <span class="text-gray-400">Order #</span>
+                        <span class="text-gray-600">Order #</span>
                         <span class="font-mono text-green-400 font-medium">{{ $order->order_number }}</span>
                     </div>
                     <div class="flex justify-between items-center text-sm">
-                        <span class="text-gray-400">Customer</span>
+                        <span class="text-gray-600">Customer</span>
                         <span class="text-gray-200">{{ $order->customer_name }}</span>
                     </div>
                 </div>
@@ -44,10 +44,10 @@
                 <!-- Order Items -->
                 <div class="space-y-3 mb-6">
                     @foreach($order->orderItems as $item)
-                    <div class="flex justify-between items-center p-3 bg-[#0f0f0f] rounded-lg">
+                    <div class="flex justify-between items-center p-3 bg-white rounded-lg">
                         <div>
-                            <p class="text-white font-medium text-sm">{{ $item->product_name }}</p>
-                            <p class="text-gray-400 text-xs">{{ $item->quantity }} × LKR {{ number_format($item->unit_price, 2) }}</p>
+                            <p class="text-gray-900 font-medium text-sm">{{ $item->product_name }}</p>
+                            <p class="text-gray-600 text-xs">{{ $item->quantity }} × LKR {{ number_format($item->unit_price, 2) }}</p>
                         </div>
                         <div class="text-green-400 font-semibold text-sm">
                             LKR {{ number_format($item->total_price, 2) }}
@@ -57,9 +57,9 @@
                 </div>
 
                 <!-- Pricing Breakdown -->
-                <div class="border-t border-gray-700 pt-4 space-y-3">
+                <div class="border-t border-gray-300 pt-4 space-y-3">
                     <div class="flex justify-between text-sm">
-                        <span class="text-gray-400">Subtotal:</span>
+                        <span class="text-gray-600">Subtotal:</span>
                         <span class="text-white">LKR {{ number_format($originalSubtotal > 0 ? $originalSubtotal : $subtotal, 2) }}</span>
                     </div>
                     
@@ -69,13 +69,13 @@
                         <span class="text-green-400">-LKR {{ number_format($totalDiscount, 2) }}</span>
                     </div>
                     <div class="flex justify-between text-sm">
-                        <span class="text-gray-400">Subtotal (after discount):</span>
+                        <span class="text-gray-600">Subtotal (after discount):</span>
                         <span class="text-white">LKR {{ number_format($subtotal, 2) }}</span>
                     </div>
                     @endif
                     
                     <div class="flex justify-between text-sm">
-                        <span class="text-gray-400">Shipping:</span>
+                        <span class="text-gray-600">Shipping:</span>
                         <span class="text-blue-400 text-xs">Pay on delivery</span>
                     </div>
                     
@@ -84,9 +84,9 @@
                         <span class="text-blue-400">+LKR {{ number_format($transactionFee, 2) }}</span>
                     </div>
                     
-                    <div class="border-t border-gray-600 pt-3">
+                    <div class="border-t border-slate-200 pt-3">
                         <div class="flex justify-between items-center">
-                            <span class="text-lg font-semibold text-white">Order Total:</span>
+                            <span class="text-lg font-semibold text-gray-900">Order Total:</span>
                             <span class="text-xl font-bold text-green-400">LKR {{ number_format($totalWithFee, 2) }}</span>
                         </div>
                     </div>
@@ -94,8 +94,8 @@
             </div>
 
             <!-- Payment Form -->
-            <div class="bg-gradient-to-br from-[#1a1a1c] to-[#2a2a2c] rounded-xl border border-gray-800 p-6">
-                <h3 class="text-xl font-semibold text-white mb-6">Payment Information</h3>
+            <div class="bg-gradient-to-br from-white to-gray-50 rounded-xl border border-gray-200 p-6">
+                <h3 class="text-xl font-semibold text-gray-900 mb-6">Payment Information</h3>
 
                 <form action="{{ $paymentData['checkout_url'] }}" method="POST" id="webxpay-form" class="space-y-4">
                     @csrf
@@ -114,50 +114,50 @@
                     <!-- Customer Details -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">First Name *</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">First Name *</label>
                             <input type="text" name="first_name" value="{{ $paymentData['first_name'] }}" 
-                                   class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+                                   class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
                                    required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">Last Name *</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name *</label>
                             <input type="text" name="last_name" value="{{ $paymentData['last_name'] }}" 
-                                   class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+                                   class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
                                    required>
                         </div>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
                         <input type="email" name="email" value="{{ $paymentData['email'] }}" 
-                               class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                               class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Phone Number *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
                         <input type="tel" name="contact_number" value="{{ $paymentData['contact_number'] }}" 
-                               class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+                               class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
                                required>
                     </div>
 
                     <div>
-                        <label class="block text-sm font-medium text-gray-300 mb-2">Address *</label>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Address *</label>
                         <input type="text" name="address_line_one" value="{{ $paymentData['address_line_one'] }}" 
-                               class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+                               class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
                                required>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">City *</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">City *</label>
                             <input type="text" name="city" value="{{ $paymentData['city'] }}" 
-                                   class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
+                                   class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent" 
                                    required>
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-300 mb-2">Country</label>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
                             <input type="text" name="country" value="{{ $paymentData['country'] }}" 
-                                   class="w-full bg-[#0f0f0f] border border-gray-700 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                                   class="w-full bg-white border border-gray-300 text-white px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent">
                         </div>
                     </div>
 
