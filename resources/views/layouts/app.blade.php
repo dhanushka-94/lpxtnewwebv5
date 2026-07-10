@@ -179,21 +179,19 @@
     <header class="site-header sticky top-0 z-[9999] navigation-header">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8">
             <!-- Logo, Search, Account -->
-            <div class="site-header-main flex items-center justify-between py-3 sm:py-4 gap-3 md:gap-4">
-                <!-- Logo Section - Enhanced -->
-                <div class="flex items-center flex-shrink-0 min-w-0">
-                    <a href="{{ route('home') }}" class="flex items-center space-x-2 sm:space-x-3 md:space-x-4 group">
-                        <div class="relative flex items-center flex-shrink-0">
-                            <div class="absolute inset-0 bg-blue-500/20 rounded-full blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                            <img src="{{ asset('laptop-expert.webp') }}" 
-                                 alt="Laptop Expert Logo" 
-                                 class="relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 object-contain transform group-hover:scale-105 transition-transform duration-300">
-                        </div>
-                        <div class="hidden sm:block min-w-0">
-                            <h1 class="text-lg sm:text-xl md:text-2xl font-bold bg-gradient-to-r from-blue-600 via-blue-500 to-blue-600 bg-clip-text text-transparent truncate">
-                                LAPTOP EXPERT
-                            </h1>
-                            <p class="text-xs sm:text-sm text-slate-500 hidden md:block mt-0.5 truncate">Your Trusted Laptop Solution Provider</p>
+            <div class="site-header-main flex items-center justify-between py-2 sm:py-3 md:py-4 gap-2 sm:gap-3 md:gap-4">
+                <!-- Logo — wide image: height-based sizing, not square -->
+                <div class="site-logo-wrap flex-shrink-0">
+                    <a href="{{ route('home') }}" class="site-logo-link group" aria-label="Laptop Expert Home">
+                        <img src="{{ asset('laptop-expert.webp') }}"
+                             alt="Laptop Expert Logo"
+                             class="site-logo"
+                             width="280"
+                             height="48"
+                             loading="eager"
+                             decoding="async">
+                        <div class="hidden lg:block site-logo-text min-w-0">
+                            <p class="text-xs text-slate-500 mt-0.5 truncate">Your Trusted Laptop Solution Provider</p>
                         </div>
                     </a>
                 </div>

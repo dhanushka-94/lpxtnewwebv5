@@ -9,40 +9,127 @@
 
 @section('content')
 
-<!-- Category-wise product catalog -->
-<section class="home-catalog pt-8 pb-12 md:pt-10 md:pb-16 bg-gradient-to-b from-slate-50 to-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10 md:mb-14">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
-                Shop by category
-            </span>
-            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mb-3">
-                Browse our <span class="text-blue-600">complete catalog</span>
-            </h1>
-            <p class="text-slate-600 max-w-2xl mx-auto text-sm sm:text-base">
-                Hand-picked products from each category — view details, compare prices, and add to cart instantly.
-            </p>
-        </div>
+<!-- Compact hero slider -->
+<div class="home-mini-slider-wrap bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 md:py-5">
+        <x-home-mini-slider :slides="$heroSlides" />
+    </div>
+</div>
 
+<!-- Top showcase: categories + deals (X-MOBILE style) -->
+<section class="home-showcase bg-white border-b border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
+        @if($categories->isNotEmpty())
+            <div class="home-category-rail" role="navigation" aria-label="Shop by category">
+                @foreach($categories as $category)
+                    <a href="{{ route('categories.show', $category->slug ?: $category->id) }}"
+                       class="home-category-circle group">
+                        <div class="home-category-circle__ring">
+                            <img
+                                src="{{ $category->image_url }}"
+                                alt="{{ $category->name }}"
+                                class="home-category-circle__img"
+                                loading="lazy"
+                            >
+                        </div>
+                        <span class="home-category-circle__name">{{ $category->name }}</span>
+                        <span class="home-category-circle__count">{{ number_format($category->active_products_count) }} Products</span>
+                    </a>
+                @endforeach
+            </div>
+        @endif
+
+        <div class="home-promo-grid mt-8 md:mt-10">
+            @forelse($promoDeals as $deal)
+                @php
+                    $dealUrl = $deal->category
+                        ? route('products.show', [
+                            'category' => $deal->category->slug ?: $deal->category->id,
+                            'product' => $deal->slug ?: $deal->id,
+                        ])
+                        : route('promotions.index');
+                @endphp
+                <a href="{{ $dealUrl }}" class="home-promo-card home-promo-card--deal group">
+                    <img src="{{ $deal->main_image }}" alt="{{ $deal->name }}" class="home-promo-card__bg" loading="lazy">
+                    <div class="home-promo-card__overlay"></div>
+                    <div class="home-promo-card__content">
+                        <span class="home-promo-card__tag">Hot Deal</span>
+                        <h2 class="home-promo-card__title">{{ Str::limit($deal->name, 42) }}</h2>
+                        <p class="home-promo-card__price">From LKR {{ number_format($deal->final_price, 0) }}</p>
+                        <span class="home-promo-card__cta">Shop now</span>
+                    </div>
+                </a>
+            @empty
+                <a href="{{ route('promotions.index') }}" class="home-promo-card home-promo-card--fallback home-promo-card--blue group">
+                    <div class="home-promo-card__content">
+                        <span class="home-promo-card__tag">Promotions</span>
+                        <h2 class="home-promo-card__title">Exclusive deals &amp; discounts</h2>
+                        <span class="home-promo-card__cta">View deals</span>
+                    </div>
+                </a>
+                <a href="{{ route('categories.index') }}" class="home-promo-card home-promo-card--fallback home-promo-card--indigo group">
+                    <div class="home-promo-card__content">
+                        <span class="home-promo-card__tag">Catalog</span>
+                        <h2 class="home-promo-card__title">Browse all categories</h2>
+                        <span class="home-promo-card__cta">Shop now</span>
+                    </div>
+                </a>
+                <a href="{{ route('services.index') }}" class="home-promo-card home-promo-card--fallback home-promo-card--cyan group">
+                    <div class="home-promo-card__content">
+                        <span class="home-promo-card__tag">Service</span>
+                        <h2 class="home-promo-card__title">Expert repair center</h2>
+                        <span class="home-promo-card__cta">Learn more</span>
+                    </div>
+                </a>
+                <a href="{{ route('contact-us.index') }}" class="home-promo-card home-promo-card--fallback home-promo-card--slate group">
+                    <div class="home-promo-card__content">
+                        <span class="home-promo-card__tag">Support</span>
+                        <h2 class="home-promo-card__title">Get help choosing the right product</h2>
+                        <span class="home-promo-card__cta">Contact us</span>
+                    </div>
+                </a>
+            @endforelse
+
+            @if($promoDeals->count() > 0 && $promoDeals->count() < 4)
+                @php $fillers = [
+                    ['route' => 'promotions.index', 'tag' => 'Deals', 'title' => 'View all promotions', 'cta' => 'See more', 'class' => 'home-promo-card--blue'],
+                    ['route' => 'categories.index', 'tag' => 'Shop', 'title' => 'Explore full catalog', 'cta' => 'Browse', 'class' => 'home-promo-card--indigo'],
+                    ['route' => 'services.index', 'tag' => 'Repair', 'title' => 'Professional laptop service', 'cta' => 'Visit', 'class' => 'home-promo-card--cyan'],
+                ]; @endphp
+                @foreach(array_slice($fillers, 0, 4 - $promoDeals->count()) as $filler)
+                    <a href="{{ route($filler['route']) }}" class="home-promo-card home-promo-card--fallback {{ $filler['class'] }} group">
+                        <div class="home-promo-card__content">
+                            <span class="home-promo-card__tag">{{ $filler['tag'] }}</span>
+                            <h2 class="home-promo-card__title">{{ $filler['title'] }}</h2>
+                            <span class="home-promo-card__cta">{{ $filler['cta'] }}</span>
+                        </div>
+                    </a>
+                @endforeach
+            @endif
+        </div>
+    </div>
+</section>
+
+<!-- Category-wise product rows -->
+<section class="home-catalog pt-8 pb-12 md:pt-10 md:pb-16 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         @forelse($categorySections as $section)
-            <div class="home-category-block mb-12 md:mb-16 last:mb-0">
-                <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
+            <div class="home-category-block mb-10 md:mb-14 last:mb-0">
+                <div class="home-section-header">
                     <div>
-                        <h3 class="text-xl sm:text-2xl font-bold text-slate-900">{{ $section->category->name }}</h3>
-                        <p class="text-sm text-slate-500 mt-1">
-                            {{ $section->category->active_products_count ?? $section->products->count() }}+ products available
-                        </p>
+                        <h2 class="home-section-header__title">{{ $section->category->name }}</h2>
+                        <p class="home-section-header__meta">{{ $section->category->active_products_count ?? $section->products->count() }} products</p>
                     </div>
                     <a href="{{ route('categories.show', $section->category->slug ?: $section->category->id) }}"
-                       class="home-category-block__link inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
-                        View all in {{ $section->category->name }}
+                       class="home-section-header__more">
+                        More Products
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 md:gap-5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 md:gap-5">
                     @foreach($section->products as $product)
                         <x-home-product-card :product="$product" />
                     @endforeach
@@ -58,7 +145,7 @@
         @endforelse
 
         @if($categorySections->isNotEmpty())
-            <div class="mt-14 text-center">
+            <div class="mt-10 text-center">
                 <a href="{{ route('categories.index') }}"
                    class="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5">
                     View all categories
@@ -237,6 +324,67 @@
 
 @push('scripts')
 <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-home-mini-slider]').forEach(function (slider) {
+            const slides = slider.querySelectorAll('.home-mini-slider__slide');
+            const dots = slider.querySelectorAll('[data-slider-dot]');
+            if (slides.length <= 1) return;
+
+            let current = 0;
+            let timer = null;
+            const interval = 5000;
+
+            function goTo(index) {
+                current = (index + slides.length) % slides.length;
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('is-active', i === current);
+                    const link = slide.querySelector('.home-mini-slider__link');
+                    if (link) link.tabIndex = i === current ? 0 : -1;
+                });
+                dots.forEach((dot, i) => {
+                    dot.classList.toggle('is-active', i === current);
+                    dot.setAttribute('aria-selected', i === current ? 'true' : 'false');
+                });
+            }
+
+            function next() { goTo(current + 1); }
+            function prev() { goTo(current - 1); }
+
+            function start() {
+                stop();
+                timer = setInterval(next, interval);
+            }
+
+            function stop() {
+                if (timer) clearInterval(timer);
+            }
+
+            slider.querySelector('[data-slider-next]')?.addEventListener('click', function () {
+                next();
+                start();
+            });
+
+            slider.querySelector('[data-slider-prev]')?.addEventListener('click', function () {
+                prev();
+                start();
+            });
+
+            dots.forEach(function (dot) {
+                dot.addEventListener('click', function () {
+                    goTo(parseInt(dot.dataset.sliderDot, 10));
+                    start();
+                });
+            });
+
+            slider.addEventListener('mouseenter', stop);
+            slider.addEventListener('mouseleave', start);
+            slider.addEventListener('focusin', stop);
+            slider.addEventListener('focusout', start);
+
+            start();
+        });
+    });
+
     // Add to Cart from Homepage Function
     function addToCartFromHome(productId, productName = 'Product') {
         const button = event?.target?.closest('[data-add-to-cart], .btn-add-to-cart, button') || event?.target;
