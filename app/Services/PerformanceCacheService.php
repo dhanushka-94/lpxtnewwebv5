@@ -155,6 +155,50 @@ class PerformanceCacheService
     }
 
     /**
+     * Homepage: ~N products per main category, grouped for category-wise display.
+     */
+    public static function getHomepageProductsByCategory(int $perCategory = 5)
+    {
+        return Cache::remember("homepage_category_products_{$perCategory}", self::CACHE_DURATION, function () use ($perCategory) {
+            $categories = self::getMainCategories()
+                ->filter(fn ($category) => $category->active_products_count > 0);
+
+            return $categories->map(function ($category) use ($perCategory) {
+                $products = SmaProduct::active()
+                    ->select([
+                        'id', 'name', 'price', 'promo_price', 'quantity', 'category_id',
+                        'subcategory_id', 'product_status', 'image', 'promotion', 'slug',
+                        'start_date', 'end_date',
+                    ])
+                    ->where(function ($query) use ($category) {
+                        $query->where('category_id', $category->id)
+                            ->orWhere('subcategory_id', $category->id);
+                    })
+                    ->with([
+                        'category:id,name,slug',
+                        'photos:id,product_id,photo',
+                        'status:id,status_name',
+                    ])
+                    ->orderByRaw('
+                        CASE
+                            WHEN quantity > 10 THEN 1
+                            WHEN quantity > 0 THEN 2
+                            ELSE 3
+                        END ASC
+                    ')
+                    ->orderBy('id', 'desc')
+                    ->take($perCategory)
+                    ->get();
+
+                return (object) [
+                    'category' => $category,
+                    'products' => $products,
+                ];
+            })->filter(fn ($section) => $section->products->isNotEmpty())->values();
+        });
+    }
+
+    /**
      * Clear all product-related caches
      */
     public static function clearProductCaches()
@@ -163,7 +207,8 @@ class PerformanceCacheService
             'featured_products_*',
             'latest_products_*',
             'promotion_products_*',
-            'category_products_*'
+            'category_products_*',
+            'homepage_category_products_*',
         ];
 
         foreach ($patterns as $pattern) {
@@ -193,5 +238,6 @@ class PerformanceCacheService
         self::getFeaturedProducts(8);
         self::getLatestProducts(4);
         self::getPromotionProducts(null, 12);
+        self::getHomepageProductsByCategory(5);
     }
 }
